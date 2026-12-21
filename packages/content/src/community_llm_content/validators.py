@@ -21,6 +21,7 @@ from community_llm_ml.training_packs import (
     verify_training_pack_lock,
 )
 
+from .models_content import validate_models
 from .report import ValidationReport
 
 _KIND_ORDER: tuple[str, ...] = (
@@ -155,8 +156,8 @@ def _validate_recipes(_root: Path, _sealed_dir: Path | None) -> list[str]:
     return []
 
 
-def _validate_models(_root: Path, _sealed_dir: Path | None) -> list[str]:
-    return []
+def _validate_models(root: Path, _sealed_dir: Path | None) -> list[str]:
+    return validate_models(root)
 
 
 def _validate_runs(_root: Path, _sealed_dir: Path | None) -> list[str]:

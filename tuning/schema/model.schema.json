@@ -1,0 +1,153 @@
+{
+  "additionalProperties": false,
+  "description": "Metadata for a public local model or hosted model reference.",
+  "properties": {
+    "base_model": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Base Model"
+    },
+    "download_url": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Download Url"
+    },
+    "kind": {
+      "enum": [
+        "local",
+        "hosted"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "license": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "params_b": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Params B"
+    },
+    "quantization": {
+      "maxLength": 30,
+      "minLength": 1,
+      "title": "Quantization",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "slug": {
+      "pattern": "^[a-z0-9][a-z0-9.-]{1,40}$",
+      "title": "Slug",
+      "type": "string"
+    },
+    "source_url": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Source Url",
+      "type": "string"
+    },
+    "variant_method": {
+      "anyOf": [
+        {
+          "maxLength": 30,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Variant Method"
+    },
+    "variant_of_model_slug": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9.-]{1,40}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Variant Of Model Slug"
+    },
+    "variant_status": {
+      "anyOf": [
+        {
+          "maxLength": 20,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Variant Status"
+    }
+  },
+  "required": [
+    "schema_version",
+    "slug",
+    "name",
+    "quantization",
+    "kind",
+    "license",
+    "source_url"
+  ],
+  "title": "ModelMetadata",
+  "type": "object"
+}
