@@ -9,7 +9,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from community_llm_content.validators import validate_repository
+from community_llm_content.validators import VALIDATOR_KINDS, validate_repository
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,10 +18,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--sealed-dir", type=Path, default=None)
+    parser.add_argument(
+        "--kinds",
+        nargs="+",
+        choices=sorted(VALIDATOR_KINDS),
+        default=None,
+        help="Limit validation to selected content kinds",
+    )
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
     args = parser.parse_args(argv)
 
-    report = validate_repository(args.root, sealed_dir=args.sealed_dir)
+    report = validate_repository(
+        args.root,
+        sealed_dir=args.sealed_dir,
+        kinds=set(args.kinds) if args.kinds else None,
+    )
     if args.json:
         payload = {
             "ok": report.ok,

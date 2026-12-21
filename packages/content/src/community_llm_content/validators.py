@@ -22,6 +22,7 @@ from community_llm_ml.training_packs import (
 )
 
 from .models_content import validate_models
+from .recipes_content import validate_recipes
 from .report import ValidationReport
 from .runs import validate_runs
 
@@ -153,8 +154,8 @@ def _validate_training_packs(root: Path, sealed_dir: Path | None) -> list[str]:
     return errors
 
 
-def _validate_recipes(_root: Path, _sealed_dir: Path | None) -> list[str]:
-    return []
+def _validate_recipes(root: Path, _sealed_dir: Path | None) -> list[str]:
+    return validate_recipes(root)
 
 
 def _validate_models(root: Path, _sealed_dir: Path | None) -> list[str]:
