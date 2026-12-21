@@ -1,0 +1,40 @@
+schema_version: 1
+id: document-extraction-basics
+version: 2027-04
+title: Document extraction basics
+description: Independent synthetic invoice, contract, and form extraction examples
+  with held-out layouts and templates.
+task_ids:
+- document-extraction
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_training_packs.py
+data:
+  train_uri: tuning/training-packs/document-extraction-basics/2027-04/train.jsonl
+  train_sha256: 0cb753500ecd14e6a2e29cd9e7bf785ff721cf0f69499cb8dcc48e4c3ee8c3fc
+  validation_uri: tuning/training-packs/document-extraction-basics/2027-04/validation.jsonl
+  validation_sha256: 419c88b19cf6f9b7fc3238fe6468e5d23683cc43e085325540c6fe101c5ee484
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

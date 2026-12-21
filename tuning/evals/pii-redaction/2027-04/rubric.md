@@ -1,0 +1,1 @@
+Each case passes only when the entity list (type, text, order) and redacted string match exactly. No LLM judge is used. All identifiers are fictional synthetic values using example.test domains and must not be trained on.

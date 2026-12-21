@@ -1,0 +1,6 @@
+schema_version: 1
+id: log-anomaly-basics
+version: 2027-04
+pack_sha256: 8ed579e1cd83e3676af710dc3f0f766d920b3e018cf6eb12e5a3f47b7851cf56
+train_sha256: d94b76c4ea7750c93943be402cb4feda28985ada51e7da8fd0c69aab2a8c935d
+validation_sha256: a458ef7e6131f6a663314776638f565e4e5dbea21d2712580de1f5628329234c

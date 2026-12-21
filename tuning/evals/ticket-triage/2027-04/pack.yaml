@@ -1,0 +1,27 @@
+schema_version: 1
+id: ticket-triage
+version: 2027-04
+title: Ticket Triage
+description: Route support tickets to the right queue, assign priority from explicit
+  history, and identify escalation triggers.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You triage support tickets using the explicit queue, priority, and
+    escalation rules in the prompt. Submit exactly one answer with submit_answer and
+    do not invent reasons.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 71
+categories:
+- routing
+- severity
+- escalation
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

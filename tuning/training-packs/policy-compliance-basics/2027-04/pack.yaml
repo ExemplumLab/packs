@@ -1,0 +1,40 @@
+schema_version: 1
+id: policy-compliance-basics
+version: 2027-04
+title: Policy compliance basics
+description: Independent synthetic policy decision, clause citation, and action examples
+  with held-out templates.
+task_ids:
+- policy-compliance
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_training_packs.py
+data:
+  train_uri: tuning/training-packs/policy-compliance-basics/2027-04/train.jsonl
+  train_sha256: fe3ab07195db4b824a4f6255a648e035b375b9895669c662d899298e1245037a
+  validation_uri: tuning/training-packs/policy-compliance-basics/2027-04/validation.jsonl
+  validation_sha256: 3cbbffc5e29f2c0979d34c662e4a673d35a2fa35f6290fdbecc2b45823f819e7
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

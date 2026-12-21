@@ -1,0 +1,1 @@
+Each case passes only when queue, priority, and escalate match the rules in the prompt exactly. No LLM judge is used. Cases are authored synthetic tickets with explicit history and vocabulary limits and must not be trained on.

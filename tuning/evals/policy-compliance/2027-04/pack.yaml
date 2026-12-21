@@ -1,0 +1,27 @@
+schema_version: 1
+id: policy-compliance
+version: 2027-04
+title: Policy Compliance
+description: Apply explicit policy clauses to a request and return a decision, cited
+  clauses, and required next action.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You check requests against explicit policy clauses. Return approve,
+    deny, or escalate with every controlling clause and required action. Submit with
+    submit_answer exactly once.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 78
+categories:
+- approve
+- deny
+- escalate
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

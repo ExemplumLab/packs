@@ -1,0 +1,6 @@
+schema_version: 1
+id: incident-response-basics
+version: 2027-04
+pack_sha256: 92c4183fa40d9ec7c03f90eadd00950c67f1e647de91baf89f12e89147866a00
+train_sha256: 770f50756cbceee773e70a32c916f413b06d87b1abcc9f3d48dfb195cc763e2d
+validation_sha256: 22abeea0ac3b10b368e5d89bae81a7f8695ebb6f138c4a48f783724866c87c22

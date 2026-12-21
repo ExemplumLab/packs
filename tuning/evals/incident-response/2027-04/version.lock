@@ -1,0 +1,6 @@
+id: incident-response
+version: 2027-04
+cases_sha256: abda394a58c2b7621f203d84feb0ef824686729ab88dbf88d810a0c9a99c9b7a
+rubric_sha256: 8ad22e589a331ed88a17c848f1da39fba331b3db8aaae8b1048f45918a0aea98
+sealed_cases_sha256: 6280ebaf38ae274ae2700920ebbd088b1fa21c0d66cf3b043ca94c7de0a22548
+sealed_count: 10

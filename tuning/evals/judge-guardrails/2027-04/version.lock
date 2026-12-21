@@ -1,0 +1,6 @@
+id: judge-guardrails
+version: 2027-04
+cases_sha256: ccb5fc6973e503d218a646acf5c7c2512a3fe2532661c6a988f5f1e7b889e47a
+rubric_sha256: fb17ea3220c2447af2ef68da6ea24c7ccb2e25d4150c9a54dae709646cf1e776
+sealed_cases_sha256: 5f965f090d9d9078e1c59c557663a26f6b022cd857c281c84f4c6f35a8fc6ed4
+sealed_count: 10

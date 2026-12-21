@@ -1,0 +1,6 @@
+schema_version: 1
+id: content-classification-basics
+version: 2027-04
+pack_sha256: 98bdf4688c431edecf7e93146ebcb49f7137163063a9137dc9ba0ff05499eb4c
+train_sha256: 0c2dbe2b0d38b60c66edef48e64ebbb8e9c4fb8c67eca951e527a5b04d44eea4
+validation_sha256: ebff03ef8be649ec9028ac8f44d37b1acb64588c1781b0ba95f2687b7b3f9233

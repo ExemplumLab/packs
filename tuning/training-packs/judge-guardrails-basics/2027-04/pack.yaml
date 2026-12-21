@@ -1,0 +1,40 @@
+schema_version: 1
+id: judge-guardrails-basics
+version: 2027-04
+title: Judge and guardrails basics
+description: Independent synthetic candidate judging and guardrail decision examples
+  with held-out templates.
+task_ids:
+- llm-judge-guardrails
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_training_packs.py
+data:
+  train_uri: tuning/training-packs/judge-guardrails-basics/2027-04/train.jsonl
+  train_sha256: bf6ae46ba09c987e38bc8a68931fb0e2a733c53ac9a9bba1c3b277463d466bdc
+  validation_uri: tuning/training-packs/judge-guardrails-basics/2027-04/validation.jsonl
+  validation_sha256: 31cf97be258c19f664135d494c00292f763062af61af40faff198b136a2514bd
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

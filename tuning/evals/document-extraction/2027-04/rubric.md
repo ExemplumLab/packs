@@ -1,0 +1,1 @@
+Each case passes only when all schema fields match exactly after the stated normalization rules. No LLM judge is used. Documents are authored synthetic records with no real customers or personal data and must not be trained on.

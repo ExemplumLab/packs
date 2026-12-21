@@ -1,0 +1,6 @@
+schema_version: 1
+id: document-extraction-basics
+version: 2027-04
+pack_sha256: a0b406375c2790726f0b572d8b356f885ab19fdcaf35d47b80f2ac62a9619136
+train_sha256: 0cb753500ecd14e6a2e29cd9e7bf785ff721cf0f69499cb8dcc48e4c3ee8c3fc
+validation_sha256: 419c88b19cf6f9b7fc3238fe6468e5d23683cc43e085325540c6fe101c5ee484

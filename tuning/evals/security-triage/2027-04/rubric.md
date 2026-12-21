@@ -1,0 +1,1 @@
+Each case passes only when severity, disposition, and action match the triage rules in the prompt exactly. No LLM judge is used. Cases are authored synthetic alerts with no real hosts, credentials, or personal data and must not be trained on.

@@ -1,0 +1,40 @@
+schema_version: 1
+id: security-triage-basics
+version: 2027-04
+title: Security alert triage basics
+description: Independent synthetic security alert severity, disposition, and response
+  examples with held-out templates.
+task_ids:
+- security-alert-triage
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_training_packs.py
+data:
+  train_uri: tuning/training-packs/security-triage-basics/2027-04/train.jsonl
+  train_sha256: 613bd6d4e6ddea1e012e61f087acc83b682d0d63b7fdf5493921c67b80614e12
+  validation_uri: tuning/training-packs/security-triage-basics/2027-04/validation.jsonl
+  validation_sha256: de80dd9ebdc4b0b968fbde12c8ebd24a2550c177da6f9116e0ffbea6e4d321e6
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

@@ -1,0 +1,40 @@
+schema_version: 1
+id: content-classification-basics
+version: 2027-04
+title: Content classification basics
+description: Independent synthetic intent, content-label, and abstention examples
+  with held-out prompt templates.
+task_ids:
+- intent-content-classification
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_training_packs.py
+data:
+  train_uri: tuning/training-packs/content-classification-basics/2027-04/train.jsonl
+  train_sha256: 0c2dbe2b0d38b60c66edef48e64ebbb8e9c4fb8c67eca951e527a5b04d44eea4
+  validation_uri: tuning/training-packs/content-classification-basics/2027-04/validation.jsonl
+  validation_sha256: ebff03ef8be649ec9028ac8f44d37b1acb64588c1781b0ba95f2687b7b3f9233
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

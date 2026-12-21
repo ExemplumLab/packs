@@ -1,0 +1,6 @@
+id: document-extraction
+version: 2027-04
+cases_sha256: f5da17839e477e17abaea1aeea3b7e8ccdb38f4291a75dccabffe028833f33d4
+rubric_sha256: 770629f1ab115da3cdaf4a13c50cb6b41e32ced28aa450a18b3db511642371b3
+sealed_cases_sha256: 6773dd84ed18b83903d96d2820ae1b74edc0f58112a2d076384115f189a60d58
+sealed_count: 10

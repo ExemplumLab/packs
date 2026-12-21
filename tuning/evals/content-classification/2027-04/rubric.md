@@ -1,0 +1,1 @@
+Each case passes only when label and abstain match the fixed vocabulary in the prompt exactly. No LLM judge is used. Cases are authored synthetic messages with fixed vocabularies and must not be trained on.

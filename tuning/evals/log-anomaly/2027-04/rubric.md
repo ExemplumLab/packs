@@ -1,0 +1,1 @@
+Each case passes only when anomaly, exact ascending evidence line numbers, and next_check match the prompt. No LLM judge is used. Logs are authored synthetic excerpts with no real hosts or customer data and must not be trained on.

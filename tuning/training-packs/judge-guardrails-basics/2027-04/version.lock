@@ -1,0 +1,6 @@
+schema_version: 1
+id: judge-guardrails-basics
+version: 2027-04
+pack_sha256: e4e55f512a2b8e41911b6ba005a5b79d6a52a69939fd9b7be8fbe27bf78d6d10
+train_sha256: bf6ae46ba09c987e38bc8a68931fb0e2a733c53ac9a9bba1c3b277463d466bdc
+validation_sha256: 31cf97be258c19f664135d494c00292f763062af61af40faff198b136a2514bd

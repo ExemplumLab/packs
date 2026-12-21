@@ -1,0 +1,6 @@
+schema_version: 1
+id: policy-compliance-basics
+version: 2027-04
+pack_sha256: 02b2e3e1eab27c0fa09fbad460b4bcca0e80421f012dba2ed103271b40a44253
+train_sha256: fe3ab07195db4b824a4f6255a648e035b375b9895669c662d899298e1245037a
+validation_sha256: 3cbbffc5e29f2c0979d34c662e4a673d35a2fa35f6290fdbecc2b45823f819e7

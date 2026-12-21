@@ -1,0 +1,1 @@
+Each case passes only when root_cause, runbook, and next_step match the incident evidence and vocabulary exactly. No LLM judge is used. Incidents are authored synthetic scenarios with no live systems and must not be trained on.

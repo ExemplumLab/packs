@@ -1,0 +1,27 @@
+schema_version: 1
+id: log-anomaly
+version: 2027-04
+title: Log Anomaly Explanation
+description: Read numbered log excerpts, identify an anomaly type, cite exact evidence
+  lines, and select the next diagnostic check.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You analyze numbered logs using the fixed anomaly and next-check
+    vocabularies. Cite only lines that directly show abnormal values and submit with
+    submit_answer exactly once.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 76
+categories:
+- latency
+- errors
+- resources
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

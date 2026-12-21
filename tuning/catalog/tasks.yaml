@@ -1,87 +1,183 @@
 schema_version: 1
 tasks:
-  - id: structured-output
-    title: Structured output
-    family: data-and-language
-    description: Extract fields from messy text into a fixed schema without inventing values.
-    packs:
-      - structured-extraction
-  - id: semantic-routing
-    title: Semantic routing
-    family: data-and-language
-    description: Classify intent, fill slots, and decide whether text supports a claim.
-    packs:
-      - semantic-match
-  - id: log-analysis
-    title: Log analysis
-    family: ops-and-security
-    description: Parse logs and errors, correlate requests, and normalize timestamps.
-    packs:
-      - log-parsing
-  - id: api-integration
-    title: API integration
-    family: integrations
-    description: Build HTTP requests, choose auth, paginate, and recover from API errors.
-    packs:
-      - http-api
-  - id: task-planning
-    title: Task planning
-    family: work
-    description: Order work, assign owners, detect infeasible plans, and replan after changes.
-    packs:
-      - planning
-  - id: agent-tool-use
-    title: Agent tool use
-    family: ops-and-security
-    description: Operate a service through tools with safe sequencing, recovery, and diagnosis.
-    packs:
-      - agent-ops
-  - id: data-governance
-    title: Data governance
-    family: data-and-language
-    description: Find datasets, verify licences, and match format and freshness constraints.
-    packs:
-      - data-sourcing
-  - id: unix-debugging
-    title: Unix debugging
-    family: ops-and-security
-    description: Diagnose failing processes, disks, and service logs from static Unix command output.
-    packs:
-      - unix-debugging
-  - id: unix-admin
-    title: Unix administration
-    family: ops-and-security
-    description: Resolve Unix permissions, systemd, package, filesystem, and cron administration issues.
-    packs:
-      - unix-admin
-  - id: unix-networking
-    title: Unix networking
-    family: ops-and-security
-    description: Diagnose DNS, connectivity, routing, firewall, and TLS failures on Unix hosts.
-    packs:
-      - unix-networking
+- id: structured-output
+  title: Structured output
+  family: data-and-language
+  description: Extract fields from messy text into a fixed schema without inventing
+    values.
+  packs:
+  - structured-extraction
+- id: semantic-routing
+  title: Semantic routing
+  family: data-and-language
+  description: Classify intent, fill slots, and decide whether text supports a claim.
+  packs:
+  - semantic-match
+- id: log-analysis
+  title: Log analysis
+  family: ops-and-security
+  description: Parse logs and errors, correlate requests, and normalize timestamps.
+  packs:
+  - log-parsing
+- id: api-integration
+  title: API integration
+  family: integrations
+  description: Build HTTP requests, choose auth, paginate, and recover from API errors.
+  packs:
+  - http-api
+- id: task-planning
+  title: Task planning
+  family: work
+  description: Order work, assign owners, detect infeasible plans, and replan after
+    changes.
+  packs:
+  - planning
+- id: agent-tool-use
+  title: Agent tool use
+  family: ops-and-security
+  description: Operate a service through tools with safe sequencing, recovery, and
+    diagnosis.
+  packs:
+  - agent-ops
+- id: data-governance
+  title: Data governance
+  family: data-and-language
+  description: Find datasets, verify licences, and match format and freshness constraints.
+  packs:
+  - data-sourcing
+- id: unix-debugging
+  title: Unix debugging
+  family: ops-and-security
+  description: Diagnose failing processes, disks, and service logs from static Unix
+    command output.
+  packs:
+  - unix-debugging
+- id: unix-admin
+  title: Unix administration
+  family: ops-and-security
+  description: Resolve Unix permissions, systemd, package, filesystem, and cron administration
+    issues.
+  packs:
+  - unix-admin
+- id: unix-networking
+  title: Unix networking
+  family: ops-and-security
+  description: Diagnose DNS, connectivity, routing, firewall, and TLS failures on
+    Unix hosts.
+  packs:
+  - unix-networking
+- id: ticket-alert-triage
+  title: Ticket and alert triage
+  family: ops-and-security
+  description: Route support tickets and alerts, assign priority and severity, and
+    identify escalation triggers.
+  packs:
+  - ticket-triage
+- id: intent-content-classification
+  title: Intent and content classification
+  family: data-and-language
+  description: Classify requests into intents and messages or logs into fixed content
+    labels, including abstention.
+  packs:
+  - content-classification
+  - semantic-match
+- id: security-alert-triage
+  title: Security alert triage
+  family: ops-and-security
+  description: Triage security alerts into severity, disposition, and safe response
+    action.
+  packs:
+  - security-triage
+- id: document-extraction
+  title: Document extraction
+  family: data-and-language
+  description: Extract structured fields from invoices, contracts, and forms with
+    fixed schemas and normalization rules.
+  packs:
+  - document-extraction
+  - structured-extraction
+- id: pii-redaction
+  title: PII detection and redaction
+  family: data-and-language
+  description: Detect typed PII in text and produce deterministic redacted output
+    without leaking original identifiers.
+  packs:
+  - pii-redaction
+- id: log-anomaly-explanation
+  title: Log anomaly explanation
+  family: ops-and-security
+  description: Identify log anomalies, cite the exact evidence lines, and choose the
+    next diagnostic check.
+  packs:
+  - log-anomaly
+  - log-parsing
+- id: incident-root-cause
+  title: Incident root cause and runbook selection
+  family: ops-and-security
+  description: Map incident evidence to a root cause, matching runbook, and safe immediate
+    next step.
+  packs:
+  - incident-response
+  - unix-debugging
+- id: policy-compliance
+  title: Compliance and policy checking
+  family: work
+  description: Apply explicit policy clauses and return approve, deny, or escalate
+    with controlling clauses and required actions.
+  packs:
+  - policy-compliance
+- id: llm-judge-guardrails
+  title: LLM output judging and guardrails
+  family: data-and-language
+  description: Evaluate candidate outputs against explicit rubrics and safety rules
+    with deterministic decisions and reason codes.
+  packs:
+  - judge-guardrails
 bundles:
-  - id: unix-ops
-    title: Unix ops
-    description: One model for Unix debugging, administration, and networking tasks.
-    tasks:
-      - unix-debugging
-      - unix-admin
-      - unix-networking
-  - id: ops-json
-    title: Ops JSON
-    description: One model for structured output, semantic routing, log analysis, API integration, and task planning.
-    tasks:
-      - structured-output
-      - semantic-routing
-      - log-analysis
-      - api-integration
-      - task-planning
-  - id: devops-core
-    title: DevOps core
-    description: One model for agent tool use, log analysis, API integration, and task planning.
-    tasks:
-      - agent-tool-use
-      - log-analysis
-      - api-integration
-      - task-planning
+- id: unix-ops
+  title: Unix ops
+  description: One model for Unix debugging, administration, and networking tasks.
+  tasks:
+  - unix-debugging
+  - unix-admin
+  - unix-networking
+- id: ops-json
+  title: Ops JSON
+  description: One model for structured output, semantic routing, log analysis, API
+    integration, and task planning.
+  tasks:
+  - structured-output
+  - semantic-routing
+  - log-analysis
+  - api-integration
+  - task-planning
+- id: devops-core
+  title: DevOps core
+  description: One model for agent tool use, log analysis, API integration, and task
+    planning.
+  tasks:
+  - agent-tool-use
+  - log-analysis
+  - api-integration
+  - task-planning
+- id: triage-classification
+  title: Triage and classification
+  description: One model for ticket triage, content classification, and security alert
+    triage.
+  tasks:
+  - ticket-alert-triage
+  - intent-content-classification
+  - security-alert-triage
+- id: documents-redaction
+  title: Documents and redaction
+  description: One model for document extraction and PII detection/redaction.
+  tasks:
+  - document-extraction
+  - pii-redaction
+- id: logs-incident
+  title: Logs and incident response
+  description: One model for log anomaly explanation and incident root-cause/runbook
+    selection.
+  tasks:
+  - log-anomaly-explanation
+  - incident-root-cause

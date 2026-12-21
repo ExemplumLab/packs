@@ -1,0 +1,27 @@
+schema_version: 1
+id: document-extraction
+version: 2027-04
+title: Document Extraction
+description: Extract normalized invoice, contract, and form fields into strict JSON
+  schemas.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You are a precise extraction agent. Read the document literally,
+    return only the fields in the schema, normalize dates and numbers as instructed,
+    and submit with submit_answer exactly once.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 74
+categories:
+- invoice
+- contract
+- form
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

@@ -1,0 +1,6 @@
+schema_version: 1
+id: security-triage-basics
+version: 2027-04
+pack_sha256: bd72af1af8558ccccf75a8ccc4edb4cd793f2f0de91cd9ae23fbacab5453e97a
+train_sha256: 613bd6d4e6ddea1e012e61f087acc83b682d0d63b7fdf5493921c67b80614e12
+validation_sha256: de80dd9ebdc4b0b968fbde12c8ebd24a2550c177da6f9116e0ffbea6e4d321e6

@@ -1,0 +1,6 @@
+schema_version: 1
+id: ticket-triage-basics
+version: 2027-04
+pack_sha256: 8ea81c78a79cee714c6342dac19cbfdddc394b4d7dae737b2d3cf8dfbfb69a69
+train_sha256: 6fb6dd56dc8c29238ca0e9775fc626d980c8fc4bff35584cb9958ff6030cead4
+validation_sha256: f2005e9d2e13772c6b3748f005a90a402742f7789d0288f12ebbefd967a9df99

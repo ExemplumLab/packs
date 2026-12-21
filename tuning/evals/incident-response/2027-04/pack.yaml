@@ -1,0 +1,26 @@
+schema_version: 1
+id: incident-response
+version: 2027-04
+title: Incident Response
+description: Diagnose an incident from summary evidence and select the matching runbook
+  and immediate next step.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You diagnose incidents using the evidence and the fixed root-cause,
+    runbook, and next-step vocabularies. Submit exactly one answer with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 77
+categories:
+- database
+- deployment
+- queue
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

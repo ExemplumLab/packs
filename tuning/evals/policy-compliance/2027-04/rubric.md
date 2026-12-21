@@ -1,0 +1,1 @@
+Each case passes only when decision, sorted clause list, and required_action match the stated policy rules exactly. No LLM judge is used. Policies and requests are authored synthetic scenarios and must not be trained on.
