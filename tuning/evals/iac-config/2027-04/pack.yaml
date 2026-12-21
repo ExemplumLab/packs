@@ -1,0 +1,26 @@
+schema_version: 1
+id: iac-config
+version: 2027-04
+title: IaC and config review
+description: Review Terraform, Kubernetes, and Ansible snippets against explicit policies
+  and return issue/fix tokens.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You review Terraform, Kubernetes, and Ansible configuration against
+    explicit policies and return the issue and fix token. Submit with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 85
+categories:
+- terraform
+- kubernetes
+- ansible
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

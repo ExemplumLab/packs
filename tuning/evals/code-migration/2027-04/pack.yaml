@@ -1,0 +1,26 @@
+schema_version: 1
+id: code-migration
+version: 2027-04
+title: Legacy code migration
+description: Migrate legacy imports, calls, and configuration to explicit target APIs
+  without leaving legacy tokens.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You migrate legacy Python code to the target internal API using the
+    explicit replacement table. Submit the migrated code with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 84
+categories:
+- imports
+- calls
+- config
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

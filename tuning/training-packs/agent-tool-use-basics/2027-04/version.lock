@@ -1,0 +1,6 @@
+schema_version: 1
+id: agent-tool-use-basics
+version: 2027-04
+pack_sha256: 5e804b23b1e02ab21c370ddcbce70c9d91c8bcb494741ec4b45e83db96e3d28e
+train_sha256: 4d1652bd76446d1e0975eccdc9bb614cdac2c12bc97ad7b2afc6caf89b25bfb0
+validation_sha256: d40f34797780f30b62de80d8df7bd76e84d96296af15af5ec985ed39c4a6fe12

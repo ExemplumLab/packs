@@ -1,0 +1,27 @@
+schema_version: 1
+id: specialist-translation
+version: 2027-04
+title: Specialist translation
+description: Translate specialist medical, legal, and technical text using provided
+  glossary terms while preserving placeholders.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You translate specialist text using the provided glossary and preserve
+    placeholders and locale formats. Submit locale, glossary_used, and translation
+    with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 88
+categories:
+- medical
+- legal
+- technical
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

@@ -1,0 +1,39 @@
+schema_version: 1
+id: support-replies-basics
+version: 2027-04
+title: Support Replies Basics
+description: Independent synthetic training pack for support-reply-drafting.
+task_ids:
+- support-reply-drafting
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_wave2.py
+data:
+  train_uri: tuning/training-packs/support-replies-basics/2027-04/train.jsonl
+  train_sha256: 6cda91375f1e963b8a3ee0ad7cb09df0a572beb3970a0582eb9028caf4d9512f
+  validation_uri: tuning/training-packs/support-replies-basics/2027-04/validation.jsonl
+  validation_sha256: 36197c12a9f91e6ae1c738698e4ba40b75d1c301a877ff4403bb29758777ef2e
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

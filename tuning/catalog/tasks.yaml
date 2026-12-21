@@ -133,6 +133,81 @@ tasks:
     with deterministic decisions and reason codes.
   packs:
   - judge-guardrails
+- id: agent-tool-calling
+  title: Tool and function calling
+  family: integrations
+  description: Choose the right tool and arguments for agent and API tasks.
+  packs:
+  - agent-ops
+  - http-api
+- id: text-to-sql
+  title: Text-to-SQL and query languages
+  family: integrations
+  description: Translate business questions into read-only SQL over fixed schemas
+    and verify returned rows.
+  packs:
+  - sql-ops
+- id: internal-code-completion
+  title: Internal-library code completion
+  family: work
+  description: Complete code using private API, type, and error-handling contracts.
+  packs:
+  - code-completion
+- id: code-review
+  title: Code review
+  family: work
+  description: Return structured findings for code defects, security issues, and style
+    rules.
+  packs:
+  - code-review
+- id: test-generation
+  title: Unit and integration test generation
+  family: work
+  description: Generate pytest test content that includes required coverage tokens
+    and avoids forbidden dependencies.
+  packs:
+  - test-generation
+- id: legacy-code-migration
+  title: Legacy code migration
+  family: work
+  description: Migrate legacy imports, calls, and configuration to explicit target
+    APIs.
+  packs:
+  - code-migration
+- id: iac-config
+  title: Infrastructure as code and config
+  family: ops-and-security
+  description: Review Terraform, Kubernetes, and Ansible snippets against policy rules.
+  packs:
+  - iac-config
+- id: support-reply-drafting
+  title: Customer and helpdesk reply drafting
+  family: work
+  description: Draft support replies with required facts, escalation values, and deterministic
+    constraints.
+  packs:
+  - support-replies
+- id: domain-summarization
+  title: Domain summarisation
+  family: data-and-language
+  description: Summarize calls, cases, and incidents into fixed structures with required
+    facts and no unsupported claims.
+  packs:
+  - domain-summary
+- id: specialist-translation
+  title: Specialist translation
+  family: data-and-language
+  description: Translate specialist text with glossary constraints, placeholders,
+    and locale formats.
+  packs:
+  - specialist-translation
+- id: retrieval-rerank
+  title: Retrieval embeddings and reranking
+  family: data-and-language
+  description: Rank candidate passages for internal-jargon, intent, and temporal queries
+    against deterministic relevance labels.
+  packs:
+  - retrieval-rerank
 bundles:
 - id: unix-ops
   title: Unix ops
@@ -181,3 +256,34 @@ bundles:
   tasks:
   - log-anomaly-explanation
   - incident-root-cause
+- id: tools-query
+  title: Tools and query
+  description: One model for tool/function calling and text-to-SQL.
+  tasks:
+  - agent-tool-calling
+  - text-to-sql
+- id: code-config
+  title: Code and config authoring
+  description: One model for internal code completion, legacy migration, and IaC/config.
+  tasks:
+  - internal-code-completion
+  - legacy-code-migration
+  - iac-config
+- id: code-quality
+  title: Code quality
+  description: One model for code review and test generation.
+  tasks:
+  - code-review
+  - test-generation
+- id: policy-guardrails
+  title: Policy and guardrails
+  description: One model for compliance/policy checking and LLM output judging/guardrails.
+  tasks:
+  - policy-compliance
+  - llm-judge-guardrails
+- id: support-summaries
+  title: Support and summaries
+  description: One model for support reply drafting and domain summarization.
+  tasks:
+  - support-reply-drafting
+  - domain-summarization

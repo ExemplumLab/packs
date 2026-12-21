@@ -1,0 +1,6 @@
+schema_version: 1
+id: code-review-basics
+version: 2027-04
+pack_sha256: b04c62e867e1f1b579965d4e0e12ce776bbaa136479db40b6f950a003e8fc591
+train_sha256: 978a46bf16e2d16319040712e6a34b2f9cbceccb5421797eabbdb17243d50550
+validation_sha256: 675b880e44f20c2d9758c89d3fdd1835de4d92d9cc9c5b21b3d1976031dd2ee7

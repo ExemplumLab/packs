@@ -1,0 +1,1 @@
+Each case passes only when the migrated code contains the required target tokens and no forbidden legacy tokens. No LLM judge is used; snippets are authored synthetic and must not be trained on.

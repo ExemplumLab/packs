@@ -1,0 +1,27 @@
+schema_version: 1
+id: log-anomaly
+version: 2027-05
+title: Log Anomaly Explanation
+description: Read numbered logs, apply explicit anomaly evidence rules, cite exact
+  evidence lines, and select the matching next check.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You analyze numbered logs using the explicit anomaly and evidence-line
+    rules in the prompt. Cite exact abnormal lines and submit with submit_answer exactly
+    once.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 95
+categories:
+- latency
+- errors
+- resources
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

@@ -1,0 +1,40 @@
+schema_version: 1
+id: sql-ops-basics
+version: 2027-04
+title: Text-to-SQL basics
+description: Independent synthetic SQL query authoring examples across library, fleet,
+  and shop schemas with held-out templates.
+task_ids:
+- text-to-sql
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_sql_ops.py
+data:
+  train_uri: tuning/training-packs/sql-ops-basics/2027-04/train.jsonl
+  train_sha256: 52753d14ec309e03dabb6fc31143157bdd1319af8bf3f95a5a429883e4a71a17
+  validation_uri: tuning/training-packs/sql-ops-basics/2027-04/validation.jsonl
+  validation_sha256: 4904273b5445430facd2c6e35078dcb118567497690cefac32a8532cae1aa178
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

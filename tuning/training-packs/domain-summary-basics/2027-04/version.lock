@@ -1,0 +1,6 @@
+schema_version: 1
+id: domain-summary-basics
+version: 2027-04
+pack_sha256: a058b42671e3fab484250bdef0da193f1d0edf6dc2ba84000197bf8c4d8b1616
+train_sha256: 90719e3e60c31feb79be3d43696e51145ea487b8527a67feecc87a577a0fe514
+validation_sha256: 8fbd2e365dd4d9a858721655dcd4390f291213a766fae2b1eeb774c307897632

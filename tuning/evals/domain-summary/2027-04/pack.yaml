@@ -1,0 +1,26 @@
+schema_version: 1
+id: domain-summary
+version: 2027-04
+title: Domain summarization
+description: Summarize calls, cases, and incidents into fixed structures with required
+  facts and forbidden unsupported claims.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You summarize calls, cases, or incidents into the required structure
+    without inventing facts. Submit type, actions, and summary with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 87
+categories:
+- call
+- case
+- incident
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

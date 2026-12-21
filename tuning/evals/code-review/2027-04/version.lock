@@ -1,0 +1,6 @@
+id: code-review
+version: 2027-04
+cases_sha256: ad4a48894af5080304440c0bc8549ca8cb94886b1fdd3905c2666b67c90f8b17
+rubric_sha256: 20bb3effdc99793b49a588173b0eec3427577568c4200cb77bcdaea860ac15dd
+sealed_cases_sha256: dd59b5fad5bf3d6e080dbc90a7e6575d4c14a40f7419ae92afe0bdd00dce809d
+sealed_count: 10

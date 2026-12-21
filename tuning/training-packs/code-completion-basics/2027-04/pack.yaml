@@ -1,0 +1,39 @@
+schema_version: 1
+id: code-completion-basics
+version: 2027-04
+title: Code Completion Basics
+description: Independent synthetic training pack for internal-code-completion.
+task_ids:
+- internal-code-completion
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_wave2.py
+data:
+  train_uri: tuning/training-packs/code-completion-basics/2027-04/train.jsonl
+  train_sha256: c0fe5b8d2f2ea915d9a298fcdde6b8e6b7094e089f56a8608ab3f7a4b49b275b
+  validation_uri: tuning/training-packs/code-completion-basics/2027-04/validation.jsonl
+  validation_sha256: f94b8c8b43af052c072a7b6ff650bde67c8d8fea2b67b492151c1e98cafb2b82
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

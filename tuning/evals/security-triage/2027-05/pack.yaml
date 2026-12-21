@@ -1,0 +1,26 @@
+schema_version: 1
+id: security-triage
+version: 2027-05
+title: Security Alert Triage
+description: Assign severity, disposition, and safe response action to synthetic alerts
+  using explicit allowlist and containment rules.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You triage security alerts using the explicit severity, disposition,
+    action, and allowlist rules in the prompt. Submit exactly one answer with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 93
+categories:
+- false-positive
+- severity
+- containment
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

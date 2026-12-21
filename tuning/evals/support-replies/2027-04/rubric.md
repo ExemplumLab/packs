@@ -1,0 +1,1 @@
+Each case passes only when structured topic/escalation values match and the reply satisfies deterministic required, forbidden, and length constraints. No LLM judge is used; cases are synthetic and must not be trained on.

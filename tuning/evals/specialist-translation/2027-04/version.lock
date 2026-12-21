@@ -1,0 +1,6 @@
+id: specialist-translation
+version: 2027-04
+cases_sha256: 264d62e2feb8628a53b3e1a6040c8f6e262b9097407b1904c749a78bc6acc95c
+rubric_sha256: 55e778a1c3174f1e9f98af4ce61f74e802f827602bc72ac8a1e04df1abdae849
+sealed_cases_sha256: 4d21011b942ab61240051e3e927d881acc4e5de2ce250dc2b5b1c696ecf478e3
+sealed_count: 10

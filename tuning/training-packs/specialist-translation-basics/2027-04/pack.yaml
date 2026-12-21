@@ -1,0 +1,39 @@
+schema_version: 1
+id: specialist-translation-basics
+version: 2027-04
+title: Specialist Translation Basics
+description: Independent synthetic training pack for specialist-translation.
+task_ids:
+- specialist-translation
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_wave2.py
+data:
+  train_uri: tuning/training-packs/specialist-translation-basics/2027-04/train.jsonl
+  train_sha256: b7084806f22fdead62185314496e8f9ecdf1b0579ee91fe16b8a051825ca9a74
+  validation_uri: tuning/training-packs/specialist-translation-basics/2027-04/validation.jsonl
+  validation_sha256: c42a1c7c9393fc106cb6e4bb0e9c75c33ac782a2e0f31390e4eac19fb762160c
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

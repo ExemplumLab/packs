@@ -1,0 +1,26 @@
+schema_version: 1
+id: code-completion
+version: 2027-04
+title: Code completion for internal libraries
+description: Complete internal-library API calls, type annotations, and error handlers
+  from explicit contracts.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You complete internal-library code using the provided API or type
+    contract. Return exactly the requested completion string and submit with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 81
+categories:
+- api-call
+- types
+- error-handling
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

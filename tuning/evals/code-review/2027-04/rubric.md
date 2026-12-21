@@ -1,0 +1,1 @@
+Each case passes only when finding, line, severity, and fix match the explicit review rules. No LLM judge is used; code is authored synthetic and must not be trained on.

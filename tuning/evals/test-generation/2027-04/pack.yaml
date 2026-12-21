@@ -1,0 +1,26 @@
+schema_version: 1
+id: test-generation
+version: 2027-04
+title: Test generation
+description: Write pytest unit, integration, and fixture content containing required
+  test tokens and avoiding forbidden dependencies.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You write concise pytest tests using the required names and fixtures.
+    Submit the framework and test file with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 83
+categories:
+- unit
+- integration
+- fixture
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

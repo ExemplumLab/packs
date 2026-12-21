@@ -1,0 +1,1 @@
+Each case passes only when issue and fix tokens match the explicit policy rules. No LLM judge is used; configs are authored synthetic and must not be trained on.

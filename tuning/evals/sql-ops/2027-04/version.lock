@@ -1,0 +1,6 @@
+id: sql-ops
+version: 2027-04
+cases_sha256: 1c858b5684566f211e08ebd25a922c2ec9ad341955e0a2042fa08895ee23fb06
+rubric_sha256: 49ce32baadb028d76fdc10e24b01df235072ed3e2fe183fc1313d2de248a7893
+sealed_cases_sha256: 0bdc4b784938f6dc4c40ec7e9c181221722cdd9821b5d0facbbcc790a979ec6b
+sealed_count: 10

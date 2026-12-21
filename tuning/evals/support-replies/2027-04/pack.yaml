@@ -1,0 +1,26 @@
+schema_version: 1
+id: support-replies
+version: 2027-04
+title: Support reply drafting
+description: Draft support replies that include policy-required facts, avoid forbidden
+  claims, and fit a character budget.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You draft concise customer replies using required policy facts and
+    never include forbidden claims. Submit topic, escalation, and reply with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 86
+categories:
+- billing
+- technical
+- escalation
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

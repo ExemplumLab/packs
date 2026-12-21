@@ -1,0 +1,26 @@
+schema_version: 1
+id: retrieval-rerank
+version: 2027-04
+title: Retrieval reranking
+description: Rank candidate passages for internal-jargon, intent, and temporal queries;
+  nDCG@3 is checked against deterministic qrels.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You rank candidate passages by relevance to the query. Submit the
+    ordered candidate IDs with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 89
+categories:
+- jargon
+- intent
+- temporal
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

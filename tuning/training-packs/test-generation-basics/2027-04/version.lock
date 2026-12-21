@@ -1,0 +1,6 @@
+schema_version: 1
+id: test-generation-basics
+version: 2027-04
+pack_sha256: 59d8b52e755801960086bc263e4b56eaa96d241dc881b418414d9a8bcef815f7
+train_sha256: b9b5ee4559c5da50fcac3284803d1369986065596febdbbb560cc330ad183aa3
+validation_sha256: e16db858ced42ed377f6b2c29b45f58aa655690956b5768de50c3879a569dadc

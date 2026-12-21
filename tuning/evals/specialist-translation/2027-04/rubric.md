@@ -1,0 +1,1 @@
+Each case passes only when locale/glossary_used match and the translation contains required terms/placeholder and no forbidden source terms. No LLM judge is used; texts are authored synthetic and must not be trained on.

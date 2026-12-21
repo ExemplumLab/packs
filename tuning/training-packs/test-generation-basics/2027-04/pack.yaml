@@ -1,0 +1,39 @@
+schema_version: 1
+id: test-generation-basics
+version: 2027-04
+title: Test Generation Basics
+description: Independent synthetic training pack for test-generation.
+task_ids:
+- test-generation
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_wave2.py
+data:
+  train_uri: tuning/training-packs/test-generation-basics/2027-04/train.jsonl
+  train_sha256: b9b5ee4559c5da50fcac3284803d1369986065596febdbbb560cc330ad183aa3
+  validation_uri: tuning/training-packs/test-generation-basics/2027-04/validation.jsonl
+  validation_sha256: e16db858ced42ed377f6b2c29b45f58aa655690956b5768de50c3879a569dadc
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

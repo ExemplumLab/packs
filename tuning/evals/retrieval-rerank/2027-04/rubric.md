@@ -1,0 +1,1 @@
+Each case passes when the submitted ranking achieves nDCG@3 at least 0.8 against deterministic relevance labels. No LLM judge is used; candidates are authored synthetic and must not be trained on.

@@ -1,0 +1,1 @@
+Each case passes when the submitted SQL executes read-only against its deterministic SQLite fixture and returns the expected normalized rows (order-sensitive only when requested). No LLM judge is used. Fixtures are authored synthetic data and must not be trained on.

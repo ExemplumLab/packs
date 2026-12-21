@@ -1,0 +1,6 @@
+id: retrieval-rerank
+version: 2027-04
+cases_sha256: be94a078b4abd56db87c7177cfa6f770548a6a4e78bba7ec081d1ef6fb051f57
+rubric_sha256: 34cd16e4fce02cefa0195c58b93b07a31809968f9e638b76bf77a00d49c016f3
+sealed_cases_sha256: cd530910e27a895f5595c75db50a2329d45bde860076d611f5db704a8e2661fb
+sealed_count: 10

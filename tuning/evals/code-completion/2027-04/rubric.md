@@ -1,0 +1,1 @@
+Each case passes only when the exact completion string matches the contract in the prompt. No LLM judge is used; completions are authored synthetic contracts and must not be trained on.

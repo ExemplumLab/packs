@@ -1,0 +1,39 @@
+schema_version: 1
+id: agent-tool-use-basics
+version: 2027-04
+title: Agent tool use basics
+description: Independent synthetic tool-call traces for controlled record operations.
+task_ids:
+- agent-tool-calling
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_wave2.py
+data:
+  train_uri: tuning/training-packs/agent-tool-use-basics/2027-04/train.jsonl
+  train_sha256: 4d1652bd76446d1e0975eccdc9bb614cdac2c12bc97ad7b2afc6caf89b25bfb0
+  validation_uri: tuning/training-packs/agent-tool-use-basics/2027-04/validation.jsonl
+  validation_sha256: d40f34797780f30b62de80d8df7bd76e84d96296af15af5ec985ed39c4a6fe12
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

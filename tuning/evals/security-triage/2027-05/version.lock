@@ -1,0 +1,6 @@
+id: security-triage
+version: 2027-05
+cases_sha256: 16a51f27afa5f9c0dc841d8637b68a93d2c64d8fe00e45dc96024611d9ae6d4e
+rubric_sha256: 70cd4de659322786fe1c08b4690c3f0ef30572b5e19204ba01a0e1706c0a377d
+sealed_cases_sha256: 86d85b0f8108cf05b9dbe1e98c9be37581256ef874a064d66f96d69fb398f82a
+sealed_count: 10

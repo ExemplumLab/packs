@@ -1,0 +1,6 @@
+id: log-anomaly
+version: 2027-05
+cases_sha256: 899daa2c0820694fcb88beef1322eb322d380ea5d1e6a6229f7c9b459f3fd70e
+rubric_sha256: 7ae56c519bc2900b1b88552dcf9bffb8af61657bb3670e9a24573461ad93d1bc
+sealed_cases_sha256: ff1d410e066a7d772dd9c815ecdef6584b02770b262715e407dace4fd7d39fe5
+sealed_count: 10

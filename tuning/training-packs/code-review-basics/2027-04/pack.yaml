@@ -1,0 +1,39 @@
+schema_version: 1
+id: code-review-basics
+version: 2027-04
+title: Code Review Basics
+description: Independent synthetic training pack for code-review.
+task_ids:
+- code-review
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_wave2.py
+data:
+  train_uri: tuning/training-packs/code-review-basics/2027-04/train.jsonl
+  train_sha256: 978a46bf16e2d16319040712e6a34b2f9cbceccb5421797eabbdb17243d50550
+  validation_uri: tuning/training-packs/code-review-basics/2027-04/validation.jsonl
+  validation_sha256: 675b880e44f20c2d9758c89d3fdd1835de4d92d9cc9c5b21b3d1976031dd2ee7
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

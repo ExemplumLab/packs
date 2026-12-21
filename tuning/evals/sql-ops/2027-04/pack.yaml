@@ -1,0 +1,26 @@
+schema_version: 1
+id: sql-ops
+version: 2027-04
+title: Text-to-SQL
+description: Write read-only SQLite queries against bundled schemas; deterministic
+  execution compares normalized result rows.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You write one read-only SQLite query for the given schema and business
+    question. Submit exactly one answer with key sql using submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 96
+categories:
+- select
+- aggregate
+- join
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

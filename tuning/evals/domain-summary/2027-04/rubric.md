@@ -1,0 +1,1 @@
+Each case passes only when type/actions match and the summary satisfies deterministic required, forbidden, and length constraints. No LLM judge is used; cases are synthetic and must not be trained on.

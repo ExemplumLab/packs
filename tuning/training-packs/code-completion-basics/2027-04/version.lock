@@ -1,0 +1,6 @@
+schema_version: 1
+id: code-completion-basics
+version: 2027-04
+pack_sha256: ebd31b02eed3b942af6614e642b8acee8f4ff706dbf376ae05239e59744388a9
+train_sha256: c0fe5b8d2f2ea915d9a298fcdde6b8e6b7094e089f56a8608ab3f7a4b49b275b
+validation_sha256: f94b8c8b43af052c072a7b6ff650bde67c8d8fea2b67b492151c1e98cafb2b82

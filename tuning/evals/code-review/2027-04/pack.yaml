@@ -1,0 +1,26 @@
+schema_version: 1
+id: code-review
+version: 2027-04
+title: Code review
+description: Find one structured code-review finding using explicit rules and return
+  the matching line, severity, and fix.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You review code against explicit rules and return one structured
+    finding. Submit exactly one answer with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 82
+categories:
+- bug
+- security
+- style
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

@@ -1,0 +1,6 @@
+id: iac-config
+version: 2027-04
+cases_sha256: 47b775bab6f655f99c03b879cbb2b26e6efe8c7da3299d2f4316a5f36a2a81ee
+rubric_sha256: 8c481cf9beef189e04ec1eea911ff1e2da61e162ee9a2d2f7eb5b98f96b9f9d2
+sealed_cases_sha256: 3282d6e7e50e608f1239ed55ab9e293755dd19ba3431c61841d27c17a07a852f
+sealed_count: 10

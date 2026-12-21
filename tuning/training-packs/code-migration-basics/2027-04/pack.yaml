@@ -1,0 +1,39 @@
+schema_version: 1
+id: code-migration-basics
+version: 2027-04
+title: Legacy Migration Basics
+description: Independent synthetic training pack for legacy-code-migration.
+task_ids:
+- legacy-code-migration
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_applied_wave2.py
+data:
+  train_uri: tuning/training-packs/code-migration-basics/2027-04/train.jsonl
+  train_sha256: 218997fd3308482ba71a90ec63969c3cda73312dad1cd9b82ae55fb048d52cc9
+  validation_uri: tuning/training-packs/code-migration-basics/2027-04/validation.jsonl
+  validation_sha256: 4cb8aef5e65f5608dd353a558aedd263a109f640ff747732e3471bf63a2f707b
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

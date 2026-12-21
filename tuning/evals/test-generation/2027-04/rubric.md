@@ -1,0 +1,1 @@
+Each case passes only when the submitted test file includes all required deterministic tokens and none of the forbidden tokens. No LLM judge is used; cases are authored synthetic contracts and must not be trained on.

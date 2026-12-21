@@ -1,0 +1,6 @@
+schema_version: 1
+id: support-replies-basics
+version: 2027-04
+pack_sha256: 0ab147dca181b9b432cb36037b5a0116c9d9387144f3953dbcc71f2f46de01f3
+train_sha256: 6cda91375f1e963b8a3ee0ad7cb09df0a572beb3970a0582eb9028caf4d9512f
+validation_sha256: 36197c12a9f91e6ae1c738698e4ba40b75d1c301a877ff4403bb29758777ef2e
