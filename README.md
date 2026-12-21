@@ -20,6 +20,8 @@ tuning/
   schema/                          # JSON schemas
   catalog/tasks.yaml               # task and pack mapping used by validators
 ml/                                # vendored validation/loading library and tests
+packages/content/                  # canonical content validators shared with CI
+packages/mcp/                      # public contributor MCP server (community-llm-mcp)
 packages/protocol/                 # shared protocol models used by the library
 scripts/                           # validation and preflight scripts
 docs/                              # pack format and splits documentation
@@ -43,6 +45,17 @@ uv run python scripts/preflight_pack.py tuning/evals/<pack>/<version>
 # or
 uv run python scripts/preflight_pack.py tuning/training-packs/<pack>/<version>
 ```
+
+Optional local contributor MCP server for anonymous v3 reads plus read-only validation,
+scaffolding, and PR-guide tools (no platform API key or repository write token required):
+
+```sh
+uv run --package community-llm-mcp exemplumlab-mcp \
+  --api-url http://127.0.0.1:8000 \
+  --content-root .
+```
+
+See [packages/mcp/README.md](packages/mcp/README.md) for tool details and HTTP mode flags.
 
 ## Rules
 

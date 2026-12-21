@@ -168,6 +168,34 @@ issues). Withdrawal PRs are append-only: add a new record; modifying, renaming, 
 existing record is rejected because platform ingestion retains withdrawn targets and treats removal
 as non-retraction. Do not publish personal data in the record or issue.
 
+## Local validation and contributor MCP
+
+In addition to the repository scripts and tests, the public content checkout includes a
+read-only contributor MCP server (`community-llm-mcp` under `packages/mcp/`). It requires no
+platform API key or repository write credentials and never writes to your checkout:
+
+```sh
+uv sync --all-packages
+uv run --package community-llm-mcp exemplumlab-mcp \
+  --api-url http://127.0.0.1:8000 \
+  --content-root .
+```
+
+Its local helpers are:
+
+- `validate_contribution(kind, path)` — validate a relative path under the content root with
+  the same validators as CI; absolute paths, `..` traversal, and symlink escapes are rejected.
+- `scaffold_contribution(kind, id, version)` — return template files in memory without writing
+  them; refuses targets that already exist. Recipe ids use `<model>/<task>` and run ids use
+  `<pack>/<model>` with the pack version.
+- `get_contribution_guide()` — concise PR checklist, fork/branch steps, validation commands,
+  `git`/`gh` GitHub-auth instructions, and verification policy.
+
+Merged community run reports remain unverified (`self_reported` / `community_pr`) until a
+platform admin verifies them; merging a PR never marks a run verified. `uv run pytest` includes
+the package tests under `packages/mcp/tests`. See
+[packages/mcp/README.md](packages/mcp/README.md) for installation, stdio, and HTTP mode details.
+
 ## Pull request checklist
 
 - [ ] The PR is focused, in one content lane, and does not modify an existing merged version.

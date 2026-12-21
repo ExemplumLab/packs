@@ -15,6 +15,13 @@ from urllib.parse import unquote, urlparse
 from community_llm_protocol import FRAMEWORK_VERSION
 
 from community_llm_mcp.client import ExemplumLabAPIError, ExemplumLabClient
+from community_llm_mcp.contributions import (
+    CONTRIBUTION_KINDS,
+    ContributionError,
+    get_contribution_guide,
+    scaffold_contribution,
+    validate_contribution,
+)
 
 LOGGER = logging.getLogger("exemplumlab.mcp")
 
@@ -313,9 +320,85 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
         "description": "Read public v3 agent endpoints and optional x402 payment terms.",
         "inputSchema": _schema(),
     },
+    {
+        "name": "validate_contribution",
+        "title": "Validate a contribution",
+        "description": (
+            "Validate a contribution path under the configured content root with the same "
+            "validators as content CI. kind is one of eval_pack, training_pack, recipe, model, "
+            "run, or withdrawal; path must be a relative POSIX path matching the kind prefix. "
+            "Rejects absolute paths, traversal, and symlink escapes. Returns a JSON "
+            "ValidationReport with ok, errors, and warnings."
+        ),
+        "inputSchema": _schema(
+            {
+                "kind": {
+                    "type": "string",
+                    "enum": list(CONTRIBUTION_KINDS),
+                },
+                "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "description": (
+                        "Relative POSIX path under the content root, e.g. "
+                        "tuning/evals/<pack>/<version>."
+                    ),
+                },
+            },
+            ["kind", "path"],
+        ),
+    },
+    {
+        "name": "scaffold_contribution",
+        "title": "Scaffold contribution files",
+        "description": (
+            "Return template files for a new eval_pack, training_pack, recipe, model, run, or "
+            'withdrawal as {"files": {relative_path: content}} without writing to the content '
+            "checkout. Validates id/version formats and returns an error if the target already "
+            "exists. Recipe ids use <model>/<task>; run ids use <pack>/<model> with the pack "
+            "version."
+        ),
+        "inputSchema": _schema(
+            {
+                "kind": {
+                    "type": "string",
+                    "enum": list(CONTRIBUTION_KINDS),
+                },
+                "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "description": (
+                        "Contribution id (slug, pack id, or <model>/<task> / <pack>/<model> "
+                        "composite for recipe/run)."
+                    ),
+                },
+                "version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "YYYY-MM version for versioned content.",
+                },
+            },
+            ["kind", "id"],
+        ),
+    },
+    {
+        "name": "get_contribution_guide",
+        "title": "Get the contribution guide",
+        "description": (
+            "Return concise markdown PR checklist, fork and PR steps, local validation "
+            "commands, git/gh GitHub authentication instructions, and run verification policy."
+        ),
+        "inputSchema": _schema(),
+    },
 ]
 
 TOOL_READ_METHODS: dict[str, str] = {tool["name"]: tool["name"] for tool in TOOL_DEFINITIONS}
+LOCAL_TOOL_NAMES: frozenset[str] = frozenset(
+    {"validate_contribution", "scaffold_contribution", "get_contribution_guide"}
+)
 
 DOC_RESOURCES: dict[str, tuple[str, str, str]] = {
     "exemplumlab://docs/pack-format": (
@@ -523,8 +606,10 @@ class McpServer:
                 "verification state and source: verified/platform records are platform-verified, "
                 "while self_reported/community_pr records are unverified community PR "
                 "submissions. Reads are anonymous; contribute content through GitHub pull "
-                "requests to https://github.com/ExemplumLab/packs. Never train on dev or sealed "
-                "eval cases and never include sealed content or outputs."
+                "requests to https://github.com/ExemplumLab/packs. Use validate_contribution, "
+                "scaffold_contribution, and get_contribution_guide for local validation and PR "
+                "preparation. Never train on dev or sealed eval cases and never include sealed "
+                "content or outputs."
             ),
         }
 
@@ -537,7 +622,11 @@ class McpServer:
             payload = self._dispatch_tool(name, arguments)
         except (ToolError, ExemplumLabAPIError) as exc:
             return _tool_error(str(exc))
-        text = json.dumps(payload, indent=2, sort_keys=True, default=str)
+        text = (
+            payload
+            if isinstance(payload, str)
+            else json.dumps(payload, indent=2, sort_keys=True, default=str)
+        )
         return {"content": [{"type": "text", "text": text}], "isError": False}
 
     def _dispatch_tool(self, name: str, args: dict[str, Any]) -> Any:
@@ -545,6 +634,8 @@ class McpServer:
         if definition is None:
             raise ToolError(f"unknown tool {name!r}")
         _validate_arguments(definition["inputSchema"], args)
+        if name in LOCAL_TOOL_NAMES:
+            return self._dispatch_local_tool(name, args)
         method_name = TOOL_READ_METHODS.get(name)
         if method_name is None:
             raise ToolError(f"tool {name!r} is not implemented")
@@ -552,6 +643,25 @@ class McpServer:
         if method is None:
             raise ToolError(f"tool {name!r} is not supported by this client")
         return method(**args)
+
+    def _dispatch_local_tool(self, name: str, args: dict[str, Any]) -> Any:
+        try:
+            if name == "validate_contribution":
+                return validate_contribution(
+                    self.content_root,
+                    kind=args["kind"],
+                    path=args["path"],
+                )
+            if name == "scaffold_contribution":
+                return scaffold_contribution(
+                    self.content_root,
+                    kind=args["kind"],
+                    id=args["id"],
+                    version=args.get("version"),
+                )
+            return get_contribution_guide()
+        except ContributionError as exc:
+            raise ToolError(str(exc)) from exc
 
     def _list_resources(self) -> list[dict[str, Any]]:
         return [
