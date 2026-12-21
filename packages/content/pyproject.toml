@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "community-llm-content"
+version = "0.2.0"
+description = "ExemplumLab public content validation package"
+requires-python = ">=3.12"
+dependencies = [
+  "community-llm-protocol",
+  "community-llm-ml",
+  "pydantic>=2.9",
+  "pyyaml>=6.0",
+]
+
+[tool.uv.sources]
+community-llm-protocol = { workspace = true }
+community-llm-ml = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/community_llm_content"]

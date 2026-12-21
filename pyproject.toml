@@ -16,7 +16,7 @@ dev = [
 ]
 
 [tool.uv.workspace]
-members = ["ml", "packages/protocol"]
+members = ["ml", "packages/content", "packages/protocol"]
 
 [tool.ruff]
 target-version = "py312"
@@ -24,7 +24,7 @@ line-length = 100
 src = ["ml", "packages", "scripts"]
 
 [tool.pytest.ini_options]
-testpaths = ["ml/tests"]
-pythonpath = [".", "ml/src", "packages/protocol/src", "scripts"]
+testpaths = ["ml/tests", "packages/content/tests"]
+pythonpath = [".", "ml/src", "packages/content/src", "packages/protocol/src", "scripts"]
 addopts = "-q"
 asyncio_default_fixture_loop_scope = "function"
