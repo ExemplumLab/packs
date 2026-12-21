@@ -32,8 +32,8 @@ models/
   [docs/run-format.md](docs/run-format.md), [docs/model-format.md](docs/model-format.md), and
   `tuning/README.md`.
 - Never include secrets, credentials, personal data, private conversations, sealed eval content,
-  sealed run outputs, or unlicensed material. Public content uses project URLs only
-  (`github.com/ExemplumLab/...`), not personal GitHub links or contact details.
+  sealed run outputs, or unlicensed material. Public content uses safe HTTPS project URLs only
+  (`https://github.com/ExemplumLab/...`), not personal GitHub links or contact details.
 - Merged eval, training-pack, and recipe versions are immutable. Fixes create a new version; do not
   edit, delete, or add files inside an existing version directory.
 - Keep content lanes separate: an eval change, a training/recipe change, a model change, a run
@@ -75,16 +75,17 @@ models/
   as the content they describe.
 - Run PRs may contain only new `tuning/runs/**` files. Withdrawal PRs may contain only
   `tuning/withdrawals/**` files.
-- Documentation (`docs/**`, `CONTRIBUTING.md`, `tuning/README.md`) and other non-lane files are
-  not accepted in content PRs by the scope check; propose documentation corrections in an issue so
-  maintainers can update them in a maintainer-controlled PR.
-- Trusted machinery paths — `.github/workflows/**`, `packages/**`, `scripts/validate_*.py`,
-  `scripts/check_pr_scope.py`, `tuning/schema/**`, `pyproject.toml`, and `uv.lock` — are
-  maintainer-owned. CI requires the `maintainer-schema-change` label for changes to those paths,
-  and CODEOWNERS requires maintainer review.
+- Maintainer-owned maintenance paths — `.github/**`, `docs/**`, `ml/**`, `packages/**`,
+  `scripts/**`, `tuning/schema/**`, `CONTRIBUTING.md`, `README.md`, `tuning/README.md`,
+  `CODE_OF_CONDUCT.md`, `LICENSE`, `SECURITY.md`, `.gitignore`, `pyproject.toml`, and `uv.lock` —
+  are not part of contributor content PRs. CI requires the `maintainer-schema-change` label for
+  changes to those paths, and CODEOWNERS requires maintainer review. Maintainers can update docs,
+  templates, validators, tests, and schemas in a labeled PR; contributors should open an issue or
+  ask a maintainer to make the change.
 
-Validator/workflow/schema files must not be changed by contributor content PRs. If you believe a
-validator has a gap, open an issue or a separate maintainer-approved machinery PR.
+Validator, test, workflow, and schema files must not be changed by contributor content PRs. If you
+believe a validator has a gap or docs need an update, open an issue or a separate
+maintainer-approved machinery PR carrying the `maintainer-schema-change` label.
 
 ## Evaluation packs
 
@@ -92,7 +93,10 @@ validator has a gap, open an issue or a separate maintainer-approved machinery P
 2. Grow a supported pack to 30 dev items under `tuning/evals/<pack>/<version>/` with
    `pack.yaml`, `cases.jsonl`, `rubric.md`, and `version.lock`.
 3. Add a scripted fake-client expected-sequence test under `ml/tests/` proving the pack runs
-   without a GPU.
+   without a GPU. Because `ml/**` is maintainer-owned machinery, contribute that test either in a
+   separate maintainer-approved machinery PR carrying the `maintainer-schema-change` label, or
+   coordinate with maintainers so it is added only under that label; do not mix `ml/**` into an
+   unlabeled content-lane PR.
 4. Run validation and preflight:
    ```sh
    uv sync --all-packages
@@ -163,8 +167,8 @@ issues). Do not publish personal data in the record or issue.
 - [ ] No sealed content, secrets, personal data, or private data is included.
 - [ ] License, provenance, and data rights are documented.
 - [ ] Public URLs are project URLs only.
-- [ ] `tuning/catalog` changes accompany the same eval or training lane; docs/machinery changes are
-      left to maintainers.
+- [ ] `tuning/catalog` changes accompany the same eval or training lane; docs/tests/machinery
+      changes are left to maintainers or made only in a `maintainer-schema-change` labeled PR.
 - [ ] Community run reports are not marked verified.
 - [ ] I have reviewed AI-assisted changes and can explain them.
 

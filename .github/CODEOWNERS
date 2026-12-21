@@ -3,13 +3,22 @@
 
 * @ExemplumLab/maintainers
 
-# Trusted validation boundary: workflows, validators, schemas, and dependencies
-# are maintainer-controlled and require maintainer review.
+# Trusted validation/maintenance boundary: workflows, docs/templates, validators,
+# tests, schemas, and dependencies are maintainer-controlled and require maintainer
+# review.
 /.github/ @ExemplumLab/maintainers
 /.github/workflows/ @ExemplumLab/maintainers
+/docs/ @ExemplumLab/maintainers
+/ml/ @ExemplumLab/maintainers
 /packages/ @ExemplumLab/maintainers
 /scripts/ @ExemplumLab/maintainers
 /tuning/schema/ @ExemplumLab/maintainers
+/CONTRIBUTING.md @ExemplumLab/maintainers
+/README.md @ExemplumLab/maintainers
+/tuning/README.md @ExemplumLab/maintainers
+/CODE_OF_CONDUCT.md @ExemplumLab/maintainers
+/LICENSE @ExemplumLab/maintainers
+/SECURITY.md @ExemplumLab/maintainers
 /pyproject.toml @ExemplumLab/maintainers
 /uv.lock @ExemplumLab/maintainers
 

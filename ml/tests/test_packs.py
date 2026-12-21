@@ -133,6 +133,25 @@ def test_lock_drift_detected(tmp_path: Path) -> None:
     assert any("cases_sha256" in error for error in errors)
 
 
+def test_load_pack_rejects_symlinked_files_and_directories(tmp_path: Path) -> None:
+    path = make_pack(tmp_path)
+    outside = tmp_path.parent / f"{tmp_path.name}-outside.md"
+    outside.write_text("SECRET")
+    (path / "rubric.md").unlink()
+    (path / "rubric.md").symlink_to(outside)
+    with pytest.raises(PackError, match="symlink"):
+        load_pack(path)
+
+    outside_dir = tmp_path.parent / f"{tmp_path.name}-pack-link"
+    target = tmp_path / "linked-pack"
+    (tmp_path / "source").mkdir()
+    linked_source = make_pack(tmp_path / "source")
+    linked_source.rename(outside_dir)
+    target.symlink_to(outside_dir, target_is_directory=True)
+    with pytest.raises(PackError, match="symlink"):
+        load_pack(target)
+
+
 def test_temperature_must_be_zero(tmp_path: Path) -> None:
     path = make_pack(tmp_path)
     spec = yaml.safe_load((path / "pack.yaml").read_text())

@@ -25,14 +25,23 @@ _IMMUTABLE_ROOTS: tuple[str, ...] = (
 )
 _CATALOG_PREFIX = "tuning/catalog/"
 _PROTECTED_PREFIXES: tuple[str, ...] = (
-    ".github/workflows/",
+    ".github/",
+    "docs/",
+    "ml/",
     "packages/",
+    "scripts/",
     "tuning/schema/",
 )
 _PROTECTED_EXACT = frozenset(
     {
-        "scripts/check_pr_scope.py",
+        ".gitignore",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
         "pyproject.toml",
+        "tuning/README.md",
         "uv.lock",
     }
 )
@@ -81,11 +90,7 @@ def _is_safe_path(path: str) -> bool:
 
 
 def _is_protected(path: str) -> bool:
-    if path in _PROTECTED_EXACT or path.startswith(_PROTECTED_PREFIXES):
-        return True
-    if path.startswith("scripts/validate_") and path.endswith(".py"):
-        return "/" not in path[len("scripts/") :]
-    return False
+    return path in _PROTECTED_EXACT or path.startswith(_PROTECTED_PREFIXES)
 
 
 def _is_immutable_root(path: str) -> bool:

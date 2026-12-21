@@ -3,36 +3,22 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 from typing import Any, Literal
-from urllib.parse import urlsplit
 
 import yaml
+from community_llm_ml.public_urls import (
+    ALLOWED_GITHUB_PREFIX as ALLOWED_GITHUB_PREFIX,
+)
+from community_llm_ml.public_urls import validate_public_text, validate_public_url
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 MODEL_SLUG = r"^[a-z0-9][a-z0-9.-]{1,40}$"
 PROFILE_ID = r"^[a-z0-9][a-z0-9._-]{0,79}$"
-ALLOWED_GITHUB_PREFIX = "https://github.com/ExemplumLab/"
-_GITHUB_URL_RE = re.compile(r"(?:https?://)?(?:www\.)?github\.com/\S*", re.IGNORECASE)
 
 
 def _validate_public_url(value: str, label: str) -> str:
-    if value != value.strip():
-        raise ValueError(f"{label} must not contain leading or trailing whitespace")
-    parsed = urlsplit(value)
-    if parsed.scheme.lower() not in {"http", "https"} or not parsed.hostname:
-        raise ValueError(f"{label} must be an http(s) URL")
-    if parsed.username is not None or parsed.password is not None:
-        raise ValueError(f"{label} must not include credentials")
-    host = parsed.hostname.lower()
-    if (host == "github.com" or host == "www.github.com" or host.endswith(".github.com")) and (
-        not value.startswith(ALLOWED_GITHUB_PREFIX) or ".." in parsed.path.split("/")
-    ):
-        raise ValueError(
-            f"{label} github.com URLs must be project URLs under {ALLOWED_GITHUB_PREFIX}"
-        )
-    return value
+    return validate_public_url(value, label)
 
 
 class ModelMetadata(BaseModel):
@@ -72,12 +58,7 @@ class ModelMetadata(BaseModel):
     def _notes_urls(cls, value: str | None) -> str | None:
         if value is None:
             return None
-        for match in _GITHUB_URL_RE.finditer(value):
-            if not match.group(0).startswith(ALLOWED_GITHUB_PREFIX):
-                raise ValueError(
-                    f"notes github.com URLs must be project URLs under {ALLOWED_GITHUB_PREFIX}"
-                )
-        return value
+        return validate_public_text(value, "notes")
 
     @model_validator(mode="after")
     def _variant_consistency(self) -> ModelMetadata:
@@ -117,12 +98,7 @@ class ServingProfile(BaseModel):
     def _notes_urls(cls, value: str | None) -> str | None:
         if value is None:
             return None
-        for match in _GITHUB_URL_RE.finditer(value):
-            if not match.group(0).startswith(ALLOWED_GITHUB_PREFIX):
-                raise ValueError(
-                    f"notes github.com URLs must be project URLs under {ALLOWED_GITHUB_PREFIX}"
-                )
-        return value
+        return validate_public_text(value, "notes")
 
 
 def model_metadata_schema_json() -> str:

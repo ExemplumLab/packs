@@ -9,9 +9,12 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Literal
 
 import yaml
+from community_llm_ml.public_urls import validate_public_text
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 WITHDRAWAL_SLUG_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}\Z")
+MAX_WITHDRAWAL_BYTES = 64 * 1024
+MAX_WITHDRAWAL_NOTES_LENGTH = 2000
 _TARGET_PREFIXES: tuple[str, ...] = (
     "tuning/evals/",
     "tuning/pilots/",
@@ -61,12 +64,19 @@ class WithdrawalRecord(BaseModel):
     target: str = Field(min_length=1, max_length=500)
     reason: Literal["privacy", "license", "safety", "correction"]
     requested_at: datetime
-    notes: str | None = None
+    notes: str | None = Field(default=None, max_length=MAX_WITHDRAWAL_NOTES_LENGTH)
 
     @field_validator("target")
     @classmethod
     def _target(cls, value: str) -> str:
         return _validate_target_format(value)
+
+    @field_validator("notes")
+    @classmethod
+    def _notes(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return validate_public_text(value, "notes", max_length=MAX_WITHDRAWAL_NOTES_LENGTH)
 
 
 def _contained_path(root_resolved: Path, path: Path) -> Path | None:
@@ -106,10 +116,24 @@ def _read_mapping(path: Path, resolved: Path) -> tuple[dict[str, Any] | None, st
     if not resolved.is_file():
         return None, "expected a YAML file"
     try:
-        raw = yaml.safe_load(resolved.read_text())
+        size = resolved.stat().st_size
+    except OSError as exc:
+        return None, f"cannot stat file: {exc}"
+    if size > MAX_WITHDRAWAL_BYTES:
+        return None, f"file size {size} exceeds maximum {MAX_WITHDRAWAL_BYTES} bytes"
+    try:
+        raw_bytes = resolved.read_bytes()
+    except OSError as exc:
+        return None, f"cannot read file: {exc}"
+    if len(raw_bytes) > MAX_WITHDRAWAL_BYTES:
+        return None, f"file size {len(raw_bytes)} exceeds maximum {MAX_WITHDRAWAL_BYTES} bytes"
+    try:
+        raw = yaml.safe_load(raw_bytes.decode("utf-8"))
+    except UnicodeDecodeError as exc:
+        return None, f"cannot read file: {exc}"
     except yaml.YAMLError as exc:
         return None, f"invalid YAML: {exc}"
-    except (OSError, UnicodeError, ValueError) as exc:
+    except (OSError, ValueError) as exc:
         return None, f"cannot read file: {exc}"
     if not isinstance(raw, dict):
         return None, "expected a YAML mapping"

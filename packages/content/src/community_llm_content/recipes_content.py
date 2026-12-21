@@ -9,10 +9,12 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 import yaml
+from community_llm_ml.public_urls import has_unsafe_path_segments, validate_public_url
 from community_llm_ml.recipes import (
     load_manifest,
     load_recipe,
     sha256_file,
+    validate_local_assets,
     validate_manifest,
 )
 
@@ -145,6 +147,10 @@ def _validate_asset_uri(
     if "://" in uri:
         scheme = uri.split("://", 1)[0].lower()
         if scheme in _REMOTE_SCHEMES:
+            try:
+                validate_public_url(uri, label)
+            except ValueError as exc:
+                return [f"{recipe_path}: {exc}"]
             return []
         return [
             (
@@ -175,7 +181,7 @@ def _validate_asset_uri(
 
     normalized = uri.replace("\\", "/")
     parts = PurePosixPath(normalized).parts
-    if any(part == ".." for part in parts):
+    if any(part == ".." for part in parts) or has_unsafe_path_segments("/" + normalized):
         return [f"{recipe_path}: {label} URI escapes repository root (got {uri!r})"]
     normalized_path = posixpath.normpath(normalized)
     if normalized_path in {"", ".", ".."} or normalized_path.startswith("../"):
@@ -285,6 +291,7 @@ def _validate_recipe_file(
     ):
         if uri is not None:
             errors.extend(_validate_asset_uri(root, root_resolved, recipe_path, label, uri))
+    errors.extend(f"{recipe_path}: {error}" for error in validate_local_assets(recipe, root))
 
     if model is not None:
         model_path = root / "models" / f"{model}.yaml"

@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import stat
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Any, Literal
@@ -187,14 +189,60 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def load_pack(path: Path) -> LoadedPack:
+def _resolve_contained(path: Path, root: Path) -> Path | None:
+    try:
+        resolved = path.resolve(strict=False)
+    except (OSError, RuntimeError, ValueError):
+        return None
+    if not resolved.is_relative_to(Path(root).resolve(strict=False)):
+        return None
+    return resolved
+
+
+def _lexically_contained(path: Path, root: Path) -> bool:
+    return Path(os.path.abspath(path)).is_relative_to(Path(os.path.abspath(root)))
+
+
+def _require_regular_file(
+    file_path: Path,
+    *,
+    root: Path | None,
+    missing_message: str,
+) -> None:
+    if root is not None:
+        if not _lexically_contained(file_path, root):
+            raise PackError(f"{file_path}: path escapes repository root")
+        if _resolve_contained(file_path, root) is None:
+            raise PackError(f"{file_path}: path escapes repository root via symlink")
+    try:
+        mode = file_path.lstat().st_mode
+    except FileNotFoundError:
+        raise PackError(missing_message) from None
+    except OSError as exc:
+        raise PackError(f"{file_path}: cannot stat file: {exc}") from exc
+    if stat.S_ISLNK(mode):
+        raise PackError(f"{file_path}: symlinked files are not allowed")
+    if not stat.S_ISREG(mode):
+        raise PackError(f"{file_path}: expected a regular file")
+
+
+def load_pack(path: Path, *, root: Path | None = None) -> LoadedPack:
     path = Path(path)
+    if path.is_symlink():
+        raise PackError(f"{path}: symlinked pack directories are not allowed")
+    if root is not None and (
+        not _lexically_contained(path, root) or _resolve_contained(path, root) is None
+    ):
+        raise PackError(f"{path}: path escapes repository root")
     spec_path = path / "pack.yaml"
     cases_path = path / "cases.jsonl"
     rubric_path = path / "rubric.md"
     for required in (spec_path, cases_path, rubric_path):
-        if not required.exists():
-            raise PackError(f"{path}: missing {required.name}")
+        _require_regular_file(
+            required,
+            root=root,
+            missing_message=f"{path}: missing {required.name}",
+        )
 
     try:
         spec = PackSpec.model_validate(yaml.safe_load(spec_path.read_text()))
@@ -202,10 +250,16 @@ def load_pack(path: Path) -> LoadedPack:
         raise PackError(f"{spec_path}: {exc}") from exc
     except yaml.YAMLError as exc:
         raise PackError(f"{spec_path}: invalid yaml: {exc}") from exc
+    except OSError as exc:
+        raise PackError(f"{spec_path}: cannot read file: {exc}") from exc
 
     cases: list[PackCase] = []
     seen: set[str] = set()
-    for line_number, line in enumerate(cases_path.read_text().splitlines(), start=1):
+    try:
+        cases_text = cases_path.read_text()
+    except OSError as exc:
+        raise PackError(f"{cases_path}: cannot read file: {exc}") from exc
+    for line_number, line in enumerate(cases_text.splitlines(), start=1):
         if not line.strip():
             continue
         try:
@@ -235,24 +289,40 @@ def load_pack(path: Path) -> LoadedPack:
     if unused:
         raise PackError(f"{spec_path}: unused categories {sorted(unused)}")
 
+    try:
+        cases_sha256 = sha256_file(cases_path)
+        rubric_sha256 = sha256_file(rubric_path)
+        pack_sha256 = sha256_file(spec_path)
+    except OSError as exc:
+        raise PackError(f"{path}: cannot hash pack files: {exc}") from exc
     return LoadedPack(
         path=path,
         spec=spec,
         cases=cases,
-        cases_sha256=sha256_file(cases_path),
-        rubric_sha256=sha256_file(rubric_path),
-        pack_sha256=sha256_file(spec_path),
+        cases_sha256=cases_sha256,
+        rubric_sha256=rubric_sha256,
+        pack_sha256=pack_sha256,
     )
 
 
-def load_version_lock(path: Path) -> VersionLock:
+def load_version_lock(path: Path, *, root: Path | None = None) -> VersionLock:
+    path = Path(path)
+    if path.is_symlink():
+        raise PackError(f"{path}: symlinked pack directories are not allowed")
     lock_path = path / "version.lock"
-    if not lock_path.exists():
+    if not lock_path.exists() and not lock_path.is_symlink():
         raise PackError(f"{path}: missing version.lock")
+    _require_regular_file(
+        lock_path,
+        root=root,
+        missing_message=f"{path}: missing version.lock",
+    )
     try:
         return VersionLock.model_validate(yaml.safe_load(lock_path.read_text()))
     except (ValidationError, yaml.YAMLError) as exc:
         raise PackError(f"{lock_path}: {exc}") from exc
+    except OSError as exc:
+        raise PackError(f"{lock_path}: cannot read file: {exc}") from exc
 
 
 def verify_version_lock(pack: LoadedPack) -> list[str]:

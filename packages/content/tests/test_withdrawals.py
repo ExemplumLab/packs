@@ -135,6 +135,60 @@ def test_withdrawal_rejects_symlink_escapes_without_reading(tmp_path: Path) -> N
     assert any("escape" in error.lower() or "symlink" in error.lower() for error in errors)
 
 
+@pytest.mark.parametrize(
+    ("notes", "expected"),
+    [
+        ("See https://github.com./alice/demo", "github.com/ExemplumLab"),
+        ("See https://GITHUB.com/alice/demo", "github.com/ExemplumLab"),
+        ("See https://github.com/ExemplumLab/%2e%2e/alice", "traversal"),
+        ("See https://user:pass@github.com/ExemplumLab/packs", "credentials"),
+        ("See http://example.com/demo", "https"),
+        ("Contact alice@example.com", "contact details"),
+        ("See github.com/ExemplumLab/packs", "github.com/ExemplumLab"),
+    ],
+)
+def test_withdrawal_notes_enforce_public_url_policy(
+    tmp_path: Path, notes: str, expected: str
+) -> None:
+    _write(tmp_path / "tuning" / "evals" / "demo" / "2027-01" / "pack.yaml", "schema_version: 1\n")
+    _write_withdrawal(tmp_path, notes=notes)
+    errors = validate_withdrawals(tmp_path)
+    assert errors
+    assert any(expected in error or expected in error.lower() for error in errors), errors
+
+
+def test_withdrawal_notes_allow_project_url_and_alias_and_limit_length(tmp_path: Path) -> None:
+    _write(tmp_path / "tuning" / "evals" / "demo" / "2027-01" / "pack.yaml", "schema_version: 1\n")
+    _write_withdrawal(
+        tmp_path,
+        notes="Project https://github.com/ExemplumLab/packs; contact hello@exemplumlab.com",
+    )
+    assert validate_withdrawals(tmp_path) == []
+
+    _write_withdrawal(tmp_path, notes="x" * 2001)
+    errors = validate_withdrawals(tmp_path)
+    assert any("notes" in error and "2000" in error for error in errors), errors
+
+    with pytest.raises(ValidationError):
+        WithdrawalRecord(
+            schema_version=1,
+            target="tuning/evals/demo/2027-01",
+            reason="privacy",
+            requested_at="2026-12-21T12:00:00Z",
+            notes="x" * 2001,
+        )
+
+
+def test_withdrawal_file_size_is_capped(tmp_path: Path) -> None:
+    from community_llm_content.withdrawals import MAX_WITHDRAWAL_BYTES
+
+    _write(tmp_path / "tuning" / "evals" / "demo" / "2027-01" / "pack.yaml", "schema_version: 1\n")
+    path = _write_withdrawal(tmp_path)
+    path.write_text("notes: " + "x" * (MAX_WITHDRAWAL_BYTES + 1) + "\n")
+    errors = validate_withdrawals(tmp_path)
+    assert any("exceeds maximum" in error for error in errors), errors
+
+
 def test_withdrawals_are_validated_through_validate_repository(tmp_path: Path) -> None:
     _write(
         tmp_path / "models" / "demo.yaml",
@@ -169,6 +223,7 @@ source_url: https://huggingface.co/org/demo
 def test_workflow_uses_pinned_actions_and_no_secrets() -> None:
     text = (ROOT / ".github/workflows/validate.yml").read_text()
     assert "pull_request:" in text
+    assert "types: [opened, synchronize, reopened, labeled, unlabeled]" in text
     assert "secrets." not in text
     assert "validate_content.py" in text
     assert "check_pr_scope.py" in text
@@ -185,10 +240,16 @@ def test_workflow_uses_pinned_actions_and_no_secrets() -> None:
 def test_codeowners_protects_machinery_and_review_lanes() -> None:
     text = (ROOT / ".github/CODEOWNERS").read_text()
     for path in (
+        ".github/",
         ".github/workflows/",
+        "docs/",
+        "ml/",
         "packages/",
         "scripts/",
         "tuning/schema/",
+        "CONTRIBUTING.md",
+        "README.md",
+        "tuning/README.md",
         "pyproject.toml",
         "uv.lock",
         "tuning/evals/",

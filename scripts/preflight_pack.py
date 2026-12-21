@@ -28,6 +28,7 @@ from community_llm_ml.optimization.contamination import (
 from community_llm_ml.recipes import RecipeError
 from community_llm_ml.training_packs import (
     load_training_pack,
+    resolve_training_pack_asset,
     validate_training_pack_assets,
     verify_training_pack_lock,
 )
@@ -46,11 +47,11 @@ def _sealed_artifact_files(path: Path) -> list[str]:
     return suspicious
 
 
-def _eval_preflight(path: Path) -> dict[str, Any]:
+def _eval_preflight(path: Path, root: Path = ROOT) -> dict[str, Any]:
     errors: list[str] = []
     warnings: list[str] = []
     try:
-        pack = load_pack(path)
+        pack = load_pack(path, root=root)
     except PackError as exc:
         return {
             "ok": False,
@@ -114,7 +115,7 @@ def _training_preflight(path: Path, root: Path, sealed_dir: Path | None) -> dict
     errors: list[str] = []
     warnings: list[str] = []
     try:
-        pack = load_training_pack(path)
+        pack = load_training_pack(path, root=root)
     except RecipeError as exc:
         return {
             "ok": False,
@@ -126,7 +127,7 @@ def _training_preflight(path: Path, root: Path, sealed_dir: Path | None) -> dict
             "errors": [str(exc)],
             "warnings": [],
         }
-    errors.extend(verify_training_pack_lock(path))
+    errors.extend(verify_training_pack_lock(path, root=root))
     errors.extend(validate_training_pack_assets(pack, root))
     for task_id in pack.task_ids:
         try:
@@ -143,10 +144,8 @@ def _training_preflight(path: Path, root: Path, sealed_dir: Path | None) -> dict
         ):
             if not uri or "://" in uri:
                 continue
-            data_path = Path(uri)
-            if not data_path.is_absolute():
-                data_path = root / data_path
-            if not data_path.exists():
+            data_path, resolve_error = resolve_training_pack_asset(uri, root)
+            if resolve_error is not None or data_path is None:
                 continue
             try:
                 check_contamination(data_path, eval_keys, sealed_dirs=sealed_dirs)
@@ -206,10 +205,10 @@ def preflight_pack(
             "warnings": [],
         }
     if kind == "eval":
-        return _eval_preflight(path)
+        return _eval_preflight(path, root)
     if kind == "training":
         return _training_preflight(path, root, sealed_dir)
-    eval_result = _eval_preflight(path)
+    eval_result = _eval_preflight(path, root)
     if eval_result.get("id") is not None:
         return eval_result
     training_result = _training_preflight(path, root, sealed_dir)

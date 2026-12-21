@@ -48,12 +48,15 @@ Normative rules:
 - `quantization` MUST be 1–30 characters.
 - `kind` MUST be `local` or `hosted`.
 - `license` MUST be 1–100 characters.
-- `source_url` is required (1–500 characters) and MUST be an `http(s)` URL without embedded
-  credentials. A `github.com` URL MUST be a project URL under
+- `source_url` is required (1–500 characters) and MUST be a safe `https` URL without embedded
+  credentials or `.`/`..` path traversal (including percent-encoded traversal). Any GitHub host
+  (normalized for case and trailing dots, including `www.github.com`, `*.github.com`, GitHub
+  Pages, and GitHubusercontent hosts) MUST be a project URL under
   `https://github.com/ExemplumLab/`; personal GitHub links and contact details are rejected.
 - `download_url` is optional (1–500 characters) and follows the same URL rules.
-- `notes` is optional free text; any `github.com` URL in it MUST be a project URL under
-  `https://github.com/ExemplumLab/`.
+- `notes` is optional free text; any URL in it follows the same HTTPS/project-only policy, and any
+  GitHub reference MUST be a full project URL under `https://github.com/ExemplumLab/`. Non-project
+  contact details are rejected.
 - Variants set `variant_of_model_slug` to an existing local model that is not itself a variant and
   is not the model itself. `variant_method` (1–30 characters) and `variant_status` (1–20
   characters) require `variant_of_model_slug`; hosted models cannot be variants. If both the

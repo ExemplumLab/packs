@@ -2,14 +2,19 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
+import os
+import re
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from community_llm_ml.public_urls import has_unsafe_path_segments, validate_public_url
+
 HEX64 = r"^[0-9a-f]{64}$"
 MUTABLE_REFS = {"", "main", "master", "latest", "head"}
+_SCHEME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 
 
 class RecipeError(ValueError):
@@ -210,20 +215,66 @@ def validate_manifest(
 
 
 def validate_local_assets(recipe: Recipe, root: Path) -> list[str]:
+    root = Path(root)
+    root_lexical = Path(os.path.abspath(root))
+    root_resolved = root.resolve(strict=False)
     errors: list[str] = []
 
     def check(uri: str | None, expected: str | None, label: str) -> None:
         if not uri or not expected:
             return
         if "://" in uri:
+            scheme = uri.split("://", 1)[0].lower()
+            if scheme in {"http", "https"}:
+                try:
+                    validate_public_url(uri, label)
+                except ValueError as exc:
+                    errors.append(f"{label}: {exc}")
+                return
+            errors.append(f"{label}: URI must not use scheme {scheme!r}")
             return
-        path = Path(uri)
-        if not path.is_absolute():
-            path = root / path
-        if not path.exists():
+        if any(ord(char) < 0x20 or ord(char) == 0x7F or char.isspace() for char in uri):
+            errors.append(f"{label}: URI must not contain whitespace or control characters")
+            return
+        if "\\" in uri:
+            errors.append(f"{label}: URI must use '/' path separators")
+            return
+        if (
+            uri.startswith(("/", "~"))
+            or PurePosixPath(uri).is_absolute()
+            or PureWindowsPath(uri).is_absolute()
+            or os.path.isabs(uri)
+        ):
+            errors.append(f"{label}: URI must be a relative repository path, not absolute")
+            return
+        if _SCHEME_PATTERN.match(uri):
+            errors.append(f"{label}: URI must be a relative repository path without a scheme")
+            return
+        if has_unsafe_path_segments("/" + uri):
+            errors.append(f"{label}: URI escapes repository root or contains unsafe path segments")
+            return
+        path = Path(os.path.abspath(root / uri))
+        if not path.is_relative_to(root_lexical):
+            errors.append(f"{label}: URI escapes repository root")
+            return
+        try:
+            resolved = path.resolve(strict=False)
+        except (OSError, RuntimeError, ValueError):
+            errors.append(f"{label}: URI cannot be resolved")
+            return
+        if not resolved.is_relative_to(root_resolved):
+            errors.append(f"{label}: URI escapes repository root via symlink")
+            return
+        if path.is_symlink():
+            errors.append(f"{label}: symlinked asset files are not allowed")
+            return
+        if not resolved.exists():
             errors.append(f"{label}: missing file {path}")
             return
-        actual = sha256_file(path)
+        if not resolved.is_file():
+            errors.append(f"{label}: expected a regular file {path}")
+            return
+        actual = sha256_file(resolved)
         if actual != expected:
             errors.append(f"{label}: sha256 {actual} does not match {expected}")
 

@@ -23,8 +23,9 @@ uv run pytest
 - [ ] No sealed pack content, sealed run outputs, secrets, personal data, or unlicensed content.
 - [ ] License, provenance, and data rights are documented.
 - [ ] Public URLs are project URLs only (no personal GitHub links or contact details).
-- [ ] `tuning/catalog` changes, if any, accompany an eval or training lane change; docs/machinery
-      changes are left to maintainers or called out in the PR.
+- [ ] `tuning/catalog` changes, if any, accompany an eval or training lane change; docs/tests/
+      machinery changes are left to maintainers or made only in a `maintainer-schema-change`
+      labeled PR.
 - [ ] This PR does not claim verification for a community run report.
 - [ ] I have reviewed AI-assisted changes and can explain them.
 

@@ -32,7 +32,7 @@ def main() -> int:
     for pack_yaml in pack_paths:
         path = pack_yaml.parent
         try:
-            pack = load_pack(path)
+            pack = load_pack(path, root=ROOT)
         except PackError as exc:
             errors.append(str(exc))
             continue

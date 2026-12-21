@@ -11,13 +11,26 @@ from community_llm_content.validators import validate_repository
 
 import validate_content
 
-EVAL_CASES_SHA = "b" * 64
-EVAL_RUBRIC_SHA = "c" * 64
+TRAIN_ASSET_PATH = "data/train.jsonl"
+TRAIN_ASSET_TEXT = '{"messages": [{"role": "user", "content": "demo"}]}\n'
+EVAL_CASES_PATH = "tuning/evals/issue-tracker/2026-11/cases.jsonl"
+EVAL_CASES_TEXT = '{"id": "demo"}\n'
+EVAL_RUBRIC_PATH = "tuning/evals/issue-tracker/2026-11/rubric.md"
+EVAL_RUBRIC_TEXT = "# Demo rubric\n"
+TRAIN_SHA = hashlib.sha256(TRAIN_ASSET_TEXT.encode()).hexdigest()
+EVAL_CASES_SHA = hashlib.sha256(EVAL_CASES_TEXT.encode()).hexdigest()
+EVAL_RUBRIC_SHA = hashlib.sha256(EVAL_RUBRIC_TEXT.encode()).hexdigest()
 
 
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
+
+
+def _write_default_assets(root: Path) -> None:
+    _write(root / TRAIN_ASSET_PATH, TRAIN_ASSET_TEXT)
+    _write(root / EVAL_CASES_PATH, EVAL_CASES_TEXT)
+    _write(root / EVAL_RUBRIC_PATH, EVAL_RUBRIC_TEXT)
 
 
 def _write_model(
@@ -60,10 +73,10 @@ def _recipe_data(
     *,
     base_model_id: str = "org/demo-model",
     visibility: str = "public",
-    train_uri: str = "data/train.jsonl",
+    train_uri: str = TRAIN_ASSET_PATH,
     validation_uri: str | None = None,
-    cases_uri: str = "tuning/evals/issue-tracker/2026-11/cases.jsonl",
-    rubric_uri: str | None = "tuning/evals/issue-tracker/2026-11/rubric.md",
+    cases_uri: str = EVAL_CASES_PATH,
+    rubric_uri: str | None = EVAL_RUBRIC_PATH,
 ) -> dict[str, Any]:
     return {
         "schema_version": 1,
@@ -71,7 +84,7 @@ def _recipe_data(
         "base_model": {"id": base_model_id, "revision": "abc123def456"},
         "dataset": {
             "train_uri": train_uri,
-            "train_sha256": "1" * 64,
+            "train_sha256": TRAIN_SHA,
             "validation_uri": validation_uri,
             "validation_sha256": "2" * 64 if validation_uri is not None else None,
             "license": "Apache-2.0",
@@ -158,6 +171,7 @@ def _make_valid_root(
     root = tmp_path
     _write_model(root, base_model=model_base)
     _write_catalog(root, tasks=tasks)
+    _write_default_assets(root)
     _write_recipe(root, base_model_id=base_model_id)
     return root
 
@@ -327,12 +341,81 @@ def test_symlink_asset_escape_is_rejected_without_reading(tmp_path: Path) -> Non
     root = _make_valid_root(tmp_path / "repo")
     outside = tmp_path / "outside-secret.jsonl"
     outside.write_text("SECRET")
-    asset_dir = root / "data"
-    asset_dir.mkdir(parents=True)
-    (asset_dir / "train.jsonl").symlink_to(outside)
+    asset = root / TRAIN_ASSET_PATH
+    asset.unlink()
+    asset.symlink_to(outside)
 
     errors = validate_recipes(root)
     assert any("escape" in error.lower() or "outside" in error.lower() for error in errors), errors
+
+
+def test_local_assets_must_exist_and_match_recipe_and_manifest_hashes(tmp_path: Path) -> None:
+    missing_root = _make_valid_root(tmp_path / "missing")
+    (missing_root / TRAIN_ASSET_PATH).unlink()
+    errors = validate_recipes(missing_root)
+    assert any("dataset.train" in error and "missing file" in error for error in errors), errors
+
+    tampered_root = _make_valid_root(tmp_path / "tampered")
+    (tampered_root / TRAIN_ASSET_PATH).write_text("tampered\n")
+    errors = validate_recipes(tampered_root)
+    assert any(
+        "dataset.train" in error and "sha256" in error and "does not match" in error
+        for error in errors
+    ), errors
+
+    manifest_root = _make_valid_root(tmp_path / "manifest")
+    manifest_path = (
+        manifest_root
+        / "tuning"
+        / "recipes"
+        / "demo-model"
+        / "structured-output"
+        / "v3"
+        / "manifest.lock"
+    )
+    manifest = yaml.safe_load(manifest_path.read_text())
+    manifest["dataset"]["train_sha256"] = "f" * 64
+    manifest_path.write_text(yaml.safe_dump(manifest, sort_keys=False))
+    errors = validate_recipes(manifest_root)
+    assert any("train_sha256" in error and "manifest" in error.lower() for error in errors), errors
+
+
+def test_remote_recipe_assets_follow_public_url_policy(tmp_path: Path) -> None:
+    root = _make_valid_root(tmp_path / "remote-valid")
+    _write_recipe(
+        root,
+        train_uri="https://huggingface.co/datasets/org/demo/resolve/main/train.jsonl",
+        cases_uri="https://github.com/ExemplumLab/packs/raw/main/cases.jsonl",
+        rubric_uri="https://example.com/rubric.md",
+    )
+    assert validate_recipes(root) == []
+
+    for label, kwargs, expected in (
+        (
+            "trailing-dot-personal",
+            {"train_uri": "https://github.com./alice/demo/train.jsonl"},
+            "github.com/ExemplumLab",
+        ),
+        (
+            "encoded-traversal",
+            {"cases_uri": "https://github.com/ExemplumLab/%2e%2e/alice/cases.jsonl"},
+            "traversal",
+        ),
+        (
+            "credentials",
+            {"rubric_uri": "https://user:pass@example.com/rubric.md"},
+            "credentials",
+        ),
+        (
+            "http",
+            {"train_uri": "http://example.com/train.jsonl"},
+            "https",
+        ),
+    ):
+        bad_root = _make_valid_root(tmp_path / label)
+        _write_recipe(bad_root, **kwargs)
+        errors = validate_recipes(bad_root)
+        assert any(expected in error.lower() or expected in error for error in errors), errors
 
 
 def test_symlinked_recipe_file_escape_is_rejected_without_reading(tmp_path: Path) -> None:

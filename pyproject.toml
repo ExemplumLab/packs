@@ -23,6 +23,10 @@ target-version = "py312"
 line-length = 100
 src = ["ml", "packages", "scripts"]
 
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
 [tool.pytest.ini_options]
 testpaths = ["ml/tests", "packages/content/tests"]
 pythonpath = [".", "ml/src", "packages/content/src", "packages/protocol/src", "scripts"]

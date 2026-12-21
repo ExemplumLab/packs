@@ -109,7 +109,9 @@ PY
 
 Add a scripted expected-sequence test in `ml/tests/test_my_pack.py` (copy an existing pack test).
 The fake client returns each expected call in order, so a pass proves the environment, verifier,
-and pack agree. No model or GPU is involved.
+and pack agree. No model or GPU is involved. Because `ml/**` is maintainer-owned machinery, the
+test must be added in a separate maintainer-approved machinery PR or in a PR carrying the
+`maintainer-schema-change` label; do not mix `ml/**` into an unlabeled content-lane PR.
 
 ```bash
 uv run pytest -q ml/tests/test_my_pack.py

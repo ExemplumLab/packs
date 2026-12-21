@@ -15,8 +15,10 @@ from community_llm_ml.optimization.contamination import (
 from community_llm_ml.recipes import RecipeError
 from community_llm_ml.training_packs import (
     load_training_pack,
+    resolve_training_pack_asset,
     training_pack_schema_json,
     validate_training_pack_assets,
+    validate_training_pack_schema,
     verify_training_pack_lock,
 )
 
@@ -30,7 +32,7 @@ def validate(root: Path = ROOT, sealed_dir: Path | None = None) -> list[str]:
     for pack_yaml in pack_paths:
         pack_path = pack_yaml.parent
         try:
-            pack = load_training_pack(pack_path)
+            pack = load_training_pack(pack_path, root=root)
         except RecipeError as exc:
             errors.append(str(exc))
             continue
@@ -38,7 +40,9 @@ def validate(root: Path = ROOT, sealed_dir: Path | None = None) -> list[str]:
         if key in seen:
             errors.append(f"{pack_path}: duplicate training pack {key!r}")
         seen.add(key)
-        errors.extend(f"{pack_path}: {error}" for error in verify_training_pack_lock(pack_path))
+        errors.extend(
+            f"{pack_path}: {error}" for error in verify_training_pack_lock(pack_path, root=root)
+        )
         errors.extend(
             f"{pack_path}: {error}" for error in validate_training_pack_assets(pack, root)
         )
@@ -56,21 +60,15 @@ def validate(root: Path = ROOT, sealed_dir: Path | None = None) -> list[str]:
         ):
             if not uri or "://" in uri:
                 continue
-            data_path = Path(uri)
-            if not data_path.is_absolute():
-                data_path = root / data_path
-            if not data_path.exists():
+            data_path, resolve_error = resolve_training_pack_asset(uri, root)
+            if resolve_error is not None or data_path is None:
                 continue
             try:
                 check_contamination(data_path, eval_keys, sealed_dirs=sealed_dirs)
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{pack_path} [{label}]: {exc}")
 
-    schema_path = root / "tuning" / "schema" / "training-pack.schema.json"
-    if not schema_path.exists():
-        errors.append(f"missing schema: {schema_path}")
-    elif schema_path.read_text() != training_pack_schema_json():
-        errors.append(f"{schema_path}: schema is stale; run --write-schema")
+    errors.extend(validate_training_pack_schema(root))
     return errors
 
 

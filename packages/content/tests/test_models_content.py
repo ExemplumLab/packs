@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
 from community_llm_content.models_content import (
     ModelMetadata,
     ServingProfile,
@@ -307,6 +308,71 @@ def test_symlink_escape_is_rejected_without_reading(tmp_path: Path) -> None:
 
     errors = validate_models(tmp_path)
     assert any("escape" in error.lower() or "outside" in error.lower() for error in errors)
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("https://github.com./alice/demo-1b", "github.com/ExemplumLab"),
+        ("https://GITHUB.COM/alice/demo-1b", "github.com/ExemplumLab"),
+        ("https://www.github.com/alice/demo-1b", "github.com/ExemplumLab"),
+        ("https://api.github.com/users/alice", "github.com/ExemplumLab"),
+        ("https://alice.github.io/demo-1b", "github.com/ExemplumLab"),
+        ("https://raw.githubusercontent.com/alice/demo/main/model.gguf", "github.com/ExemplumLab"),
+        ("https://github.com/ExemplumLab/%2e%2e/alice/demo-1b", "traversal"),
+        ("https://github.com/ExemplumLab/packs%2f..%2f..%2falice", "traversal"),
+        ("https://user:pass@huggingface.co/org/demo-1b", "credentials"),
+        ("https://user@github.com/ExemplumLab/packs", "credentials"),
+        ("http://huggingface.co/org/demo-1b", "https"),
+    ],
+)
+def test_model_url_policy_rejects_bypasses(tmp_path: Path, url: str, expected: str) -> None:
+    _write(tmp_path / "models" / "demo-1b.yaml", _valid_model_yaml(source_url=url))
+    errors = validate_models(tmp_path)
+    assert any(expected in error or expected in error.lower() for error in errors), errors
+
+
+@pytest.mark.parametrize(
+    "notes",
+    [
+        "See https://github.com./alice/demo-1b",
+        "See https://www.GITHUB.com/alice/demo-1b",
+        "See https://alice.github.io/demo-1b",
+        "See https://github.com/ExemplumLab/%2e%2e/alice/demo-1b",
+        "See https://user:pass@github.com/ExemplumLab/packs",
+        "See http://example.com/demo-1b",
+        "Contact alice@example.com",
+        "See github.com/ExemplumLab/packs without scheme",
+    ],
+)
+def test_model_and_profile_notes_reject_policy_bypasses(tmp_path: Path, notes: str) -> None:
+    _write(
+        tmp_path / "models" / "demo-1b.yaml",
+        _valid_model_yaml(extra=f"notes: {json.dumps(notes)}\n"),
+    )
+    errors = validate_models(tmp_path)
+    assert errors
+
+    profile_root = tmp_path / "profile"
+    _write(profile_root / "models" / "demo-1b.yaml", _valid_model_yaml())
+    _write(
+        profile_root / "models" / "profiles" / "bf16-vllm.yaml",
+        _valid_profile_yaml(extra=f"notes: {json.dumps(notes)}\n"),
+    )
+    assert validate_models(profile_root)
+
+
+def test_model_and_profile_notes_allow_project_urls_and_alias(tmp_path: Path) -> None:
+    notes = "Project https://github.com/ExemplumLab/packs; contact hello@exemplumlab.com"
+    _write(
+        tmp_path / "models" / "demo-1b.yaml",
+        _valid_model_yaml(extra=f"notes: {json.dumps(notes)}\n"),
+    )
+    _write(
+        tmp_path / "models" / "profiles" / "bf16-vllm.yaml",
+        _valid_profile_yaml(extra=f"notes: {json.dumps(notes)}\n"),
+    )
+    assert validate_models(tmp_path) == []
 
 
 def test_pydantic_models_are_importable_and_strict() -> None:

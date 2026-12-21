@@ -54,6 +54,48 @@ def test_asset_validation_detects_hash_mismatch(tmp_path: Path) -> None:
     assert any("data.train" in error and "does not match" in error for error in errors)
 
 
+@pytest.mark.parametrize("uri", ["/dev/zero", "/etc/passwd", "../outside.jsonl"])
+def test_training_pack_assets_reject_unsafe_uris_without_reading(tmp_path: Path, uri: str) -> None:
+    raw = yaml.safe_load((TRAINING_PACKS / "planning-basics" / "2027-01" / "pack.yaml").read_text())
+    raw["data"]["train_uri"] = uri
+    raw["data"].pop("validation_uri", None)
+    raw["data"].pop("validation_sha256", None)
+    pack = TrainingPackSpec.model_validate(raw)
+    errors = validate_training_pack_assets(pack, tmp_path)
+    assert errors
+    assert any(
+        "data.train" in error
+        and any(token in error.lower() for token in ("absolute", "escape", "unsafe"))
+        for error in errors
+    ), errors
+
+
+def test_training_pack_assets_reject_symlink_escape_without_reading(tmp_path: Path) -> None:
+    raw = yaml.safe_load((TRAINING_PACKS / "planning-basics" / "2027-01" / "pack.yaml").read_text())
+    outside = tmp_path.parent / f"{tmp_path.name}-secret.jsonl"
+    outside.write_text("SECRET\n")
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "train.jsonl").symlink_to(outside)
+    raw["data"]["train_uri"] = "data/train.jsonl"
+    raw["data"].pop("validation_uri", None)
+    raw["data"].pop("validation_sha256", None)
+    pack = TrainingPackSpec.model_validate(raw)
+    errors = validate_training_pack_assets(pack, tmp_path)
+    assert any("data.train" in error and "symlink" in error.lower() for error in errors), errors
+
+
+def test_load_training_pack_rejects_symlinked_pack_yaml(tmp_path: Path) -> None:
+    source = TRAINING_PACKS / "planning-basics" / "2027-01"
+    target = tmp_path / "pack"
+    shutil.copytree(source, target)
+    outside = tmp_path.parent / f"{tmp_path.name}-pack.yaml"
+    outside.write_text("not: [valid\n")
+    (target / "pack.yaml").unlink()
+    (target / "pack.yaml").symlink_to(outside)
+    with pytest.raises(RecipeError, match="symlink"):
+        load_training_pack(target)
+
+
 def test_training_pack_rejects_unknown_constraint(tmp_path: Path) -> None:
     raw = yaml.safe_load((TRAINING_PACKS / "planning-basics" / "2027-01" / "pack.yaml").read_text())
     raw["defaults"]["constraints"]["unknown_budget"] = 4

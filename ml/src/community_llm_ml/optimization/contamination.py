@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import stat
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
@@ -12,6 +14,38 @@ from community_llm_ml.data.prepare_dataset import ContaminationError, load_jsonl
 from community_llm_ml.evaluation.packs import LoadedPack, load_pack
 
 WHITESPACE_RE = re.compile(r"\s+")
+
+
+def _contained_path(root_resolved: Path, path: Path) -> Path | None:
+    try:
+        resolved = path.resolve(strict=False)
+    except (OSError, RuntimeError, ValueError):
+        return None
+    if not resolved.is_relative_to(root_resolved):
+        return None
+    return resolved
+
+
+def _regular_contained_file(root: Path, path: Path) -> Path:
+    root_resolved = root.resolve(strict=False)
+    lexical_root = Path(os.path.abspath(root))
+    lexical_path = Path(os.path.abspath(path))
+    if not lexical_path.is_relative_to(lexical_root):
+        raise ValueError(f"{path}: path escapes repository root")
+    if path.is_symlink():
+        if _contained_path(root_resolved, path) is None:
+            raise ValueError(f"{path}: path escapes repository root via symlink")
+        raise ValueError(f"{path}: symlinked files are not allowed")
+    resolved = _contained_path(root_resolved, path)
+    if resolved is None:
+        raise ValueError(f"{path}: path escapes repository root")
+    try:
+        mode = path.lstat().st_mode
+    except OSError as exc:
+        raise ValueError(f"{path}: cannot stat file: {exc}") from exc
+    if not stat.S_ISREG(mode):
+        raise ValueError(f"{path}: expected a regular file")
+    return resolved
 
 
 def normalize_prompt_text(text: str) -> str:
@@ -37,8 +71,10 @@ def prompt_keys_from_example(example: dict[str, Any]) -> list[str]:
 
 
 def load_task_catalog(root: Path) -> dict[str, Any]:
+    root = Path(root)
     catalog_path = root / "tuning" / "catalog" / "tasks.yaml"
-    doc = yaml.safe_load(catalog_path.read_text())
+    resolved = _regular_contained_file(root, catalog_path)
+    doc = yaml.safe_load(resolved.read_text())
     if not isinstance(doc, dict):
         raise ValueError(f"{catalog_path}: expected a mapping")
     return doc
@@ -61,10 +97,41 @@ def bundle_task_ids(root: Path, bundle_id: str) -> list[str]:
 
 
 def eval_prompt_keys_for_task(root: Path, task_id: str) -> set[str]:
+    root = Path(root)
+    root_resolved = root.resolve(strict=False)
     keys: set[str] = set()
     for pack_id in task_pack_ids(root, task_id):
-        for path in sorted((root / "tuning" / "evals" / pack_id).glob("*/pack.yaml")):
-            pack = load_pack(path.parent)
+        pack_root = root / "tuning" / "evals" / pack_id
+        if not pack_root.exists() and not pack_root.is_symlink():
+            continue
+        if pack_root.is_symlink():
+            if _contained_path(root_resolved, pack_root) is None:
+                raise ValueError(f"{pack_root}: path escapes repository root via symlink")
+            raise ValueError(f"{pack_root}: symlinked directories are not allowed")
+        resolved_pack_root = _contained_path(root_resolved, pack_root)
+        if resolved_pack_root is None:
+            raise ValueError(f"{pack_root}: path escapes repository root")
+        if not resolved_pack_root.is_dir():
+            continue
+        try:
+            version_entries = sorted(os.scandir(pack_root), key=lambda entry: entry.name)
+        except OSError as exc:
+            raise ValueError(f"{pack_root}: cannot list directory: {exc}") from exc
+        for version_entry in version_entries:
+            if version_entry.is_symlink():
+                version_path = Path(version_entry.path)
+                if _contained_path(root_resolved, version_path) is None:
+                    raise ValueError(f"{version_path}: path escapes repository root via symlink")
+                raise ValueError(f"{version_path}: symlinked directories are not allowed")
+            if not version_entry.is_dir(follow_symlinks=False):
+                continue
+            pack_yaml = Path(version_entry.path) / "pack.yaml"
+            if not os.path.lexists(pack_yaml):
+                continue
+            resolved_pack_yaml = _regular_contained_file(root, pack_yaml)
+            if resolved_pack_yaml.name != "pack.yaml":
+                continue
+            pack = load_pack(Path(version_entry.path), root=root)
             for case in pack.cases:
                 key = normalize_prompt_text(case.prompt)
                 if key:
@@ -97,6 +164,17 @@ def check_contamination(
     *,
     sealed_dirs: Iterable[Path] | None = None,
 ) -> int:
+    train_path = Path(train_path)
+    if train_path.is_symlink():
+        raise ContaminationError(f"{train_path}: symlinked training data is not allowed")
+    try:
+        mode = train_path.lstat().st_mode
+    except OSError as exc:
+        raise ContaminationError(f"{train_path}: cannot stat training data: {exc}") from exc
+    if stat.S_ISLNK(mode):
+        raise ContaminationError(f"{train_path}: symlinked training data is not allowed")
+    if not stat.S_ISREG(mode):
+        raise ContaminationError(f"{train_path}: training data must be a regular file")
     examples = load_jsonl(train_path)
     candidates = set(eval_keys)
     if sealed_dirs:

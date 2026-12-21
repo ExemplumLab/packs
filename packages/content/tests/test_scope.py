@@ -251,12 +251,23 @@ def test_catalog_only_change_is_rejected(repo_with_pack: Path) -> None:
 @pytest.mark.parametrize(
     "path",
     [
+        ".github/CODEOWNERS",
+        ".github/PULL_REQUEST_TEMPLATE.md",
         ".github/workflows/validate.yml",
+        "docs/notes.md",
+        "ml/src/community_llm_ml/training_packs.py",
+        "ml/tests/test_training_packs.py",
+        "scripts/build_sealed_split.py",
         "scripts/validate_packs.py",
         "scripts/validate_content.py",
         "scripts/check_pr_scope.py",
         "packages/content/src/community_llm_content/scope.py",
         "tuning/schema/training-pack.schema.json",
+        "CONTRIBUTING.md",
+        "README.md",
+        "tuning/README.md",
+        "CODE_OF_CONDUCT.md",
+        "SECURITY.md",
         "pyproject.toml",
         "uv.lock",
     ],
@@ -272,10 +283,22 @@ def test_protected_path_requires_maintainer_label(repo_with_pack: Path, path: st
     assert check_pr_scope(repo_with_pack, base, labels={"maintainer-schema-change"}) == []
 
 
-def test_out_of_scope_path_is_rejected(repo_with_pack: Path) -> None:
+def test_maintainer_label_does_not_weaken_content_lane_separation(
+    repo_with_pack: Path,
+) -> None:
     base = _commit(repo_with_pack, "base")
     _write(repo_with_pack, "docs/notes.md", "notes\n")
-    _commit(repo_with_pack, "unrelated doc")
+    _write(repo_with_pack, "tuning/evals/new-pack/2027-02/pack.yaml", "id: new-pack\n")
+    _write(repo_with_pack, "tuning/training-packs/new-pack/2027-02/pack.yaml", "id: new\n")
+    _commit(repo_with_pack, "mixed with maintenance")
+    errors = check_pr_scope(repo_with_pack, base, labels={"maintainer-schema-change"})
+    assert any("lane" in e.lower() and "mix" in e.lower() for e in errors)
+
+
+def test_out_of_scope_path_is_rejected(repo_with_pack: Path) -> None:
+    base = _commit(repo_with_pack, "base")
+    _write(repo_with_pack, "notes.md", "notes\n")
+    _commit(repo_with_pack, "unrelated file")
     errors = check_pr_scope(repo_with_pack, base)
     assert any("out of scope" in e.lower() for e in errors)
 

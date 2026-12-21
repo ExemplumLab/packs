@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import stat
 from collections.abc import Callable
 from pathlib import Path
 
@@ -16,8 +18,9 @@ from community_llm_ml.optimization.contamination import (
 from community_llm_ml.recipes import RecipeError
 from community_llm_ml.training_packs import (
     load_training_pack,
-    training_pack_schema_json,
+    resolve_training_pack_asset,
     validate_training_pack_assets,
+    validate_training_pack_schema,
     verify_training_pack_lock,
 )
 
@@ -38,24 +41,192 @@ _KIND_ORDER: tuple[str, ...] = (
 VALIDATOR_KINDS: frozenset[str] = frozenset(_KIND_ORDER)
 
 
+def _contained_path(root_resolved: Path, path: Path) -> Path | None:
+    try:
+        resolved = path.resolve(strict=False)
+    except (OSError, RuntimeError, ValueError):
+        return None
+    if not resolved.is_relative_to(root_resolved):
+        return None
+    return resolved
+
+
+def _lexically_contained(root_lexical: Path, path: Path) -> bool:
+    return Path(os.path.abspath(path)).is_relative_to(root_lexical)
+
+
+def _symlink_error(root_resolved: Path, path: Path) -> str:
+    if _contained_path(root_resolved, path) is None:
+        return f"{path}: path escapes repository root via symlink"
+    return f"{path}: symlinked files and directories are not allowed"
+
+
+def _scan_pack_tree_for_symlinks(
+    root_resolved: Path,
+    pack_dir: Path,
+) -> list[str]:
+    errors: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(pack_dir, followlinks=False):
+        base = Path(dirpath)
+        for name in sorted(dirnames):
+            child = base / name
+            if child.is_symlink():
+                errors.append(_symlink_error(root_resolved, child))
+        dirnames[:] = sorted(name for name in dirnames if not (base / name).is_symlink())
+        for name in sorted(filenames):
+            child = base / name
+            if child.is_symlink():
+                errors.append(_symlink_error(root_resolved, child))
+    return errors
+
+
+def _discover_pack_directories(
+    root: Path,
+    root_resolved: Path,
+    root_lexical: Path,
+    base: Path,
+) -> tuple[list[Path], list[str]]:
+    if not base.exists() and not base.is_symlink():
+        return [], []
+    if not _lexically_contained(root_lexical, base):
+        return [], [f"{base}: path escapes repository root"]
+    if base.is_symlink():
+        if _contained_path(root_resolved, base) is None:
+            return [], [f"{base}: path escapes repository root via symlink"]
+        return [], [f"{base}: symlinked directories are not allowed"]
+    resolved_base = _contained_path(root_resolved, base)
+    if resolved_base is None:
+        return [], [f"{base}: path escapes repository root"]
+    if not resolved_base.is_dir():
+        return [], [f"{base}: expected a directory"]
+
+    errors: list[str] = []
+    pack_dirs: list[Path] = []
+    try:
+        id_entries = sorted(os.scandir(base), key=lambda entry: entry.name)
+    except OSError as exc:
+        return [], [f"{base}: cannot list directory: {exc}"]
+    for id_entry in id_entries:
+        id_path = Path(id_entry.path)
+        if id_entry.is_symlink():
+            errors.append(_symlink_error(root_resolved, id_path))
+            continue
+        if not id_entry.is_dir(follow_symlinks=False):
+            continue
+        try:
+            version_entries = sorted(os.scandir(id_path), key=lambda entry: entry.name)
+        except OSError as exc:
+            errors.append(f"{id_path}: cannot list directory: {exc}")
+            continue
+        for version_entry in version_entries:
+            version_path = Path(version_entry.path)
+            if version_entry.is_symlink():
+                errors.append(_symlink_error(root_resolved, version_path))
+                continue
+            if not version_entry.is_dir(follow_symlinks=False):
+                continue
+            if os.path.lexists(version_path / "pack.yaml"):
+                pack_dirs.append(version_path)
+    return sorted(pack_dirs), errors
+
+
+def _require_pack_files(
+    root: Path,
+    root_resolved: Path,
+    root_lexical: Path,
+    pack_dir: Path,
+    names: tuple[str, ...],
+) -> tuple[list[str], bool]:
+    errors: list[str] = []
+    ok = True
+    for name in names:
+        file_path = pack_dir / name
+        if not _lexically_contained(root_lexical, file_path):
+            errors.append(f"{file_path}: path escapes repository root")
+            ok = False
+            continue
+        if file_path.is_symlink():
+            errors.append(_symlink_error(root_resolved, file_path))
+            ok = False
+            continue
+        resolved = _contained_path(root_resolved, file_path)
+        if resolved is None:
+            errors.append(f"{file_path}: path escapes repository root")
+            ok = False
+            continue
+        try:
+            mode = file_path.lstat().st_mode
+        except FileNotFoundError:
+            continue
+        except OSError as exc:
+            errors.append(f"{file_path}: cannot stat file: {exc}")
+            ok = False
+            continue
+        if not stat.S_ISREG(mode):
+            errors.append(f"{file_path}: expected a regular file")
+            ok = False
+    return errors, ok
+
+
+def _validate_pack_directory(
+    root_resolved: Path,
+    root_lexical: Path,
+    pack_dir: Path,
+) -> tuple[list[str], bool]:
+    if not _lexically_contained(root_lexical, pack_dir):
+        return [f"{pack_dir}: path escapes repository root"], False
+    if pack_dir.is_symlink():
+        return [_symlink_error(root_resolved, pack_dir)], False
+    resolved = _contained_path(root_resolved, pack_dir)
+    if resolved is None:
+        return [f"{pack_dir}: path escapes repository root"], False
+    if not resolved.is_dir():
+        return [f"{pack_dir}: expected a directory"], False
+    errors = _scan_pack_tree_for_symlinks(root_resolved, pack_dir)
+    return errors, not errors
+
+
 def _validate_eval_packs(root: Path) -> list[str]:
+    root = Path(root)
+    root_resolved = root.resolve(strict=False)
+    root_lexical = Path(os.path.abspath(root))
     evals = root / "tuning" / "evals"
     pilots = root / "tuning" / "pilots"
-    if not evals.exists() and not pilots.exists():
+    if (
+        not evals.exists()
+        and not evals.is_symlink()
+        and not pilots.exists()
+        and not pilots.is_symlink()
+    ):
         return []
 
     errors: list[str] = []
     loaded: dict[str, list[tuple[Path, LoadedPack]]] = {}
     pack_paths: list[Path] = []
-    if evals.exists():
-        pack_paths.extend(sorted(evals.glob("*/*/pack.yaml")))
-    if pilots.exists():
-        pack_paths.extend(sorted(pilots.glob("*/*/pack.yaml")))
+    for base in (evals, pilots):
+        discovered, discovery_errors = _discover_pack_directories(
+            root, root_resolved, root_lexical, base
+        )
+        errors.extend(discovery_errors)
+        pack_paths.extend(discovered)
 
-    for pack_yaml in pack_paths:
-        path = pack_yaml.parent
+    for path in sorted(pack_paths):
+        directory_errors, directory_ok = _validate_pack_directory(root_resolved, root_lexical, path)
+        errors.extend(directory_errors)
+        if not directory_ok:
+            continue
+        file_errors, files_ok = _require_pack_files(
+            root,
+            root_resolved,
+            root_lexical,
+            path,
+            ("pack.yaml", "cases.jsonl", "rubric.md", "version.lock"),
+        )
+        errors.extend(file_errors)
+        if not files_ok:
+            continue
         try:
-            pack = load_pack(path)
+            pack = load_pack(path, root=root)
         except PackError as exc:
             errors.append(str(exc))
             continue
@@ -94,17 +265,38 @@ def _validate_eval_packs(root: Path) -> list[str]:
 
 
 def _validate_training_packs(root: Path, sealed_dir: Path | None) -> list[str]:
+    root = Path(root)
+    root_resolved = root.resolve(strict=False)
+    root_lexical = Path(os.path.abspath(root))
     training_root = root / "tuning" / "training-packs"
-    if not training_root.exists():
+    if not training_root.exists() and not training_root.is_symlink():
         return []
 
     errors: list[str] = []
-    pack_paths = sorted(training_root.glob("*/*/pack.yaml"))
+    pack_paths, discovery_errors = _discover_pack_directories(
+        root, root_resolved, root_lexical, training_root
+    )
+    errors.extend(discovery_errors)
     seen: set[tuple[str, str]] = set()
-    for pack_yaml in pack_paths:
-        pack_path = pack_yaml.parent
+    for pack_path in pack_paths:
+        directory_errors, directory_ok = _validate_pack_directory(
+            root_resolved, root_lexical, pack_path
+        )
+        errors.extend(directory_errors)
+        if not directory_ok:
+            continue
+        file_errors, files_ok = _require_pack_files(
+            root,
+            root_resolved,
+            root_lexical,
+            pack_path,
+            ("pack.yaml", "version.lock"),
+        )
+        errors.extend(file_errors)
+        if not files_ok:
+            continue
         try:
-            pack = load_training_pack(pack_path)
+            pack = load_training_pack(pack_path, root=root)
         except RecipeError as exc:
             errors.append(str(exc))
             continue
@@ -115,7 +307,9 @@ def _validate_training_packs(root: Path, sealed_dir: Path | None) -> list[str]:
         if key in seen:
             errors.append(f"{pack_path}: duplicate training pack {key!r}")
         seen.add(key)
-        errors.extend(f"{pack_path}: {error}" for error in verify_training_pack_lock(pack_path))
+        errors.extend(
+            f"{pack_path}: {error}" for error in verify_training_pack_lock(pack_path, root=root)
+        )
         errors.extend(
             f"{pack_path}: {error}" for error in validate_training_pack_assets(pack, root)
         )
@@ -137,21 +331,15 @@ def _validate_training_packs(root: Path, sealed_dir: Path | None) -> list[str]:
         ):
             if not uri or "://" in uri:
                 continue
-            data_path = Path(uri)
-            if not data_path.is_absolute():
-                data_path = root / data_path
-            if not data_path.exists():
+            data_path, resolve_error = resolve_training_pack_asset(uri, root)
+            if resolve_error is not None or data_path is None:
                 continue
             try:
                 check_contamination(data_path, eval_keys, sealed_dirs=sealed_dirs)
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{pack_path} [{label}]: {exc}")
 
-    schema_path = root / "tuning" / "schema" / "training-pack.schema.json"
-    if not schema_path.exists():
-        errors.append(f"missing schema: {schema_path}")
-    elif schema_path.read_text() != training_pack_schema_json():
-        errors.append(f"{schema_path}: schema is stale; run --write-schema")
+    errors.extend(validate_training_pack_schema(root))
     return errors
 
 

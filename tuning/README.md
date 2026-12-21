@@ -38,13 +38,16 @@ models/
 - Keep content changes in one PR lane: eval (`tuning/evals`, `tuning/pilots`), training
   (`tuning/training-packs`, `tuning/recipes`), model (`models`), run (`tuning/runs`), or withdrawal
   (`tuning/withdrawals`). Eval and training changes must not share a PR.
-- `tuning/catalog/**` changes may accompany an eval or training PR only, matching that lane. Docs
-  and validation machinery are not part of contributor content PRs; see `../CONTRIBUTING.md`.
+- `tuning/catalog/**` changes may accompany an eval or training PR only, matching that lane. Docs,
+  tests, and validation machinery are maintainer-owned maintenance paths (`.github/**`, `docs/**`,
+  `ml/**`, `packages/**`, `scripts/**`, `tuning/schema/**`, and top-level docs/config files); they
+  are not part of contributor content PRs and require a PR carrying the
+  `maintainer-schema-change` label. See `../CONTRIBUTING.md`.
 - Run reports may only add new dev-split files referencing a pack version and model that already
   exist on the target branch. Community PR runs are unverified (`self_reported`) and merge never
   promotes them to `verified`. See [run format](../docs/run-format.md).
-- Public URLs in content must be project URLs (`github.com/ExemplumLab/...`), not personal GitHub
-  links or contact details.
+- Public URLs in content must be safe HTTPS project URLs
+  (`https://github.com/ExemplumLab/...`), not personal GitHub links or contact details.
 - Withdrawal records are maintainer-authored and live at `tuning/withdrawals/<slug>.yaml`:
   ```yaml
   schema_version: 1
