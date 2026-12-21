@@ -25,6 +25,7 @@ from .models_content import validate_models
 from .recipes_content import validate_recipes
 from .report import ValidationReport
 from .runs import validate_runs
+from .withdrawals import validate_withdrawals
 
 _KIND_ORDER: tuple[str, ...] = (
     "eval_pack",
@@ -166,8 +167,8 @@ def _validate_runs(root: Path, _sealed_dir: Path | None) -> list[str]:
     return validate_runs(root)
 
 
-def _validate_withdrawals(_root: Path, _sealed_dir: Path | None) -> list[str]:
-    return []
+def _validate_withdrawals(root: Path, _sealed_dir: Path | None) -> list[str]:
+    return validate_withdrawals(root)
 
 
 _VALIDATORS: dict[str, Callable[[Path, Path | None], list[str]]] = {

@@ -1,23 +1,31 @@
 ## Summary
 
-<!-- What pack or validation change is this? Keep it focused. -->
+<!-- What content change is this? Keep it to one content lane. -->
+
+## Lane
+
+<!-- Choose one: eval pack/pilot, training pack/recipe, model, run report, or withdrawal. -->
 
 ## Verification
 
 ```sh
-uv run python scripts/validate_packs.py
-uv run python scripts/validate_training_packs.py
-uv run python scripts/preflight_pack.py <changed-pack-directory>
+uv sync --all-packages
+uv run python scripts/validate_content.py
+uv run python scripts/check_pr_scope.py --base origin/main
 uv run pytest
 ```
 
 ## Checklist
 
-- [ ] Focused change; no existing merged pack version was edited.
-- [ ] Validation, preflight, and tests pass locally.
+- [ ] One content lane only: eval, training, model, run, or withdrawal.
+- [ ] Focused change; no existing merged pack/training/recipe version was edited.
+- [ ] Content validation, PR scope check, and tests pass locally.
 - [ ] No sealed pack content, sealed run outputs, secrets, personal data, or unlicensed content.
 - [ ] License, provenance, and data rights are documented.
-- [ ] Eval and training changes are not combined in this PR.
+- [ ] Public URLs are project URLs only (no personal GitHub links or contact details).
+- [ ] `tuning/catalog` changes, if any, accompany an eval or training lane change; docs/machinery
+      changes are left to maintainers or called out in the PR.
+- [ ] This PR does not claim verification for a community run report.
 - [ ] I have reviewed AI-assisted changes and can explain them.
 
 ## Related issues

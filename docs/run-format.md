@@ -1,12 +1,13 @@
 # Run format and publication (normative)
 
 Status: Current (schema v1)  
-Last updated: 2026-12-17  
+Last updated: 2026-12-21  
 Verified against: working tree  
 Reference schema: `packages/protocol/src/community_llm_protocol/models.py::RunFile`
 
 A run is one model evaluated against one pack version. It is the only input accepted by the public
-index publisher.
+index publisher. Community run reports are contributed through pull requests at
+`tuning/runs/<pack>/<version>/<model>/<run_sha256>.json`.
 
 ## `run.json`
 
@@ -55,7 +56,7 @@ index publisher.
 }
 ```
 
-## Validation
+## Publisher validation
 
 The publisher rejects a run unless all of the following hold:
 
@@ -72,6 +73,49 @@ The publisher rejects a run unless all of the following hold:
 `run_sha256` is `sha256` of the canonical JSON (`sort_keys`, compact separators, aliases). It is
 unique in `pack_runs`, so republishing the same payload returns the existing row.
 
+## Content repository PR validation
+
+Run reports live in the content repository at:
+
+```text
+tuning/runs/<pack>/<version>/<model>/<run_sha256>.json
+```
+
+A run PR may only add new run files; it may not modify or delete existing run files or mix in pack,
+model, training, recipe, or withdrawal changes. The files are validated by
+`scripts/validate_content.py` with data-only checks:
+
+1. `schema_version == 1` and strict `RunFile` validation (`extra="forbid"`); the file cannot
+   assert verification or add arbitrary metadata.
+2. The path matches `tuning/runs/<pack>/<version>/<model>/<run_sha256>.json`, and its pack,
+   version, model, and file name hash match the payload and canonical `run_sha256`.
+3. `partial` is `false`, `pack.split == "dev"`, and `summary` matches `items` (counts, unique item
+   ids, categories).
+4. The referenced dev pack version exists at `tuning/evals/<pack>/<version>` and
+   `pack.cases_sha256` matches that pack version.
+5. The referenced model exists at `models/<slug>.yaml` and is valid model metadata.
+6. Files are at most 2 MiB and must not contain a `sealed` marker in the path or content.
+7. Canonical `run_sha256` duplicates anywhere under `tuning/runs/` are rejected.
+
+Run verification is separate from PR validation. A community run report merged from a pull
+request is unverified community content: ingestion records it as `verification.state =
+self_reported` with `source = community_pr` and the content commit/path. Merge and PR checks never
+promote a run to `verified`. Verification and spot-check evidence are platform operational records
+(admin actor, evidence, audit events) in the platform database, not repository files. Official
+platform runs keep their existing verified provenance; never edit a merged run file to change its
+status. Sealed runs are never accepted.
+
+Local checks for a run PR:
+
+```sh
+uv sync --all-packages
+uv run python scripts/validate_content.py
+uv run python scripts/check_pr_scope.py --base origin/main
+uv run pytest
+```
+
+See [Contributing](../CONTRIBUTING.md) for the fork/PR workflow.
+
 ## Lifecycle fields
 
 `run.json` carries `partial` and `pack.split`. The remaining lifecycle fields are **registry-only**
@@ -87,9 +131,10 @@ and are assigned by the API, not produced by the harness:
 | `verification` | registry/public payload | `{state, checks, last_check_at}` |
 
 A published CLI run is marked `verified` because the publisher is admin-only and the payload is
-deterministic. Platform runs have `checks: 0`; community submissions and dispute flows are Phase H
-and are not built yet. Sealed runs are rejected by the public endpoint and are not stored in the
-registry currently.
+deterministic; these are platform operational records. Platform runs have `checks: 0`. Community
+run reports from content-repository PRs are accepted as unverified `self_reported` content
+(`source = community_pr`) and are never promoted to `verified` by merging. Sealed runs are rejected
+by the public endpoint and are not stored in the registry currently.
 
 ## Selection
 
@@ -132,5 +177,7 @@ with an admin session and `X-CSRF-Token`. See [index publishing](index-publish.m
 ## Related documents
 
 - [Pack format](pack-format.md)
+- [Model format](model-format.md)
+- [Contributing](../CONTRIBUTING.md)
 - [Evaluation](../architecture/evaluation.md)
 - [Index contract](../architecture/index-contract.md)

@@ -1,0 +1,35 @@
+# ExemplumLab Packs review lanes. Merge is restricted to maintainers; PR authors
+# cannot self-merge. See CONTRIBUTING.md for the PR workflow.
+
+* @ExemplumLab/maintainers
+
+# Trusted validation boundary: workflows, validators, schemas, and dependencies
+# are maintainer-controlled and require maintainer review.
+/.github/ @ExemplumLab/maintainers
+/.github/workflows/ @ExemplumLab/maintainers
+/packages/ @ExemplumLab/maintainers
+/scripts/ @ExemplumLab/maintainers
+/tuning/schema/ @ExemplumLab/maintainers
+/pyproject.toml @ExemplumLab/maintainers
+/uv.lock @ExemplumLab/maintainers
+
+# Evaluation packs and pilots: maintainer review (including the private sealed
+# and overlap check before merge).
+/tuning/evals/ @ExemplumLab/maintainers
+/tuning/pilots/ @ExemplumLab/maintainers
+
+# Training packs and public recipes: maintainer review.
+/tuning/training-packs/ @ExemplumLab/maintainers
+/tuning/recipes/ @ExemplumLab/maintainers
+
+# Public model metadata and serving profiles: maintainer review.
+/models/ @ExemplumLab/maintainers
+
+# Community run reports: maintainer review.
+/tuning/runs/ @ExemplumLab/maintainers
+
+# Withdrawal records: maintainer-only.
+/tuning/withdrawals/ @ExemplumLab/maintainers
+
+# Task and suite catalogs accompany eval/training lanes.
+/tuning/catalog/ @ExemplumLab/maintainers

@@ -16,21 +16,20 @@ jobs:
     name: Validate packs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
 
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
         with:
           python-version: "3.12"
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync --all-packages
+        run: uv sync --all-packages --locked
 
-      - name: Validate evaluation packs
-        run: uv run python scripts/validate_packs.py
-
-      - name: Validate training packs
-        run: uv run python scripts/validate_training_packs.py
+      - name: Validate content
+        run: uv run python scripts/validate_content.py
 
       - name: Check no sealed pack content is committed
         run: |
@@ -39,5 +38,16 @@ jobs:
             exit 1
           fi
 
-      - name: Test pack loaders and fake-client runs
+      - name: Check PR scope
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          uv run python scripts/check_pr_scope.py \
+            --base "$PR_BASE_SHA" \
+            --head HEAD \
+            --labels "$PR_LABELS"
+
+      - name: Run tests
         run: uv run pytest
