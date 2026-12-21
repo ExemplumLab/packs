@@ -23,6 +23,7 @@ from community_llm_ml.training_packs import (
 
 from .models_content import validate_models
 from .report import ValidationReport
+from .runs import validate_runs
 
 _KIND_ORDER: tuple[str, ...] = (
     "eval_pack",
@@ -160,8 +161,8 @@ def _validate_models(root: Path, _sealed_dir: Path | None) -> list[str]:
     return validate_models(root)
 
 
-def _validate_runs(_root: Path, _sealed_dir: Path | None) -> list[str]:
-    return []
+def _validate_runs(root: Path, _sealed_dir: Path | None) -> list[str]:
+    return validate_runs(root)
 
 
 def _validate_withdrawals(_root: Path, _sealed_dir: Path | None) -> list[str]:
