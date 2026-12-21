@@ -78,7 +78,7 @@ def _load_task_ids(root: Path, root_resolved: Path) -> tuple[set[str] | None, li
         raw = yaml.safe_load(resolved.read_text())
     except yaml.YAMLError as exc:
         return None, [f"{catalog_path}: invalid YAML: {exc}"]
-    except OSError as exc:
+    except (OSError, UnicodeError, ValueError) as exc:
         return None, [f"{catalog_path}: cannot read file: {exc}"]
     if not isinstance(raw, dict) or not isinstance(raw.get("tasks"), list):
         return None, [f"{catalog_path}: expected a mapping with a 'tasks' list"]
@@ -94,21 +94,26 @@ def _load_task_ids(root: Path, root_resolved: Path) -> tuple[set[str] | None, li
     return task_ids, []
 
 
-def _load_model_references(root: Path, root_resolved: Path) -> set[str]:
+def _load_model_references(root: Path, root_resolved: Path) -> tuple[set[str], list[str]]:
     references: set[str] = set()
+    errors: list[str] = []
     models_root = root / "models"
     if not models_root.exists() and not models_root.is_symlink():
-        return references
+        return references, errors
     resolved_models = _contained_path(root_resolved, models_root)
     if resolved_models is None or not resolved_models.is_dir():
-        return references
+        return references, errors
     for path in sorted(models_root.glob("*.yaml")):
         resolved = _contained_path(root_resolved, path)
         if resolved is None or not resolved.is_file():
             continue
         try:
             raw: Any = yaml.safe_load(resolved.read_text())
-        except (OSError, yaml.YAMLError):
+        except yaml.YAMLError as exc:
+            errors.append(f"{path}: invalid model YAML: {exc}")
+            continue
+        except (OSError, UnicodeError, ValueError) as exc:
+            errors.append(f"{path}: cannot read model YAML: {exc}")
             continue
         if not isinstance(raw, dict):
             continue
@@ -116,7 +121,7 @@ def _load_model_references(root: Path, root_resolved: Path) -> set[str]:
             value = raw.get(key)
             if isinstance(value, str) and value:
                 references.add(value)
-    return references
+    return references, errors
 
 
 def _validate_asset_uri(
@@ -126,6 +131,8 @@ def _validate_asset_uri(
     label: str,
     uri: str,
 ) -> list[str]:
+    if any(ord(char) < 0x20 or ord(char) == 0x7F for char in uri):
+        return [f"{recipe_path}: {label} URI must not contain control characters (got {uri!r})"]
     if uri != uri.strip():
         return [
             (
@@ -180,7 +187,7 @@ def _validate_asset_uri(
         return [f"{recipe_path}: {label} URI escapes repository root (got {uri!r})"]
     try:
         resolved = candidate_lexical.resolve(strict=False)
-    except (OSError, RuntimeError):
+    except (OSError, RuntimeError, ValueError):
         return [f"{recipe_path}: {label} URI cannot be resolved (got {uri!r})"]
     if not resolved.is_relative_to(root_resolved):
         return [f"{recipe_path}: {label} URI escapes repository root via symlink (got {uri!r})"]
@@ -306,7 +313,8 @@ def validate_recipes(root: Path) -> list[str]:
 
     task_ids, catalog_errors = _load_task_ids(root, root_resolved)
     errors.extend(catalog_errors)
-    model_references = _load_model_references(root, root_resolved)
+    model_references, model_errors = _load_model_references(root, root_resolved)
+    errors.extend(model_errors)
     for recipe_path in recipe_paths:
         errors.extend(
             _validate_recipe_file(

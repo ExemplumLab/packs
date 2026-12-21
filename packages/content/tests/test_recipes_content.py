@@ -295,6 +295,34 @@ def test_absolute_and_escaping_asset_uris_are_rejected(tmp_path: Path) -> None:
         ), errors
 
 
+def test_control_characters_in_asset_uris_are_rejected(tmp_path: Path) -> None:
+    root = _make_valid_root(tmp_path / "nul-train")
+    _write_recipe(root, train_uri="data/\x00/x")
+    errors = validate_recipes(root)
+    assert any(
+        "control characters" in error and "dataset.train_uri" in error for error in errors
+    ), errors
+
+    eval_root = _make_valid_root(tmp_path / "nul-eval")
+    _write_recipe(eval_root, cases_uri="tuning/\x00/cases.jsonl")
+    errors = validate_recipes(eval_root)
+    assert any("control characters" in error and "eval.cases_uri" in error for error in errors), (
+        errors
+    )
+
+
+def test_invalid_utf8_catalog_and_model_yaml_are_reported(tmp_path: Path) -> None:
+    catalog_root = _make_valid_root(tmp_path / "catalog")
+    (catalog_root / "tuning" / "catalog" / "tasks.yaml").write_bytes(b"\xff\xfe\x00")
+    errors = validate_recipes(catalog_root)
+    assert any("tasks.yaml" in error for error in errors), errors
+
+    model_root = _make_valid_root(tmp_path / "model")
+    (model_root / "models" / "demo-model.yaml").write_bytes(b"\xff\xfe\x00")
+    errors = validate_recipes(model_root)
+    assert any("demo-model.yaml" in error for error in errors), errors
+
+
 def test_symlink_asset_escape_is_rejected_without_reading(tmp_path: Path) -> None:
     root = _make_valid_root(tmp_path / "repo")
     outside = tmp_path / "outside-secret.jsonl"
