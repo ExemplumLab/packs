@@ -169,6 +169,20 @@ def test_profile_id_must_match_filename(tmp_path: Path) -> None:
     assert any("profile_id" in error and "stem" in error for error in errors)
 
 
+def test_shared_profile_id_uses_model_prefixed_filename(tmp_path: Path) -> None:
+    _write(tmp_path / "models" / "demo-1b.yaml", _valid_model_yaml())
+    _write(tmp_path / "models" / "other-1b.yaml", _valid_model_yaml(slug="other-1b"))
+    _write(
+        tmp_path / "models" / "profiles" / "demo-1b--bf16-vllm.yaml",
+        _valid_profile_yaml(model_slug="demo-1b", profile_id="bf16-vllm"),
+    )
+    _write(
+        tmp_path / "models" / "profiles" / "other-1b--bf16-vllm.yaml",
+        _valid_profile_yaml(model_slug="other-1b", profile_id="bf16-vllm"),
+    )
+    assert validate_models(tmp_path) == []
+
+
 def test_duplicate_default_profiles_for_model_are_rejected(tmp_path: Path) -> None:
     _write(tmp_path / "models" / "demo-1b.yaml", _valid_model_yaml())
     _write(

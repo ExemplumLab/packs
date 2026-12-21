@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:50:12.771394Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "d61d928f8e31081d1c8cb84488ee44401cfe90b1b9ad355e9d16ee4195bdd9bb",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "parse",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "lp-001",
+      "latency_ms": 1643,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "parse",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "lp-002",
+      "latency_ms": 5438,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "parse",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "lp-003",
+      "latency_ms": 767,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-004",
+      "latency_ms": 8574,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-005",
+      "latency_ms": 10178,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'class': 'disk'}}, got {'data': {'error_class': 'disk', 'error_message': 'write /var/lib/postgresql/data/base: no space left on device', 'schema': {'class': 'disk'}}}",
+      "error": null,
+      "id": "lp-006",
+      "latency_ms": 7232,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-007",
+      "latency_ms": 7358,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-008",
+      "latency_ms": 8229,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-009",
+      "latency_ms": 10241,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-010",
+      "latency_ms": 11160,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "lp-011",
+      "latency_ms": 5470,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-012",
+      "latency_ms": 10513,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "lp-013",
+      "latency_ms": 5444,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "parse",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "lp-014",
+      "latency_ms": 508,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "parse",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "lp-015",
+      "latency_ms": 5453,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-016",
+      "latency_ms": 10147,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-017",
+      "latency_ms": 13418,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'class': 'tls'}}, got {'data': {'class': 'auth'}}",
+      "error": null,
+      "id": "lp-018",
+      "latency_ms": 10104,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-019",
+      "latency_ms": 8961,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-020",
+      "latency_ms": 8014,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-021",
+      "latency_ms": 9947,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-022",
+      "latency_ms": 5798,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-023",
+      "latency_ms": 7199,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-024",
+      "latency_ms": 5858,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-025",
+      "latency_ms": 7346,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "expected 1 tool call(s), got 2",
+      "error": null,
+      "id": "lp-026",
+      "latency_ms": 9134,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-027",
+      "latency_ms": 11872,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "lp-028",
+      "latency_ms": 5846,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "timezone",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-029",
+      "latency_ms": 9603,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "lp-030",
+      "latency_ms": 4572,
+      "pass": false,
+      "steps": 1
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
+    "served_model": "HuggingFaceTB/SmolLM3-3B",
+    "slug": "smollm3-3b"
+  },
+  "pack": {
+    "cases_sha256": "647ff518cbc03aea424345471b56b98b744915be7b03b858287cd93fe250d0f8",
+    "id": "log-parsing",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "classify": {
+        "passed": 6,
+        "total": 8
+      },
+      "correlate": {
+        "passed": 3,
+        "total": 7
+      },
+      "parse": {
+        "passed": 1,
+        "total": 9
+      },
+      "timezone": {
+        "passed": 3,
+        "total": 6
+      }
+    },
+    "p50_ms": 7686,
+    "passed": 13,
+    "total": 30
+  }
+}

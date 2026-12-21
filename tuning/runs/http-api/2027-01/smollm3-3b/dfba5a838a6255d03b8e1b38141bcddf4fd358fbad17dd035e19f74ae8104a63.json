@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:46:26.725230Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "b4bd18c489e018dbd449a7e7e7711fc2edc77679a260ee3cd3952135d13d2896",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-001",
+      "latency_ms": 7973,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-002",
+      "latency_ms": 5454,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-003",
+      "latency_ms": 10117,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-004",
+      "latency_ms": 5442,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'auth': 'none'}}, got {'data': {'auth_scheme': 'none'}}",
+      "error": null,
+      "id": "ha-005",
+      "latency_ms": 11860,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-006",
+      "latency_ms": 9946,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'query': {'limit': 50, 'offset': 50}}}, got {'data': {'query': {'offset': '50', 'limit': '50'}}}",
+      "error": null,
+      "id": "ha-007",
+      "latency_ms": 8277,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'stop', 'reason': 'not_found'}}, got {'data': {'action': 'retry', 'reason': 'not_found'}}",
+      "error": null,
+      "id": "ha-008",
+      "latency_ms": 9706,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-009",
+      "latency_ms": 8899,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-010",
+      "latency_ms": 9652,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-011",
+      "latency_ms": 6998,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-012",
+      "latency_ms": 7003,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-013",
+      "latency_ms": 5222,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-014",
+      "latency_ms": 7923,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-015",
+      "latency_ms": 8537,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-016",
+      "latency_ms": 10659,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-017",
+      "latency_ms": 4892,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-018",
+      "latency_ms": 7895,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-019",
+      "latency_ms": 5950,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-020",
+      "latency_ms": 7860,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "pagination",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'method': 'GET', 'path': '/events', 'query': {'cursor': 'def'}}}, got {'method': 'GET', 'path': '/events', 'query': {'cursor': 'def'}}",
+      "error": null,
+      "id": "ha-021",
+      "latency_ms": 9028,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-022",
+      "latency_ms": 9522,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-023",
+      "latency_ms": 8472,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'stop', 'reason': 'no_more_pages'}}, got {'data': {'action': 'stop', 'reason': 'No more pages available'}}",
+      "error": null,
+      "id": "ha-024",
+      "latency_ms": 7264,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-025",
+      "latency_ms": 10070,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-026",
+      "latency_ms": 5702,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-027",
+      "latency_ms": 5442,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'fix_and_retry', 'field': 'email'}}, got {'data': {'action': 'stop', 'field': 'email'}}",
+      "error": null,
+      "id": "ha-028",
+      "latency_ms": 10448,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-029",
+      "latency_ms": 5480,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'stop', 'reason': 'success'}}, got {'data': {'action': 'stop', 'reason': 'Server has completed the task with a 204 No Content response, indicating no further action is required.'}}",
+      "error": null,
+      "id": "ha-030",
+      "latency_ms": 9716,
+      "pass": false,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
+    "served_model": "HuggingFaceTB/SmolLM3-3B",
+    "slug": "smollm3-3b"
+  },
+  "pack": {
+    "cases_sha256": "0374ca42f1522186a63df99942f32d167e84c1eb05c92324b09529e25965c241",
+    "id": "http-api",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "auth": {
+        "passed": 1,
+        "total": 6
+      },
+      "errors": {
+        "passed": 2,
+        "total": 9
+      },
+      "pagination": {
+        "passed": 3,
+        "total": 6
+      },
+      "request": {
+        "passed": 5,
+        "total": 9
+      }
+    },
+    "p50_ms": 8125,
+    "passed": 11,
+    "total": 30
+  }
+}

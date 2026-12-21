@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T22:09:10.103679Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "b985bc2b95c1c2963889dc626f490b1c273fc2d6065a9c12eaf5be2fd7ffe718",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-001",
+      "latency_ms": 779,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-002",
+      "latency_ms": 924,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-003",
+      "latency_ms": 715,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-004",
+      "latency_ms": 758,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-005",
+      "latency_ms": 474,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-006",
+      "latency_ms": 569,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "normalize",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-007",
+      "latency_ms": 346,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "normalize",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-008",
+      "latency_ms": 280,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "missing",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-009",
+      "latency_ms": 589,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "missing",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-010",
+      "latency_ms": 512,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-011",
+      "latency_ms": 599,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-012",
+      "latency_ms": 774,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-013",
+      "latency_ms": 620,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-014",
+      "latency_ms": 518,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-015",
+      "latency_ms": 375,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-016",
+      "latency_ms": 695,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-017",
+      "latency_ms": 614,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-018",
+      "latency_ms": 734,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-019",
+      "latency_ms": 507,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "normalize",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-020",
+      "latency_ms": 205,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "normalize",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-021",
+      "latency_ms": 246,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "normalize",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-022",
+      "latency_ms": 294,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "normalize",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-023",
+      "latency_ms": 274,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "missing",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-024",
+      "latency_ms": 550,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "missing",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-025",
+      "latency_ms": 1037,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "missing",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-026",
+      "latency_ms": 562,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-027",
+      "latency_ms": 553,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-028",
+      "latency_ms": 692,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "normalize",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-029",
+      "latency_ms": 285,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "missing",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-030",
+      "latency_ms": 536,
+      "pass": false,
+      "steps": 1
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "served_model": "microsoft/Phi-4-mini-instruct",
+    "slug": "phi-4-mini-instruct"
+  },
+  "pack": {
+    "cases_sha256": "5c6b43a62d480e30998904ff17765dd1779c7b226e4f5de9e666c0851dd7dcba",
+    "id": "structured-extraction",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "fields": {
+        "passed": 0,
+        "total": 8
+      },
+      "missing": {
+        "passed": 0,
+        "total": 6
+      },
+      "normalize": {
+        "passed": 0,
+        "total": 7
+      },
+      "schema": {
+        "passed": 0,
+        "total": 9
+      }
+    },
+    "p50_ms": 557,
+    "passed": 0,
+    "total": 30
+  }
+}

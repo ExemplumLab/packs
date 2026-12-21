@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:06:28.225040Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "b985bc2b95c1c2963889dc626f490b1c273fc2d6065a9c12eaf5be2fd7ffe718",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-001",
+      "latency_ms": 1073,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-002",
+      "latency_ms": 1321,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'from': {'email': 'ana@example.com', 'name': 'Ana Ribeiro'}, 'order_id': '5512', 'reason': 'item arrived damaged', 'subject': 'Refund request'}}, got {'data': {'from': {'name': 'Ana Ribeiro', 'email': 'ana@example.com'}, 'subject': 'Refund request', 'order_id': None, 'reason': 'The item arrived damaged.'}}",
+      "error": null,
+      "id": "se-003",
+      "latency_ms": 1015,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'customer': 'Bob Chen', 'email': 'bob@example.com', 'issue': 'cannot export CSV after the update', 'plan': 'team', 'priority': 'high', 'ticket_id': 'T-9001'}}, got {'data': {'ticket_id': 'T-9001', 'customer': 'Bob Chen (bob@example.com)', 'email': 'bob@example.com', 'plan': 'team', 'issue': 'cannot export CSV after the update', 'priority': 'high'}}",
+      "error": null,
+      "id": "se-004",
+      "latency_ms": 1118,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-005",
+      "latency_ms": 1079,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'rotate the staging key by Friday', 'action_owner': 'Ana', 'attendees': ['Ana', 'Bob', 'Carla'], 'date': '2026-12-15'}}, got {'data': {'attendees': 'Ana, Bob, Carla', 'date': '2026-12-15', 'action_owner': 'Ana', 'action': 'rotate the staging key by Friday.'}}",
+      "error": null,
+      "id": "se-006",
+      "latency_ms": 953,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-007",
+      "latency_ms": 612,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-008",
+      "latency_ms": 573,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-009",
+      "latency_ms": 1032,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-010",
+      "latency_ms": 855,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-011",
+      "latency_ms": 1384,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-012",
+      "latency_ms": 1734,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-013",
+      "latency_ms": 1037,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-014",
+      "latency_ms": 1275,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-015",
+      "latency_ms": 1222,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'company': 'Acme', 'location': 'Porto', 'remote': True, 'salary_max': 70000.0, 'salary_min': 55000.0, 'title': 'Senior Platform Engineer'}}, got {'data': {'title': 'Senior Platform Engineer', 'company': 'Acme', 'location': 'Porto (remote-friendly)', 'remote': True, 'salary_min': 55000, 'salary_max': 70000}}",
+      "error": null,
+      "id": "se-016",
+      "latency_ms": 1574,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-017",
+      "latency_ms": 1398,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-018",
+      "latency_ms": 1559,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-019",
+      "latency_ms": 1197,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-020",
+      "latency_ms": 605,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'rate': 0.125}}, got {'data': {'rate': 12.5}}",
+      "error": null,
+      "id": "se-021",
+      "latency_ms": 431,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'phone': '+351912345678'}}, got {'data': {'phone': '+351 912 345 678'}}",
+      "error": null,
+      "id": "se-022",
+      "latency_ms": 599,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-023",
+      "latency_ms": 407,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'company': 'Acme', 'location': 'Lisbon', 'missing': ['salary_min'], 'salary_min': None, 'title': 'Data Engineer'}}, got {'data': {'title': 'Data Engineer', 'company': 'Acme', 'location': 'Lisbon', 'salary_min': None, 'missing': ['Job']}}",
+      "error": null,
+      "id": "se-024",
+      "latency_ms": 794,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'items': [{'name': 'Cable', 'quantity': 2, 'unit_price': 3.0}, {'name': 'Adapter', 'quantity': 1, 'unit_price': None}], 'missing': ['items[1].unit_price'], 'order_id': 'B-12'}}, got {'data': {'order_id': 'B-12', 'items': [{'name': 'Cable', 'quantity': 2, 'unit_price': 3.0}, {'name': 'Adapter', 'quantity': 1, 'unit_price': None}], 'missing': ['Adapter']}}",
+      "error": null,
+      "id": "se-025",
+      "latency_ms": 1111,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'amount': 42.0, 'currency': None, 'date': None, 'employee': 'Bob Chen', 'missing': ['currency', 'date']}}, got {'data': {'employee': 'Bob Chen', 'amount': 42.0, 'currency': None, 'date': None, 'missing': []}}",
+      "error": null,
+      "id": "se-026",
+      "latency_ms": 1243,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-027",
+      "latency_ms": 1341,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-028",
+      "latency_ms": 978,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-029",
+      "latency_ms": 591,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'category': None, 'currency': 'EUR', 'missing': ['category'], 'name': 'Steel Bottle', 'price': 19.9}}, got {'data': {'name': 'Steel Bottle', 'category': None, 'price': 19.9, 'currency': 'EUR', 'missing': []}}",
+      "error": null,
+      "id": "se-030",
+      "latency_ms": 753,
+      "pass": false,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "c0650403e44e78ec0262dab1c90914c65b196c4e",
+    "served_model": "ibm-granite/granite-4.1-3b",
+    "slug": "granite-4.1-3b"
+  },
+  "pack": {
+    "cases_sha256": "5c6b43a62d480e30998904ff17765dd1779c7b226e4f5de9e666c0851dd7dcba",
+    "id": "structured-extraction",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "fields": {
+        "passed": 5,
+        "total": 8
+      },
+      "missing": {
+        "passed": 2,
+        "total": 6
+      },
+      "normalize": {
+        "passed": 4,
+        "total": 7
+      },
+      "schema": {
+        "passed": 8,
+        "total": 9
+      }
+    },
+    "p50_ms": 1055,
+    "passed": 19,
+    "total": 30
+  }
+}

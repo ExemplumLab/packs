@@ -19,6 +19,8 @@ coverage/
 *.tmp
 artifacts/
 runs/
+!tuning/runs/
+!tuning/runs/**
 data/raw/
 data/processed/
 *.tsbuildinfo

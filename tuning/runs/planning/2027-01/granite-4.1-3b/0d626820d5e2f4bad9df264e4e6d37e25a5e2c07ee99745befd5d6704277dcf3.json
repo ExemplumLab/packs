@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:05:34.020801Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "524a6244308938489e73736a4a1ff452775ee5dbc1232f1f3e69a0cf275b8dba",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "order",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-001",
+      "latency_ms": 1764,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-002",
+      "latency_ms": 1145,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-003",
+      "latency_ms": 1010,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-004",
+      "latency_ms": 1563,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'bob', 'T2': 'carla', 'T3': 'carla'}}}, got {'data': {'assign': {'T1': 'bob', 'T2': 'bob', 'T3': 'carla'}}}",
+      "error": null,
+      "id": "pl-005",
+      "latency_ms": 1241,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-006",
+      "latency_ms": 847,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'infeasible': True, 'reason': 'capacity'}}, got {'data': {'infeasible': False, 'reason': ''}}",
+      "error": null,
+      "id": "pl-007",
+      "latency_ms": 1148,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-008",
+      "latency_ms": 1292,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-009",
+      "latency_ms": 1043,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-010",
+      "latency_ms": 1015,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-011",
+      "latency_ms": 1258,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'order': ['T3', 'T1', 'T4', 'T2', 'T5']}}, got {'data': {'order': ['T4', 'T2', 'T3', 'T1', 'T5']}}",
+      "error": null,
+      "id": "pl-012",
+      "latency_ms": 1132,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'order': ['T5', 'T1', 'T2', 'T3', 'T4']}}, got {'data': {'order': ['T5', 'T1', 'T3', 'T2', 'T4']}}",
+      "error": null,
+      "id": "pl-013",
+      "latency_ms": 817,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-014",
+      "latency_ms": 740,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'order': ['T1', 'T2', 'T3', 'T4', 'T5', 'T6']}}, got {'data': {'order': ['T1', 'T2', 'T3', '4', 'T5', 'T6']}}",
+      "error": null,
+      "id": "pl-015",
+      "latency_ms": 975,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'bob', 'T2': 'ana', 'T3': 'bob', 'T4': 'ana'}}}, got {'data': {'assign': {'T1': 'bob', 'T2': 'ana', 'T3': 'bob', 'T4': 'carla'}}}",
+      "error": null,
+      "id": "pl-016",
+      "latency_ms": 1788,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'ana', 'T2': 'ana', 'T3': 'bob', 'T4': 'bob', 'T5': 'carla'}}}, got {'data': {'assign': {'T1': 'ana', 'T2': 'bob', 'T3': 'carla', 'T4': 'ana', 'T5': 'bob'}}}",
+      "error": null,
+      "id": "pl-017",
+      "latency_ms": 1290,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'ana', 'T2': 'carla', 'T3': 'bob'}}}, got {'data': {'assign': {'T1': 'ana', 'T2': 'bob', 'T3': 'carla'}}}",
+      "error": null,
+      "id": "pl-018",
+      "latency_ms": 941,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-019",
+      "latency_ms": 529,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-020",
+      "latency_ms": 589,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'infeasible': True, 'reason': 'capacity'}}, got {'data': {'infeasible': False, 'reason': ''}}",
+      "error": null,
+      "id": "pl-021",
+      "latency_ms": 1018,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'infeasible': True, 'reason': 'skill'}}, got {'data': {'infeasible': False, 'reason': ''}}",
+      "error": null,
+      "id": "pl-022",
+      "latency_ms": 1017,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'bob', 'T2': 'carla', 'T3': 'dave', 'T4': 'carla'}}}, got {'data': {'assign': {'T1': 'bob', 'T2': 'carla', 'T3': 'bob', 'T4': 'carla'}}}",
+      "error": null,
+      "id": "pl-023",
+      "latency_ms": 1091,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-024",
+      "latency_ms": 759,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'order': ['T1', 'T2', 'T4', 'T5', 'T6', 'T3']}}, got {'data': {'order': ['T6', 'T1', 'T2', 'T3', 'T4', 'T5']}}",
+      "error": null,
+      "id": "pl-025",
+      "latency_ms": 1333,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'ana', 'T2': 'ana', 'T3': 'carla', 'T4': 'carla'}}}, got {'data': {'assign': {'T1': 'carla', 'T2': 'carla', 'T3': 'carla', 'T4': 'carla'}}}",
+      "error": null,
+      "id": "pl-026",
+      "latency_ms": 1500,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-027",
+      "latency_ms": 806,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-028",
+      "latency_ms": 787,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-029",
+      "latency_ms": 965,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'infeasible': True, 'reason': 'deadline'}}, got {'data': {'infeasible': True, 'reason': 'Dependencies violate deadline constraints: T2 (2 days) must finish by 2027-01-01, but T1 (3 days) cannot start until after T2 finishes, conflicting with its deadline of 2027-01-03.'}}",
+      "error": null,
+      "id": "pl-030",
+      "latency_ms": 1876,
+      "pass": false,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "c0650403e44e78ec0262dab1c90914c65b196c4e",
+    "served_model": "ibm-granite/granite-4.1-3b",
+    "slug": "granite-4.1-3b"
+  },
+  "pack": {
+    "cases_sha256": "94155e50b4e674c5a16b7da77cb74b5c2b2236e65b95a6694fd0b38efe012b6e",
+    "id": "planning",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "assign": {
+        "passed": 3,
+        "total": 7
+      },
+      "infeasible": {
+        "passed": 2,
+        "total": 6
+      },
+      "order": {
+        "passed": 6,
+        "total": 9
+      },
+      "replan": {
+        "passed": 5,
+        "total": 8
+      }
+    },
+    "p50_ms": 1030,
+    "passed": 16,
+    "total": 30
+  }
+}

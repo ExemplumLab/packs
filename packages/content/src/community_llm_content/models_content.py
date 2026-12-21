@@ -245,7 +245,8 @@ def validate_models(root: Path) -> list[str]:
                         except ValidationError as exc:
                             errors.append(f"{path}: {exc}")
                             continue
-                        if profile.profile_id != path.stem:
+                        expected_stem = f"{profile.model_slug}--{profile.profile_id}"
+                        if profile.profile_id != path.stem and path.stem != expected_stem:
                             errors.append(
                                 f"{path}: profile_id {profile.profile_id!r} does not match "
                                 f"file stem {path.stem!r}"

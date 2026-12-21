@@ -1,0 +1,21 @@
+schema_version: 1
+model_slug: granite-4.1-3b
+profile_id: bf16-vllm
+runtime: vllm
+runtime_version: 0.10.2
+quantization: bf16
+context_len: 4096
+tool_parser: hermes
+config:
+  runtime: vllm
+  runtime_version: 0.10.2
+  quantization: bf16
+  context_len: 4096
+  tool_parser: hermes
+vram_gb: 7.9
+vram_recommended_gb: 10.0
+vram_source: measured
+is_default: true
+notes: 'Measured with vLLM 0.10.2 bf16 at 4096 context on RTX 4500 Ada: base footprint
+  7.87 GiB (weights 6.37 + peak activation 0.93 + non-torch 0.02 + CUDA graph 0.55);
+  LoRA adapter 8.17 GiB. 10 GB recommended for KV cache headroom.'

@@ -1,0 +1,23 @@
+schema_version: 1
+model_slug: ministral-3-3b
+profile_id: bf16-vllm-0.35
+runtime: vllm
+runtime_version: 0.35.0
+quantization: bf16
+context_len: 4096
+tool_parser: mistral
+config:
+  runtime: vllm
+  runtime_version: 0.35.0
+  quantization: bf16
+  context_len: 4096
+  tool_parser: mistral
+  tokenizer_mode: mistral
+  config_format: mistral
+  load_format: mistral
+vram_gb: 9.2
+vram_recommended_gb: 10.0
+vram_source: estimated
+is_default: true
+notes: Estimated bf16 weights + 20% overhead (includes vision encoder); Mistral native
+  format on vLLM 0.35.0; measured VRAM pending.

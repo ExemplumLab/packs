@@ -1,0 +1,17 @@
+schema_version: 1
+slug: granite-4.1-3b-semantic-lora
+name: Granite 4.1 3B Semantic Routing LoRA
+base_model: ibm-granite/granite-4.1-3b
+params_b: 3.0
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/ibm-granite/granite-4.1-3b
+download_url: https://huggingface.co/ibm-granite/granite-4.1-3b
+notes: 'Task-scoped semantic-routing LoRA on Granite 4.1 3B. Measured vLLM 0.10.2
+  bf16 at 4096 context on RTX 4500 Ada: adapter footprint 8.17 GiB non-KV (weights
+  6.44 + peak activation 0.93 + non-torch 0.02 + CUDA graph 0.78). 10 GB recommended
+  for KV cache headroom.'
+variant_of_model_slug: granite-4.1-3b
+variant_method: sft_lora
+variant_status: released

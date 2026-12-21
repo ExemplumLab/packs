@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T22:07:57.739415Z",
+  "harness": {
+    "environment": "data_sourcing",
+    "protocol_fingerprint": "f4bde374210ba1db29d83dbb3aa386712f4f0321507d5f52eef760af35c4abac",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-001",
+      "latency_ms": 1634,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-002",
+      "latency_ms": 1185,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-003",
+      "latency_ms": 3280,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-004",
+      "latency_ms": 2294,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-005",
+      "latency_ms": 1578,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-006",
+      "latency_ms": 1654,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-007",
+      "latency_ms": 1126,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-008",
+      "latency_ms": 1306,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-009",
+      "latency_ms": 2127,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-010",
+      "latency_ms": 155,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "license",
+      "detail": "expected 3 tool call(s), got 0",
+      "error": null,
+      "id": "ds-011",
+      "latency_ms": 1593,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "license",
+      "detail": "expected 3 tool call(s), got 0",
+      "error": null,
+      "id": "ds-012",
+      "latency_ms": 2595,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "license",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-013",
+      "latency_ms": 159,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "license",
+      "detail": "expected 3 tool call(s), got 0",
+      "error": null,
+      "id": "ds-014",
+      "latency_ms": 2252,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "license",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-015",
+      "latency_ms": 6770,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "license",
+      "detail": "expected 3 tool call(s), got 0",
+      "error": null,
+      "id": "ds-016",
+      "latency_ms": 154,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "license",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-017",
+      "latency_ms": 151,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "license",
+      "detail": "expected 3 tool call(s), got 0",
+      "error": null,
+      "id": "ds-018",
+      "latency_ms": 150,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "license",
+      "detail": "expected 3 tool call(s), got 0",
+      "error": null,
+      "id": "ds-019",
+      "latency_ms": 1472,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "license",
+      "detail": "expected 3 tool call(s), got 0",
+      "error": null,
+      "id": "ds-020",
+      "latency_ms": 151,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "format",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-021",
+      "latency_ms": 2733,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "format",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-022",
+      "latency_ms": 3243,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "format",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-023",
+      "latency_ms": 2205,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "format",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-024",
+      "latency_ms": 3637,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "format",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-025",
+      "latency_ms": 1304,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "freshness",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-026",
+      "latency_ms": 878,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "freshness",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-027",
+      "latency_ms": 982,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "freshness",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-028",
+      "latency_ms": 1187,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "freshness",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-029",
+      "latency_ms": 905,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "freshness",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "id": "ds-030",
+      "latency_ms": 970,
+      "pass": false,
+      "steps": 1
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "served_model": "microsoft/Phi-4-mini-instruct",
+    "slug": "phi-4-mini-instruct"
+  },
+  "pack": {
+    "cases_sha256": "8a21585a9299b66beaf87b3eb2161bfc38095768ad9b7c02f92c3fe5f514ba7a",
+    "id": "data-sourcing",
+    "split": "dev",
+    "version": "2026-12"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "format": {
+        "passed": 0,
+        "total": 5
+      },
+      "freshness": {
+        "passed": 0,
+        "total": 5
+      },
+      "license": {
+        "passed": 0,
+        "total": 10
+      },
+      "select": {
+        "passed": 0,
+        "total": 10
+      }
+    },
+    "p50_ms": 1389,
+    "passed": 0,
+    "total": 30
+  }
+}

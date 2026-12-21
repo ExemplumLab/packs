@@ -1,0 +1,12 @@
+schema_version: 1
+slug: qwen2.5-3b-instruct
+name: Qwen2.5 3B Instruct
+base_model: Qwen/Qwen2.5-3B-Instruct
+params_b: 3.0
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/Qwen/Qwen2.5-3B-Instruct
+download_url: https://huggingface.co/Qwen/Qwen2.5-3B-Instruct
+notes: revision aa8e72537993ba99e69dfaafa59ed015b17504d1; tool parser hermes; max
+  model length 4096

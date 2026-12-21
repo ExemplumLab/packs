@@ -15,6 +15,7 @@ Paths:
 ```text
 models/<slug>.yaml
 models/profiles/<profile-id>.yaml
+models/profiles/<model-slug>--<profile-id>.yaml  # when profile_id is shared across models
 ```
 
 Model metadata and profiles are in the **model** PR lane (`models/**`). They must not be mixed
@@ -90,6 +91,8 @@ Normative rules:
 - `schema_version` MUST be `1`.
 - `model_slug` MUST reference an existing `models/<slug>.yaml`.
 - `profile_id` MUST match `^[a-z0-9][a-z0-9._-]{0,79}$` and MUST equal the file name stem.
+  When several models share a `profile_id` (for example `bf16-vllm`), the file name stem MUST be
+  `<model_slug>--<profile_id>` so each model/profile pair has a unique path.
 - `runtime`, `runtime_version`, and `tool_parser` MUST be 1–50 characters; `quantization` 1–30
   characters.
 - `context_len` MUST be greater than `0`.

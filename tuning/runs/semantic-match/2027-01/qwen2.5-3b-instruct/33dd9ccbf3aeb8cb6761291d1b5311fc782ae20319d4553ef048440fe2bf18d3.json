@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:27:58.387514Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "ce23065ff8280a063a06e4c0a9d3684698df1c0094111645b0a11044c29f83fb",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "intent",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-001",
+      "latency_ms": 1035,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-002",
+      "latency_ms": 917,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-003",
+      "latency_ms": 355,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-004",
+      "latency_ms": 1323,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-005",
+      "latency_ms": 837,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-006",
+      "latency_ms": 817,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-007",
+      "latency_ms": 725,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-008",
+      "latency_ms": 1846,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-009",
+      "latency_ms": 578,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-010",
+      "latency_ms": 1190,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-011",
+      "latency_ms": 1044,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-012",
+      "latency_ms": 980,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-013",
+      "latency_ms": 1348,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-014",
+      "latency_ms": 815,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-015",
+      "latency_ms": 890,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-016",
+      "latency_ms": 1580,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-017",
+      "latency_ms": 1197,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-018",
+      "latency_ms": 1700,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-019",
+      "latency_ms": 1589,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-020",
+      "latency_ms": 1485,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-021",
+      "latency_ms": 518,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-022",
+      "latency_ms": 467,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-023",
+      "latency_ms": 461,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-024",
+      "latency_ms": 517,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-025",
+      "latency_ms": 435,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-026",
+      "latency_ms": 572,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-027",
+      "latency_ms": 1220,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-028",
+      "latency_ms": 434,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-029",
+      "latency_ms": 645,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "sm-030",
+      "latency_ms": 46,
+      "pass": false,
+      "steps": 1
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "served_model": "Qwen/Qwen2.5-3B-Instruct",
+    "slug": "qwen2.5-3b-instruct"
+  },
+  "pack": {
+    "cases_sha256": "4c21c6bf1e044bcdecf4110827cc0dca3d86cc3ef0044bd88de3b17d229d499a",
+    "id": "semantic-match",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "entailment": {
+        "passed": 2,
+        "total": 6
+      },
+      "intent": {
+        "passed": 2,
+        "total": 9
+      },
+      "match": {
+        "passed": 5,
+        "total": 7
+      },
+      "slots": {
+        "passed": 7,
+        "total": 8
+      }
+    },
+    "p50_ms": 863,
+    "passed": 16,
+    "total": 30
+  }
+}

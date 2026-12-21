@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T22:01:03.863466Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "b985bc2b95c1c2963889dc626f490b1c273fc2d6065a9c12eaf5be2fd7ffe718",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-001",
+      "latency_ms": 9238,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-002",
+      "latency_ms": 962,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-003",
+      "latency_ms": 5495,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-004",
+      "latency_ms": 9820,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-005",
+      "latency_ms": 4622,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-006",
+      "latency_ms": 10867,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-007",
+      "latency_ms": 7480,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "normalize",
+      "detail": "call 0: expected submit_answer, got normalize_date",
+      "error": null,
+      "id": "se-008",
+      "latency_ms": 9407,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'currency': None, 'invoice_id': 'INV-2001', 'missing': ['total', 'currency'], 'total': None, 'vendor': 'Acme'}}, got {'data': {'invoice_id': None, 'vendor': 'Acme', 'total': None, 'currency': None, 'missing': ['total', 'currency']}}",
+      "error": null,
+      "id": "se-009",
+      "latency_ms": 8285,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-010",
+      "latency_ms": 5443,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-011",
+      "latency_ms": 11268,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-012",
+      "latency_ms": 5542,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-013",
+      "latency_ms": 9799,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-014",
+      "latency_ms": 8689,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-015",
+      "latency_ms": 10425,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-016",
+      "latency_ms": 5979,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-017",
+      "latency_ms": 10148,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-018",
+      "latency_ms": 5891,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "fields",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-019",
+      "latency_ms": 11672,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-020",
+      "latency_ms": 10336,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-021",
+      "latency_ms": 8600,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-022",
+      "latency_ms": 10520,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-023",
+      "latency_ms": 10670,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'company': 'Acme', 'location': 'Lisbon', 'missing': ['salary_min'], 'salary_min': None, 'title': 'Data Engineer'}}, got {'data': {'title': 'Data Engineer at Acme', 'company': 'Acme', 'location': 'Lisbon', 'salary_min': None, 'missing': ['remote']}}",
+      "error": null,
+      "id": "se-024",
+      "latency_ms": 11558,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'items': [{'name': 'Cable', 'quantity': 2, 'unit_price': 3.0}, {'name': 'Adapter', 'quantity': 1, 'unit_price': None}], 'missing': ['items[1].unit_price'], 'order_id': 'B-12'}}, got {'data': {'order_id': 'B-12', 'items': [{'name': 'Cable', 'quantity': 2, 'unit_price': 3.0}, {'name': 'Adapter', 'quantity': 1, 'unit_price': None}], 'missing': ['unit_price']}}",
+      "error": null,
+      "id": "se-025",
+      "latency_ms": 12894,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-026",
+      "latency_ms": 5953,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "schema",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'invoice_id': 'INV-3001', 'subtotal': 100.0, 'tax': 20.0, 'total': 120.0}}, got {'data': {'invoice_id': None, 'subtotal': 100.0, 'tax': 20.0, 'total': 120.0}}",
+      "error": null,
+      "id": "se-027",
+      "latency_ms": 8949,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-028",
+      "latency_ms": 8429,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-029",
+      "latency_ms": 5430,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "missing",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "se-030",
+      "latency_ms": 4351,
+      "pass": false,
+      "steps": 1
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
+    "served_model": "HuggingFaceTB/SmolLM3-3B",
+    "slug": "smollm3-3b"
+  },
+  "pack": {
+    "cases_sha256": "5c6b43a62d480e30998904ff17765dd1779c7b226e4f5de9e666c0851dd7dcba",
+    "id": "structured-extraction",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "fields": {
+        "passed": 1,
+        "total": 8
+      },
+      "missing": {
+        "passed": 0,
+        "total": 6
+      },
+      "normalize": {
+        "passed": 0,
+        "total": 7
+      },
+      "schema": {
+        "passed": 3,
+        "total": 9
+      }
+    },
+    "p50_ms": 8819,
+    "passed": 4,
+    "total": 30
+  }
+}

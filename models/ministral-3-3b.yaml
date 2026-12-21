@@ -1,0 +1,12 @@
+schema_version: 1
+slug: ministral-3-3b
+name: Ministral 3 3B Instruct
+base_model: mistralai/Ministral-3-3B-Instruct-2512-BF16
+params_b: 3.8
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16
+download_url: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16
+notes: revision ef287ce8b4b5f858eaf679e9d6402265beb8624f; tool parser mistral; max
+  model length 4096

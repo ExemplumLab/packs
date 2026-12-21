@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:05:00.715399Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "d61d928f8e31081d1c8cb84488ee44401cfe90b1b9ad355e9d16ee4195bdd9bb",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-001",
+      "latency_ms": 925,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-002",
+      "latency_ms": 1120,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-003",
+      "latency_ms": 1543,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-004",
+      "latency_ms": 511,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-005",
+      "latency_ms": 605,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-006",
+      "latency_ms": 514,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-007",
+      "latency_ms": 569,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-008",
+      "latency_ms": 560,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-009",
+      "latency_ms": 823,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-010",
+      "latency_ms": 904,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'app': 'app', 'host': 'web-01', 'message': 'disk usage high', 'priority': 165, 'timestamp': '2026-12-16T14:00:00Z'}}, got {'data': {'priority': 20, 'timestamp': '2026-12-16T14:00:00Z', 'host': 'web-01', 'app': 'app', 'message': 'ID47 - disk usage high'}}",
+      "error": null,
+      "id": "lp-011",
+      "latency_ms": 1417,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-012",
+      "latency_ms": 1363,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-013",
+      "latency_ms": 1179,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'class': 'com.acme.Api', 'exception': 'java.lang.IllegalStateException', 'line': 88, 'method': 'handle'}}, got {'data': {'exception': 'IllegalStateException', 'class': 'com.acme.Api', 'method': 'handle', 'line': 88}}",
+      "error": null,
+      "id": "lp-014",
+      "latency_ms": 1803,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'client': '10.0.0.5', 'level': 'error', 'message': 'upstream timed out (110: Connection timed out) while reading response header from upstream', 'pid': 123, 'timestamp': '2026/12/16 14:00:00'}}, got {'data': {'timestamp': '2026/12/16 14:00:00', 'level': 'error', 'pid': 123, 'message': '*45 upstream timed out (110: Connection timed out)', 'client': '10.0.0.5'}}",
+      "error": null,
+      "id": "lp-015",
+      "latency_ms": 1724,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-016",
+      "latency_ms": 564,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-017",
+      "latency_ms": 581,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-018",
+      "latency_ms": 905,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-019",
+      "latency_ms": 845,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-020",
+      "latency_ms": 834,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-021",
+      "latency_ms": 990,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-022",
+      "latency_ms": 602,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-023",
+      "latency_ms": 917,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-024",
+      "latency_ms": 682,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-025",
+      "latency_ms": 765,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-026",
+      "latency_ms": 1341,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-027",
+      "latency_ms": 1061,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-028",
+      "latency_ms": 1090,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-029",
+      "latency_ms": 1343,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-030",
+      "latency_ms": 1193,
+      "pass": true,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "c0650403e44e78ec0262dab1c90914c65b196c4e",
+    "served_model": "ibm-granite/granite-4.1-3b",
+    "slug": "granite-4.1-3b"
+  },
+  "pack": {
+    "cases_sha256": "647ff518cbc03aea424345471b56b98b744915be7b03b858287cd93fe250d0f8",
+    "id": "log-parsing",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "classify": {
+        "passed": 8,
+        "total": 8
+      },
+      "correlate": {
+        "passed": 7,
+        "total": 7
+      },
+      "parse": {
+        "passed": 6,
+        "total": 9
+      },
+      "timezone": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "p50_ms": 911,
+    "passed": 27,
+    "total": 30
+  }
+}

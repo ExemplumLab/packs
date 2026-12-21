@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:53:30.161623Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "524a6244308938489e73736a4a1ff452775ee5dbc1232f1f3e69a0cf275b8dba",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "order",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-001",
+      "latency_ms": 5583,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "order",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-002",
+      "latency_ms": 5805,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "order",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-003",
+      "latency_ms": 5443,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "assign",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-004",
+      "latency_ms": 7473,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "assign",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-005",
+      "latency_ms": 6000,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "infeasible",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-006",
+      "latency_ms": 8991,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-007",
+      "latency_ms": 6278,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "replan",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-008",
+      "latency_ms": 6390,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "replan",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-009",
+      "latency_ms": 5455,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "replan",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-010",
+      "latency_ms": 7237,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "order",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-011",
+      "latency_ms": 7661,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "order",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-012",
+      "latency_ms": 6579,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "order",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-013",
+      "latency_ms": 6003,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "order",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-014",
+      "latency_ms": 8538,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "order",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-015",
+      "latency_ms": 5666,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "assign",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-016",
+      "latency_ms": 7641,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "assign",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-017",
+      "latency_ms": 5933,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "assign",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-018",
+      "latency_ms": 6892,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "assign",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'bob'}}}, got {'data': {'T1': 'bob'}}",
+      "error": null,
+      "id": "pl-019",
+      "latency_ms": 9595,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-020",
+      "latency_ms": 6898,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-021",
+      "latency_ms": 5366,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "infeasible",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-022",
+      "latency_ms": 5110,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "replan",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-023",
+      "latency_ms": 6913,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "replan",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-024",
+      "latency_ms": 7542,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "replan",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-025",
+      "latency_ms": 5441,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "replan",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-026",
+      "latency_ms": 4736,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "replan",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-027",
+      "latency_ms": 5437,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "order",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-028",
+      "latency_ms": 7755,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "assign",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-029",
+      "latency_ms": 7266,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "infeasible",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "pl-030",
+      "latency_ms": 5744,
+      "pass": false,
+      "steps": 1
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
+    "served_model": "HuggingFaceTB/SmolLM3-3B",
+    "slug": "smollm3-3b"
+  },
+  "pack": {
+    "cases_sha256": "94155e50b4e674c5a16b7da77cb74b5c2b2236e65b95a6694fd0b38efe012b6e",
+    "id": "planning",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "assign": {
+        "passed": 0,
+        "total": 7
+      },
+      "infeasible": {
+        "passed": 2,
+        "total": 6
+      },
+      "order": {
+        "passed": 0,
+        "total": 9
+      },
+      "replan": {
+        "passed": 0,
+        "total": 8
+      }
+    },
+    "p50_ms": 6334,
+    "passed": 2,
+    "total": 30
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:28:42.735397Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "b985bc2b95c1c2963889dc626f490b1c273fc2d6065a9c12eaf5be2fd7ffe718",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-001",
+      "latency_ms": 1438,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-002",
+      "latency_ms": 2629,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-003",
+      "latency_ms": 1375,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-004",
+      "latency_ms": 1689,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-005",
+      "latency_ms": 1401,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-006",
+      "latency_ms": 2009,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'amount': 1234.56, 'currency': 'EUR'}}, got {'data': {'amount': 1.23456, 'currency': 'EUR'}}",
+      "error": null,
+      "id": "se-007",
+      "latency_ms": 1097,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-008",
+      "latency_ms": 1124,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'currency': None, 'invoice_id': 'INV-2001', 'missing': ['total', 'currency'], 'total': None, 'vendor': 'Acme'}}, got {'data': {'invoice_id': 'INV-2001', 'vendor': 'Acme', 'total': None, 'currency': 'USD', 'missing': ['currency']}}",
+      "error": null,
+      "id": "se-009",
+      "latency_ms": 3693,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-010",
+      "latency_ms": 1556,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-011",
+      "latency_ms": 1671,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-012",
+      "latency_ms": 2056,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-013",
+      "latency_ms": 1288,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'attendee': 'Ana Ribeiro', 'event': 'DevOps Porto 2027', 'quantity': 2, 'ticket_type': 'standard'}}, got {'data': {'event': 'DevOps Porto 2027', 'attendee': 'Ana Ribeiro', 'ticket_type': 'standard ticket', 'quantity': 2}}",
+      "error": null,
+      "id": "se-014",
+      "latency_ms": 1112,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-015",
+      "latency_ms": 1033,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'company': 'Acme', 'location': 'Porto', 'remote': True, 'salary_max': 70000.0, 'salary_min': 55000.0, 'title': 'Senior Platform Engineer'}}, got {'data': {'title': 'Senior Platform Engineer', 'company': 'Acme', 'location': 'Porto (remote-friendly)', 'remote': True, 'salary_min': 55000, 'salary_max': 70000}}",
+      "error": null,
+      "id": "se-016",
+      "latency_ms": 1415,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-017",
+      "latency_ms": 1288,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-018",
+      "latency_ms": 1820,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-019",
+      "latency_ms": 1268,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-020",
+      "latency_ms": 1690,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-021",
+      "latency_ms": 741,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'phone': '+351912345678'}}, got {'data': {'phone': '+351 912 345 678'}}",
+      "error": null,
+      "id": "se-022",
+      "latency_ms": 608,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "se-023",
+      "latency_ms": 679,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'company': 'Acme', 'location': 'Lisbon', 'missing': ['salary_min'], 'salary_min': None, 'title': 'Data Engineer'}}, got {'data': {'title': 'Data Engineer', 'company': 'Acme', 'location': 'Lisbon', 'salary_min': None, 'missing': ['stringisposable']}}",
+      "error": null,
+      "id": "se-024",
+      "latency_ms": 1301,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'items': [{'name': 'Cable', 'quantity': 2, 'unit_price': 3.0}, {'name': 'Adapter', 'quantity': 1, 'unit_price': None}], 'missing': ['items[1].unit_price'], 'order_id': 'B-12'}}, got {'data': {'order_id': 'B-12', 'items': [{'name': 'Cable', 'quantity': 2, 'unit_price': 3.0}, {'name': 'Adapter', 'quantity': 1, 'unit_price': None}], 'missing': None}}",
+      "error": null,
+      "id": "se-025",
+      "latency_ms": 1858,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'amount': 42.0, 'currency': None, 'date': None, 'employee': 'Bob Chen', 'missing': ['currency', 'date']}}, got {'data': {'employee': 'Bob Chen', 'amount': 42.0, 'currency': 'USD', 'date': None, 'missing': ['category', 'string']}}",
+      "error": null,
+      "id": "se-026",
+      "latency_ms": 1591,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-027",
+      "latency_ms": 1896,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-028",
+      "latency_ms": 1380,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-029",
+      "latency_ms": 595,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'category': None, 'currency': 'EUR', 'missing': ['category'], 'name': 'Steel Bottle', 'price': 19.9}}, got {'data': {'name': 'Steel Bottle', 'category': 'null', 'price': 19.9, 'currency': 'EUR', 'missing': ['string']}}",
+      "error": null,
+      "id": "se-030",
+      "latency_ms": 1024,
+      "pass": false,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "served_model": "Qwen/Qwen2.5-3B-Instruct",
+    "slug": "qwen2.5-3b-instruct"
+  },
+  "pack": {
+    "cases_sha256": "5c6b43a62d480e30998904ff17765dd1779c7b226e4f5de9e666c0851dd7dcba",
+    "id": "structured-extraction",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "fields": {
+        "passed": 7,
+        "total": 8
+      },
+      "missing": {
+        "passed": 1,
+        "total": 6
+      },
+      "normalize": {
+        "passed": 1,
+        "total": 7
+      },
+      "schema": {
+        "passed": 8,
+        "total": 9
+      }
+    },
+    "p50_ms": 1390,
+    "passed": 17,
+    "total": 30
+  }
+}

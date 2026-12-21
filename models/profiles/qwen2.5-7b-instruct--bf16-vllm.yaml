@@ -1,0 +1,19 @@
+schema_version: 1
+model_slug: qwen2.5-7b-instruct
+profile_id: bf16-vllm
+runtime: vllm
+runtime_version: 0.10.2
+quantization: bf16
+context_len: 4096
+tool_parser: hermes
+config:
+  runtime: vllm
+  runtime_version: 0.10.2
+  quantization: bf16
+  context_len: 4096
+  tool_parser: hermes
+vram_gb: 18.2
+vram_recommended_gb: 20.0
+vram_source: estimated
+is_default: true
+notes: Estimated bf16 weights + 20% overhead; measured VRAM pending.

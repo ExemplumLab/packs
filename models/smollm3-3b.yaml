@@ -1,0 +1,12 @@
+schema_version: 1
+slug: smollm3-3b
+name: SmolLM3 3B
+base_model: HuggingFaceTB/SmolLM3-3B
+params_b: 3.0
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B
+download_url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B
+notes: revision fcdab600285a1a9288ed2b08a38e2499bb9cca79; tool parser hermes; max
+  model length 4096

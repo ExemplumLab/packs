@@ -1,0 +1,12 @@
+schema_version: 1
+slug: qwen3-4b-instruct-2507
+name: Qwen3 4B Instruct 2507
+base_model: Qwen/Qwen3-4B-Instruct-2507
+params_b: 4.0
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507
+download_url: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507
+notes: revision cdbee75f17c01a7cc42f958dc650907174af0554; tool parser hermes; max
+  model length 4096

@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:56:55.124575Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "ce23065ff8280a063a06e4c0a9d3684698df1c0094111645b0a11044c29f83fb",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-001",
+      "latency_ms": 6449,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-002",
+      "latency_ms": 4048,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-003",
+      "latency_ms": 4358,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-004",
+      "latency_ms": 8891,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'intent': 'send_email', 'slots': {'attachment': 'Q4 report', 'recipient': 'ana@example.com'}}}, got {'data': {'intent': 'send_email', 'slots': {'recipient': 'ana@example.com', 'attachment': ''}}}",
+      "error": null,
+      "id": "sm-005",
+      "latency_ms": 7617,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-006",
+      "latency_ms": 7881,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-007",
+      "latency_ms": 8117,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-008",
+      "latency_ms": 5227,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "call 0: expected submit_answer, got label_claim_against_source",
+      "error": null,
+      "id": "sm-009",
+      "latency_ms": 7416,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-010",
+      "latency_ms": 7997,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "call 0: expected submit_answer, got classify",
+      "error": null,
+      "id": "sm-011",
+      "latency_ms": 6282,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-012",
+      "latency_ms": 5030,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "call 0: expected submit_answer, got classify",
+      "error": null,
+      "id": "sm-013",
+      "latency_ms": 4652,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "call 0: expected submit_answer, got classify",
+      "error": null,
+      "id": "sm-014",
+      "latency_ms": 6478,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-015",
+      "latency_ms": 5504,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-016",
+      "latency_ms": 7421,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "call 0: expected submit_answer, got extract_intent_and_slots",
+      "error": null,
+      "id": "sm-017",
+      "latency_ms": 6489,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-018",
+      "latency_ms": 8193,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-019",
+      "latency_ms": 6556,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "call 0: expected submit_answer, got clarify",
+      "error": null,
+      "id": "sm-020",
+      "latency_ms": 9083,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-021",
+      "latency_ms": 7779,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-022",
+      "latency_ms": 6097,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-023",
+      "latency_ms": 8068,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-024",
+      "latency_ms": 6849,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-025",
+      "latency_ms": 6228,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-026",
+      "latency_ms": 8879,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "sm-027",
+      "latency_ms": 7948,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'label': 'supported'}}, got {'data': {'claim': 'The free tier allows 1,000 requests per day.', 'source': 'The free tier allows 1,000 requests per day.'}}",
+      "error": null,
+      "id": "sm-028",
+      "latency_ms": 7104,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-029",
+      "latency_ms": 6689,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'doc_id': 'DOC-5'}}, got {'data': {'doc_id': '5'}}",
+      "error": null,
+      "id": "sm-030",
+      "latency_ms": 5613,
+      "pass": false,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
+    "served_model": "HuggingFaceTB/SmolLM3-3B",
+    "slug": "smollm3-3b"
+  },
+  "pack": {
+    "cases_sha256": "4c21c6bf1e044bcdecf4110827cc0dca3d86cc3ef0044bd88de3b17d229d499a",
+    "id": "semantic-match",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "entailment": {
+        "passed": 2,
+        "total": 6
+      },
+      "intent": {
+        "passed": 4,
+        "total": 9
+      },
+      "match": {
+        "passed": 5,
+        "total": 7
+      },
+      "slots": {
+        "passed": 3,
+        "total": 8
+      }
+    },
+    "p50_ms": 6769,
+    "passed": 14,
+    "total": 30
+  }
+}

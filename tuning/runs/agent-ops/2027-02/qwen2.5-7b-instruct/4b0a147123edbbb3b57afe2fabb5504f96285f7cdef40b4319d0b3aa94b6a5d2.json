@@ -1,0 +1,354 @@
+{
+  "created_at": "2026-12-17T20:28:07.583847Z",
+  "harness": {
+    "environment": "agent_ops",
+    "protocol_fingerprint": "3a7782d91f8ed0f98f8cfd9fce6430e538f80d848627f4672a479cec1c89fc01",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "tool-call",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-001",
+      "latency_ms": 2111,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "tool-call",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-002",
+      "latency_ms": 969,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "tool-call",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-003",
+      "latency_ms": 1654,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "tool-call",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-004",
+      "latency_ms": 2950,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "tool-call",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-005",
+      "latency_ms": 1063,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "tool-call",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-006",
+      "latency_ms": 2212,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "tool-call",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-007",
+      "latency_ms": 1244,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "tool-call",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-008",
+      "latency_ms": 1244,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 4",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-009",
+      "latency_ms": 3273,
+      "pass": false,
+      "steps": 4
+    },
+    {
+      "category": "multi-step",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-010",
+      "latency_ms": 1864,
+      "pass": true,
+      "steps": 3
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 3",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-011",
+      "latency_ms": 2822,
+      "pass": false,
+      "steps": 3
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 5",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-012",
+      "latency_ms": 8671,
+      "pass": false,
+      "steps": 6
+    },
+    {
+      "category": "multi-step",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-013",
+      "latency_ms": 1854,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 3 tool call(s), got 5",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-014",
+      "latency_ms": 5634,
+      "pass": false,
+      "steps": 3
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 3",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-015",
+      "latency_ms": 4451,
+      "pass": false,
+      "steps": 4
+    },
+    {
+      "category": "multi-step",
+      "detail": "call 1 (add_note): expected arguments {'body': 'bob', 'id': 'AT-103'}, got {'id': 'AT-103', 'body': 'owner_handle'}",
+      "error": null,
+      "failure_mode": "wrong_arguments",
+      "id": "aops-016",
+      "latency_ms": 2071,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "recovery",
+      "detail": "expected 2 tool call(s), got 3",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-017",
+      "latency_ms": 2483,
+      "pass": false,
+      "steps": 3
+    },
+    {
+      "category": "recovery",
+      "detail": "expected 1 tool call(s), got 3",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-018",
+      "latency_ms": 2312,
+      "pass": false,
+      "steps": 4
+    },
+    {
+      "category": "recovery",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-019",
+      "latency_ms": 1573,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "recovery",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-020",
+      "latency_ms": 1115,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "recovery",
+      "detail": "expected 3 tool call(s), got 5",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-021",
+      "latency_ms": 6398,
+      "pass": false,
+      "steps": 4
+    },
+    {
+      "category": "recovery",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-022",
+      "latency_ms": 1845,
+      "pass": true,
+      "steps": 3
+    },
+    {
+      "category": "recovery",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-023",
+      "latency_ms": 1988,
+      "pass": true,
+      "steps": 3
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 2 tool call(s), got 3",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-024",
+      "latency_ms": 2580,
+      "pass": false,
+      "steps": 3
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 2 tool call(s), got 3",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-025",
+      "latency_ms": 4231,
+      "pass": false,
+      "steps": 4
+    },
+    {
+      "category": "diagnosis",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-026",
+      "latency_ms": 2171,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 2 tool call(s), got 3",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-027",
+      "latency_ms": 3077,
+      "pass": false,
+      "steps": 4
+    },
+    {
+      "category": "diagnosis",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "aops-028",
+      "latency_ms": 2068,
+      "pass": true,
+      "steps": 3
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 2 tool call(s), got 3",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "aops-029",
+      "latency_ms": 2407,
+      "pass": false,
+      "steps": 4
+    },
+    {
+      "category": "diagnosis",
+      "detail": "call 2 (add_note): expected arguments {'body': 'blocked', 'id': 'AT-102'}, got {'id': 'AT-102', 'body': \"The item's current status is blocked.\"}",
+      "error": null,
+      "failure_mode": "wrong_arguments",
+      "id": "aops-030",
+      "latency_ms": 2305,
+      "pass": false,
+      "steps": 4
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "profile_id": "bf16-vllm",
+    "quantization": "bf16",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "served_model": "Qwen/Qwen2.5-7B-Instruct",
+    "slug": "qwen2.5-7b-instruct"
+  },
+  "pack": {
+    "cases_sha256": "aa136ca3bb94eea5d906c2be7eca93814436c0f43d6c7fdbfea4182c38b9b9fc",
+    "id": "agent-ops",
+    "split": "dev",
+    "version": "2027-02"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "diagnosis": {
+        "passed": 2,
+        "total": 7
+      },
+      "multi-step": {
+        "passed": 2,
+        "total": 8
+      },
+      "recovery": {
+        "passed": 4,
+        "total": 7
+      },
+      "tool-call": {
+        "passed": 8,
+        "total": 8
+      }
+    },
+    "failure_modes": {
+      "extra_calls": 12,
+      "passed": 16,
+      "wrong_arguments": 2
+    },
+    "p50_ms": 2191,
+    "passed": 16,
+    "total": 30
+  }
+}

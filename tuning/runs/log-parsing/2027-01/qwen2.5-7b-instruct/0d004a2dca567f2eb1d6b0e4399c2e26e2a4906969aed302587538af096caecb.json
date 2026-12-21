@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T22:20:44.052062Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "d61d928f8e31081d1c8cb84488ee44401cfe90b1b9ad355e9d16ee4195bdd9bb",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-001",
+      "latency_ms": 3443,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-002",
+      "latency_ms": 3662,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-003",
+      "latency_ms": 3064,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-004",
+      "latency_ms": 1155,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-005",
+      "latency_ms": 1148,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-006",
+      "latency_ms": 1147,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-007",
+      "latency_ms": 1300,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-008",
+      "latency_ms": 1156,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-009",
+      "latency_ms": 2054,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-010",
+      "latency_ms": 2042,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-011",
+      "latency_ms": 3723,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-012",
+      "latency_ms": 3412,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-013",
+      "latency_ms": 3453,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-014",
+      "latency_ms": 2355,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-015",
+      "latency_ms": 5132,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-016",
+      "latency_ms": 1151,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-017",
+      "latency_ms": 1144,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-018",
+      "latency_ms": 1149,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-019",
+      "latency_ms": 1153,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "classify",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-020",
+      "latency_ms": 1197,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-021",
+      "latency_ms": 1762,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-022",
+      "latency_ms": 1157,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-023",
+      "latency_ms": 1580,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-024",
+      "latency_ms": 1156,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "correlate",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-025",
+      "latency_ms": 1285,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-026",
+      "latency_ms": 2033,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-027",
+      "latency_ms": 2039,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-028",
+      "latency_ms": 2039,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "timezone",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "lp-029",
+      "latency_ms": 2050,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "parse",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "lp-030",
+      "latency_ms": 3110,
+      "pass": true,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "served_model": "Qwen/Qwen2.5-7B-Instruct",
+    "slug": "qwen2.5-7b-instruct"
+  },
+  "pack": {
+    "cases_sha256": "647ff518cbc03aea424345471b56b98b744915be7b03b858287cd93fe250d0f8",
+    "id": "log-parsing",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "classify": {
+        "passed": 0,
+        "total": 8
+      },
+      "correlate": {
+        "passed": 0,
+        "total": 7
+      },
+      "parse": {
+        "passed": 5,
+        "total": 9
+      },
+      "timezone": {
+        "passed": 0,
+        "total": 6
+      }
+    },
+    "p50_ms": 1897,
+    "passed": 5,
+    "total": 30
+  }
+}

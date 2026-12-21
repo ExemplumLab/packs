@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:16:52.443305Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "b985bc2b95c1c2963889dc626f490b1c273fc2d6065a9c12eaf5be2fd7ffe718",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-001",
+      "latency_ms": 1112,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-002",
+      "latency_ms": 1294,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'from': {'email': 'ana@example.com', 'name': 'Ana Ribeiro'}, 'order_id': '5512', 'reason': 'item arrived damaged', 'subject': 'Refund request'}}, got {'data': {'from': {'name': 'Ana Ribeiro', 'email': 'ana@example.com'}, 'subject': 'Refund request', 'order_id': None, 'reason': 'The item arrived damaged'}}",
+      "error": null,
+      "id": "se-003",
+      "latency_ms": 947,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-004",
+      "latency_ms": 1128,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-005",
+      "latency_ms": 860,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-006",
+      "latency_ms": 1086,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-007",
+      "latency_ms": 633,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-008",
+      "latency_ms": 764,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-009",
+      "latency_ms": 900,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-010",
+      "latency_ms": 797,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-011",
+      "latency_ms": 1035,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-012",
+      "latency_ms": 1399,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-013",
+      "latency_ms": 998,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-014",
+      "latency_ms": 981,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-015",
+      "latency_ms": 881,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-016",
+      "latency_ms": 1096,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-017",
+      "latency_ms": 1109,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'currency': 'EUR', 'end': '2027-12-31', 'party': 'Acme Lda', 'start': '2027-01-01', 'value': 12000.0}}, got {'data': {'party': None, 'value': 12000, 'currency': 'EUR', 'start': '2027-01-01', 'end': '2027-12-31'}}",
+      "error": null,
+      "id": "se-018",
+      "latency_ms": 1165,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-019",
+      "latency_ms": 906,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-020",
+      "latency_ms": 544,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'rate': 0.125}}, got {'data': {'rate': 12.5}}",
+      "error": null,
+      "id": "se-021",
+      "latency_ms": 547,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'phone': '+351912345678'}}, got {'data': {'phone': '+351 912 345 678'}}",
+      "error": null,
+      "id": "se-022",
+      "latency_ms": 671,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-023",
+      "latency_ms": 520,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-024",
+      "latency_ms": 850,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'items': [{'name': 'Cable', 'quantity': 2, 'unit_price': 3.0}, {'name': 'Adapter', 'quantity': 1, 'unit_price': None}], 'missing': ['items[1].unit_price'], 'order_id': 'B-12'}}, got {'data': {'order_id': 'B-12', 'items': [{'name': 'Cable', 'quantity': 2, 'unit_price': 3.0}, {'name': 'Adapter', 'quantity': 1, 'unit_price': None}], 'missing': ['unit_price']}}",
+      "error": null,
+      "id": "se-025",
+      "latency_ms": 1266,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-026",
+      "latency_ms": 938,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "schema",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-027",
+      "latency_ms": 923,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "fields",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-028",
+      "latency_ms": 979,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "normalize",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-029",
+      "latency_ms": 519,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "missing",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "se-030",
+      "latency_ms": 826,
+      "pass": true,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "served_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "slug": "qwen3-4b-instruct-2507"
+  },
+  "pack": {
+    "cases_sha256": "5c6b43a62d480e30998904ff17765dd1779c7b226e4f5de9e666c0851dd7dcba",
+    "id": "structured-extraction",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "fields": {
+        "passed": 7,
+        "total": 8
+      },
+      "missing": {
+        "passed": 5,
+        "total": 6
+      },
+      "normalize": {
+        "passed": 5,
+        "total": 7
+      },
+      "schema": {
+        "passed": 8,
+        "total": 9
+      }
+    },
+    "p50_ms": 930,
+    "passed": 25,
+    "total": 30
+  }
+}

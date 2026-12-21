@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:27:30.796693Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "524a6244308938489e73736a4a1ff452775ee5dbc1232f1f3e69a0cf275b8dba",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "order",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-001",
+      "latency_ms": 1797,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'order': ['T1', 'T2', 'T3', 'T4', 'T5']}}, got {'data': {'order': ['T1', 'T2', 'T4', 'T3', 'T5']}}",
+      "error": null,
+      "id": "pl-002",
+      "latency_ms": 4622,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-003",
+      "latency_ms": 1390,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'ana', 'T2': 'bob', 'T3': 'ana'}}}, got {'data': {'schema': 'assign', 'T1': 'ana', 'T2': 'bob', 'T3': 'bob'}}",
+      "error": null,
+      "id": "pl-004",
+      "latency_ms": 5071,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-005",
+      "latency_ms": 1140,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-006",
+      "latency_ms": 724,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-007",
+      "latency_ms": 4271,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-008",
+      "latency_ms": 4820,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-009",
+      "latency_ms": 3370,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-010",
+      "latency_ms": 4349,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "pl-011",
+      "latency_ms": 3541,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-012",
+      "latency_ms": 5408,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-013",
+      "latency_ms": 3679,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-014",
+      "latency_ms": 1137,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-015",
+      "latency_ms": 2940,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'bob', 'T2': 'ana', 'T3': 'bob', 'T4': 'ana'}}}, got {'data': {'assign': {'T1': 'bob', 'T2': 'ana', 'T3': 'dave', 'T4': 'carla'}}}",
+      "error": null,
+      "id": "pl-016",
+      "latency_ms": 4385,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-017",
+      "latency_ms": 1221,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'ana', 'T2': 'carla', 'T3': 'bob'}}}, got {'data': {'assign': {'T1': 'ana', 'T2': 'carla', 'T3': 'ana'}}}",
+      "error": null,
+      "id": "pl-018",
+      "latency_ms": 5504,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-019",
+      "latency_ms": 961,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-020",
+      "latency_ms": 1115,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-021",
+      "latency_ms": 4942,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-022",
+      "latency_ms": 4973,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'bob', 'T2': 'carla', 'T3': 'dave', 'T4': 'carla'}}}, got {'data': {'assign': {'T1': 'Bob', 'T2': 'Carla', 'T3': 'Carla', 'T4': 'Dave'}}}",
+      "error": null,
+      "id": "pl-023",
+      "latency_ms": 6380,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-024",
+      "latency_ms": 2978,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'order': ['T1', 'T2', 'T4', 'T5', 'T6', 'T3']}}, got {'data': {'order': ['T1', 'T2', 'T6', 'T3', 'T4', 'T5']}}",
+      "error": null,
+      "id": "pl-025",
+      "latency_ms": 3935,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-026",
+      "latency_ms": 1102,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "replan",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-027",
+      "latency_ms": 738,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "order",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'order': ['T4', 'T1', 'T2', 'T3']}}, got {'data': {'order': ['T3', 'T1', 'T2', 'T4']}}",
+      "error": null,
+      "id": "pl-028",
+      "latency_ms": 3190,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "assign",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'assign': {'T1': 'ana', 'T2': 'bob', 'T3': 'carla'}}}, got {'data': {'assign': {'T1': 'Bob', 'T2': 'Bob', 'T3': 'Carla'}}}",
+      "error": null,
+      "id": "pl-029",
+      "latency_ms": 4021,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "infeasible",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "pl-030",
+      "latency_ms": 671,
+      "pass": false,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "served_model": "Qwen/Qwen2.5-3B-Instruct",
+    "slug": "qwen2.5-3b-instruct"
+  },
+  "pack": {
+    "cases_sha256": "94155e50b4e674c5a16b7da77cb74b5c2b2236e65b95a6694fd0b38efe012b6e",
+    "id": "planning",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "assign": {
+        "passed": 0,
+        "total": 7
+      },
+      "infeasible": {
+        "passed": 0,
+        "total": 6
+      },
+      "order": {
+        "passed": 1,
+        "total": 9
+      },
+      "replan": {
+        "passed": 0,
+        "total": 8
+      }
+    },
+    "p50_ms": 3455,
+    "passed": 1,
+    "total": 30
+  }
+}

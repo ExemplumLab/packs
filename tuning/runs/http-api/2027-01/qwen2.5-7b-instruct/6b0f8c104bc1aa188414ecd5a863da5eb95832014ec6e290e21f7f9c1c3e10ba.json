@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T22:19:41.780847Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "b4bd18c489e018dbd449a7e7e7711fc2edc77679a260ee3cd3952135d13d2896",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-001",
+      "latency_ms": 1657,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-002",
+      "latency_ms": 3449,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-003",
+      "latency_ms": 1895,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-004",
+      "latency_ms": 1154,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-005",
+      "latency_ms": 1148,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-006",
+      "latency_ms": 2094,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'query': {'limit': 50, 'offset': 50}}}, got {'data': {'query': {'offset': '50', 'limit': '50'}}}",
+      "error": null,
+      "id": "ha-007",
+      "latency_ms": 1413,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-008",
+      "latency_ms": 1487,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-009",
+      "latency_ms": 1477,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-010",
+      "latency_ms": 1202,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-011",
+      "latency_ms": 2349,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-012",
+      "latency_ms": 2643,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-013",
+      "latency_ms": 1638,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-014",
+      "latency_ms": 3777,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'method': 'GET', 'path': '/reports/2026-12', 'query': {'format': 'csv'}}}, got {'data': {'method': 'GET', 'path': '/reports/2026-12', 'query': {'format': 'CSV'}}}",
+      "error": null,
+      "id": "ha-015",
+      "latency_ms": 2564,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-016",
+      "latency_ms": 2986,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-017",
+      "latency_ms": 1308,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-018",
+      "latency_ms": 1206,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-019",
+      "latency_ms": 1161,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-020",
+      "latency_ms": 1161,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-021",
+      "latency_ms": 2070,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-022",
+      "latency_ms": 1650,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-023",
+      "latency_ms": 1387,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'stop', 'reason': 'no_more_pages'}}, got {'data': {'action': 'stop', 'reason': 'No more data to process as next_cursor is null.'}}",
+      "error": null,
+      "id": "ha-024",
+      "latency_ms": 1445,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-025",
+      "latency_ms": 1484,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'stop', 'reason': 'forbidden'}}, got {'data': {'action': 'fix_and_retry', 'reason': 'The request returned 403, which typically indicates an issue with authentication or permissions. We need to check and possibly fix the credentials or API key before retrying.'}}",
+      "error": null,
+      "id": "ha-026",
+      "latency_ms": 2642,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-027",
+      "latency_ms": 645,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-028",
+      "latency_ms": 1395,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-029",
+      "latency_ms": 1290,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'stop', 'reason': 'success'}}, got {'data': {'action': 'stop', 'reason': 'The request returned 204, which typically means no content is available. Further actions like retrying or fixing the request would be unnecessary.'}}",
+      "error": null,
+      "id": "ha-030",
+      "latency_ms": 2146,
+      "pass": false,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "served_model": "Qwen/Qwen2.5-7B-Instruct",
+    "slug": "qwen2.5-7b-instruct"
+  },
+  "pack": {
+    "cases_sha256": "0374ca42f1522186a63df99942f32d167e84c1eb05c92324b09529e25965c241",
+    "id": "http-api",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "auth": {
+        "passed": 2,
+        "total": 6
+      },
+      "errors": {
+        "passed": 2,
+        "total": 9
+      },
+      "pagination": {
+        "passed": 2,
+        "total": 6
+      },
+      "request": {
+        "passed": 8,
+        "total": 9
+      }
+    },
+    "p50_ms": 1485,
+    "passed": 14,
+    "total": 30
+  }
+}

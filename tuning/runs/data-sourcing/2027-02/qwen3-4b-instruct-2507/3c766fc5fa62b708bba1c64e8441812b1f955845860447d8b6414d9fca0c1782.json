@@ -1,0 +1,356 @@
+{
+  "created_at": "2026-12-17T18:59:12.335378Z",
+  "harness": {
+    "environment": "data_sourcing",
+    "protocol_fingerprint": "f4bde374210ba1db29d83dbb3aa386712f4f0321507d5f52eef760af35c4abac",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-001",
+      "latency_ms": 861,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-002",
+      "latency_ms": 810,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-003",
+      "latency_ms": 946,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 3",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "ds-004",
+      "latency_ms": 2734,
+      "pass": false,
+      "steps": 4
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-005",
+      "latency_ms": 712,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-006",
+      "latency_ms": 840,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 3",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "ds-007",
+      "latency_ms": 2170,
+      "pass": false,
+      "steps": 4
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-008",
+      "latency_ms": 858,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-009",
+      "latency_ms": 732,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "select",
+      "detail": "expected 2 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-010",
+      "latency_ms": 712,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "license",
+      "detail": "expected 3 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-011",
+      "latency_ms": 820,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "license",
+      "detail": "expected 3 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-012",
+      "latency_ms": 729,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "license",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "ds-013",
+      "latency_ms": 1233,
+      "pass": true,
+      "steps": 3
+    },
+    {
+      "category": "license",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "ds-014",
+      "latency_ms": 2316,
+      "pass": true,
+      "steps": 4
+    },
+    {
+      "category": "license",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "ds-015",
+      "latency_ms": 1399,
+      "pass": true,
+      "steps": 3
+    },
+    {
+      "category": "license",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "ds-016",
+      "latency_ms": 2325,
+      "pass": true,
+      "steps": 4
+    },
+    {
+      "category": "license",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "ds-017",
+      "latency_ms": 1096,
+      "pass": true,
+      "steps": 3
+    },
+    {
+      "category": "license",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "ds-018",
+      "latency_ms": 1948,
+      "pass": true,
+      "steps": 4
+    },
+    {
+      "category": "license",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "ds-019",
+      "latency_ms": 2068,
+      "pass": true,
+      "steps": 4
+    },
+    {
+      "category": "license",
+      "detail": "tool calls matched",
+      "error": null,
+      "failure_mode": "passed",
+      "id": "ds-020",
+      "latency_ms": 1614,
+      "pass": true,
+      "steps": 4
+    },
+    {
+      "category": "format",
+      "detail": "expected 3 tool call(s), got 4",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "ds-021",
+      "latency_ms": 2385,
+      "pass": false,
+      "steps": 5
+    },
+    {
+      "category": "format",
+      "detail": "expected 3 tool call(s), got 4",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "ds-022",
+      "latency_ms": 2426,
+      "pass": false,
+      "steps": 5
+    },
+    {
+      "category": "format",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "failure_mode": "harness_error",
+      "id": "ds-023",
+      "latency_ms": 1937,
+      "pass": false,
+      "steps": 5
+    },
+    {
+      "category": "format",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "failure_mode": "harness_error",
+      "id": "ds-024",
+      "latency_ms": 1605,
+      "pass": false,
+      "steps": 5
+    },
+    {
+      "category": "format",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "failure_mode": "harness_error",
+      "id": "ds-025",
+      "latency_ms": 1480,
+      "pass": false,
+      "steps": 5
+    },
+    {
+      "category": "freshness",
+      "detail": "expected 3 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-026",
+      "latency_ms": 1184,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "freshness",
+      "detail": "expected 3 tool call(s), got 4",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "ds-027",
+      "latency_ms": 2847,
+      "pass": false,
+      "steps": 5
+    },
+    {
+      "category": "freshness",
+      "detail": "expected 3 tool call(s), got 1",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "ds-028",
+      "latency_ms": 776,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "freshness",
+      "detail": "call 1: expected fetch_metadata, got search_datasets",
+      "error": null,
+      "failure_mode": "wrong_call",
+      "id": "ds-029",
+      "latency_ms": 1422,
+      "pass": false,
+      "steps": 4
+    },
+    {
+      "category": "freshness",
+      "detail": "expected 3 tool call(s), got 4",
+      "error": null,
+      "failure_mode": "extra_calls",
+      "id": "ds-030",
+      "latency_ms": 3261,
+      "pass": false,
+      "steps": 5
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "profile_id": "bf16-vllm",
+    "quantization": "bf16",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "served_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "slug": "qwen3-4b-instruct-2507"
+  },
+  "pack": {
+    "cases_sha256": "8d832cfe66cb8855b6c440a139ef13343fc7d06f38842b1db77b82bd603f7054",
+    "id": "data-sourcing",
+    "split": "dev",
+    "version": "2027-02"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "format": {
+        "passed": 0,
+        "total": 5
+      },
+      "freshness": {
+        "passed": 0,
+        "total": 5
+      },
+      "license": {
+        "passed": 8,
+        "total": 10
+      },
+      "select": {
+        "passed": 0,
+        "total": 10
+      }
+    },
+    "failure_modes": {
+      "extra_calls": 6,
+      "harness_error": 3,
+      "missing_calls": 12,
+      "passed": 8,
+      "wrong_call": 1
+    },
+    "p50_ms": 1410,
+    "passed": 8,
+    "total": 30
+  }
+}

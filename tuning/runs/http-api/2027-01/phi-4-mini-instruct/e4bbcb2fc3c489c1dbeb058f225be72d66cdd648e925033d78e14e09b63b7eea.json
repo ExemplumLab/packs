@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T22:08:07.153383Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "b4bd18c489e018dbd449a7e7e7711fc2edc77679a260ee3cd3952135d13d2896",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-001",
+      "latency_ms": 256,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-002",
+      "latency_ms": 843,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-003",
+      "latency_ms": 453,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-004",
+      "latency_ms": 165,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-005",
+      "latency_ms": 153,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "pagination",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-006",
+      "latency_ms": 416,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "pagination",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-007",
+      "latency_ms": 322,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-008",
+      "latency_ms": 243,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-009",
+      "latency_ms": 73,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-010",
+      "latency_ms": 111,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-011",
+      "latency_ms": 499,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-012",
+      "latency_ms": 569,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-013",
+      "latency_ms": 262,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-014",
+      "latency_ms": 916,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-015",
+      "latency_ms": 470,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-016",
+      "latency_ms": 722,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-017",
+      "latency_ms": 50,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-018",
+      "latency_ms": 87,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-019",
+      "latency_ms": 155,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-020",
+      "latency_ms": 170,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "pagination",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-021",
+      "latency_ms": 478,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "pagination",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-022",
+      "latency_ms": 343,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "pagination",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-023",
+      "latency_ms": 158,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "pagination",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-024",
+      "latency_ms": 288,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-025",
+      "latency_ms": 359,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-026",
+      "latency_ms": 79,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-027",
+      "latency_ms": 78,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-028",
+      "latency_ms": 314,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-029",
+      "latency_ms": 287,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-030",
+      "latency_ms": 77,
+      "pass": false,
+      "steps": 1
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "served_model": "microsoft/Phi-4-mini-instruct",
+    "slug": "phi-4-mini-instruct"
+  },
+  "pack": {
+    "cases_sha256": "0374ca42f1522186a63df99942f32d167e84c1eb05c92324b09529e25965c241",
+    "id": "http-api",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "auth": {
+        "passed": 0,
+        "total": 6
+      },
+      "errors": {
+        "passed": 0,
+        "total": 9
+      },
+      "pagination": {
+        "passed": 0,
+        "total": 6
+      },
+      "request": {
+        "passed": 0,
+        "total": 9
+      }
+    },
+    "p50_ms": 274,
+    "passed": 0,
+    "total": 30
+  }
+}

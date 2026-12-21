@@ -1,0 +1,12 @@
+schema_version: 1
+slug: granite-4.1-3b
+name: Granite 4.1 3B
+base_model: ibm-granite/granite-4.1-3b
+params_b: 3.0
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/ibm-granite/granite-4.1-3b
+download_url: https://huggingface.co/ibm-granite/granite-4.1-3b
+notes: revision c0650403e44e78ec0262dab1c90914c65b196c4e; tool parser hermes; max
+  model length 4096

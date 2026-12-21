@@ -1,0 +1,12 @@
+schema_version: 1
+slug: gemma-4-e4b-it
+name: Gemma 4 E4B Instruct
+base_model: google/gemma-4-E4B-it
+params_b: 8.0
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/google/gemma-4-E4B-it
+download_url: https://huggingface.co/google/gemma-4-E4B-it
+notes: revision 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c; tool parser gemma4; max
+  model length 4096

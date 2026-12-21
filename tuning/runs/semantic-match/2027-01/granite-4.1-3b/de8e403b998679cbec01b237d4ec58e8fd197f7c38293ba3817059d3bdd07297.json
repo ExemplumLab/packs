@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:05:57.332279Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "ce23065ff8280a063a06e4c0a9d3684698df1c0094111645b0a11044c29f83fb",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-001",
+      "latency_ms": 766,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-002",
+      "latency_ms": 716,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-003",
+      "latency_ms": 637,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-004",
+      "latency_ms": 1423,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-005",
+      "latency_ms": 976,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-006",
+      "latency_ms": 893,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-007",
+      "latency_ms": 741,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-008",
+      "latency_ms": 691,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-009",
+      "latency_ms": 516,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'label': 'unknown'}}, got {'data': {'label': 'contradicted'}}",
+      "error": null,
+      "id": "sm-010",
+      "latency_ms": 519,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-011",
+      "latency_ms": 588,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-012",
+      "latency_ms": 626,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-013",
+      "latency_ms": 637,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-014",
+      "latency_ms": 658,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-015",
+      "latency_ms": 629,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-016",
+      "latency_ms": 1383,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-017",
+      "latency_ms": 1091,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-018",
+      "latency_ms": 1460,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-019",
+      "latency_ms": 1267,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "slots",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'intent': 'clarify', 'missing': ['what']}}, got {'data': {'intent': 'book_room', 'missing': 'thing to act on'}}",
+      "error": null,
+      "id": "sm-020",
+      "latency_ms": 760,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-021",
+      "latency_ms": 764,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-022",
+      "latency_ms": 665,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-023",
+      "latency_ms": 664,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-024",
+      "latency_ms": 833,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-025",
+      "latency_ms": 502,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-026",
+      "latency_ms": 515,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'label': 'unknown'}}, got {'data': {'label': 'contradicted'}}",
+      "error": null,
+      "id": "sm-027",
+      "latency_ms": 514,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "entailment",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-028",
+      "latency_ms": 500,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "intent",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-029",
+      "latency_ms": 660,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "match",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "sm-030",
+      "latency_ms": 692,
+      "pass": true,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "c0650403e44e78ec0262dab1c90914c65b196c4e",
+    "served_model": "ibm-granite/granite-4.1-3b",
+    "slug": "granite-4.1-3b"
+  },
+  "pack": {
+    "cases_sha256": "4c21c6bf1e044bcdecf4110827cc0dca3d86cc3ef0044bd88de3b17d229d499a",
+    "id": "semantic-match",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "entailment": {
+        "passed": 4,
+        "total": 6
+      },
+      "intent": {
+        "passed": 9,
+        "total": 9
+      },
+      "match": {
+        "passed": 7,
+        "total": 7
+      },
+      "slots": {
+        "passed": 7,
+        "total": 8
+      }
+    },
+    "p50_ms": 678,
+    "passed": 27,
+    "total": 30
+  }
+}

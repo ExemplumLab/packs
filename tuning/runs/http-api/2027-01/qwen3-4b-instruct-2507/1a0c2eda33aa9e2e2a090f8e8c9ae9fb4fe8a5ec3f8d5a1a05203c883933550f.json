@@ -1,0 +1,318 @@
+{
+  "created_at": "2026-12-16T21:13:50.593794Z",
+  "harness": {
+    "environment": "workbench",
+    "protocol_fingerprint": "b4bd18c489e018dbd449a7e7e7711fc2edc77679a260ee3cd3952135d13d2896",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-001",
+      "latency_ms": 738,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-002",
+      "latency_ms": 1258,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-003",
+      "latency_ms": 952,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-004",
+      "latency_ms": 508,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-005",
+      "latency_ms": 536,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "pagination",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-006",
+      "latency_ms": 739,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'query': {'limit': 50, 'offset': 50}}}, got {'data': {'query': {'offset': '50', 'limit': '50'}}}",
+      "error": null,
+      "id": "ha-007",
+      "latency_ms": 1089,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'stop', 'reason': 'not_found'}}, got {'data': {'action': 'refresh_token', 'reason': 'not_found'}}",
+      "error": null,
+      "id": "ha-008",
+      "latency_ms": 717,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-009",
+      "latency_ms": 207,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-010",
+      "latency_ms": 124,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-011",
+      "latency_ms": 997,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-012",
+      "latency_ms": 1123,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-013",
+      "latency_ms": 707,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-014",
+      "latency_ms": 1243,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-015",
+      "latency_ms": 1036,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "request",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-016",
+      "latency_ms": 971,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-017",
+      "latency_ms": 662,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-018",
+      "latency_ms": 691,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "auth",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-019",
+      "latency_ms": 443,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "auth",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-020",
+      "latency_ms": 508,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-021",
+      "latency_ms": 738,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-022",
+      "latency_ms": 784,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-023",
+      "latency_ms": 1081,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "pagination",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "id": "ha-024",
+      "latency_ms": 509,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "errors",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-025",
+      "latency_ms": 890,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'stop', 'reason': 'forbidden'}}, got {'data': {'action': 're_read_and_retry', 'reason': 'The 403 error might indicate a misconfiguration or access issue that can be resolved by re-reading the request and retrying with corrected parameters.'}}",
+      "error": null,
+      "id": "ha-026",
+      "latency_ms": 1343,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-027",
+      "latency_ms": 799,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "tool calls matched",
+      "error": null,
+      "id": "ha-028",
+      "latency_ms": 863,
+      "pass": true,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "harness error: max_steps_exceeded",
+      "error": "max_steps_exceeded",
+      "id": "ha-029",
+      "latency_ms": 1503,
+      "pass": false,
+      "steps": 2
+    },
+    {
+      "category": "errors",
+      "detail": "call 0 (submit_answer): expected arguments {'data': {'action': 'stop', 'reason': 'success'}}, got {'data': {'action': 'retry', 'reason': 'A 204 No Content response typically indicates that the request was successful but no content was returned. This might suggest that the operation was completed as expected, but further verification or action is needed. Retrying the request is a reasonable next step to ensure consistency or to confirm the desired outcome.'}}",
+      "error": null,
+      "id": "ha-030",
+      "latency_ms": 1656,
+      "pass": false,
+      "steps": 2
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "quantization": "bf16",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "served_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "slug": "qwen3-4b-instruct-2507"
+  },
+  "pack": {
+    "cases_sha256": "0374ca42f1522186a63df99942f32d167e84c1eb05c92324b09529e25965c241",
+    "id": "http-api",
+    "split": "dev",
+    "version": "2027-01"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "auth": {
+        "passed": 3,
+        "total": 6
+      },
+      "errors": {
+        "passed": 3,
+        "total": 9
+      },
+      "pagination": {
+        "passed": 4,
+        "total": 6
+      },
+      "request": {
+        "passed": 9,
+        "total": 9
+      }
+    },
+    "p50_ms": 791,
+    "passed": 19,
+    "total": 30
+  }
+}

@@ -1,0 +1,24 @@
+schema_version: 1
+model_slug: qwen3.5-4b
+profile_id: bf16-vllm-0.35
+runtime: vllm
+runtime_version: 0.35.0
+quantization: bf16
+context_len: 4096
+tool_parser: qwen3_coder
+config:
+  runtime: vllm
+  runtime_version: 0.35.0
+  quantization: bf16
+  context_len: 4096
+  tool_parser: qwen3_coder
+  reasoning_parser: qwen3
+  language_model_only: true
+vram_gb: 10.3
+vram_recommended_gb: 12.0
+vram_source: measured
+is_default: true
+notes: 'Measured from vLLM 0.35.0 startup accounting: weights+non-torch 8.71 GiB,
+  peak activation 0.84 GiB, CUDAGraph 0.70 GiB (10.25 GiB total). Multimodal checkpoint
+  served text-only (--language-model-only) with qwen3_coder tool parser and qwen3
+  reasoning parser; non-thinking by default. 12 GB recommended for KV cache headroom.'

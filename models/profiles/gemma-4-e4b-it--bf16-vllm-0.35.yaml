@@ -1,0 +1,24 @@
+schema_version: 1
+model_slug: gemma-4-e4b-it
+profile_id: bf16-vllm-0.35
+runtime: vllm
+runtime_version: 0.35.0
+quantization: bf16
+context_len: 4096
+tool_parser: gemma4
+config:
+  runtime: vllm
+  runtime_version: 0.35.0
+  quantization: bf16
+  context_len: 4096
+  tool_parser: gemma4
+  reasoning_parser: gemma4
+  language_model_only: true
+vram_gb: 20.5
+vram_recommended_gb: 24.0
+vram_source: measured
+is_default: true
+notes: 'Measured from vLLM 0.35.0 startup accounting: weights+non-torch 14.45 GiB,
+  peak activation 5.29 GiB, CUDAGraph 0.75 GiB (20.49 GiB total). Multimodal 8B-total
+  / 4.5B-effective checkpoint served text-only (--language-model-only) with gemma4
+  tool/reasoning parsers; 24 GB recommended for KV cache headroom.'

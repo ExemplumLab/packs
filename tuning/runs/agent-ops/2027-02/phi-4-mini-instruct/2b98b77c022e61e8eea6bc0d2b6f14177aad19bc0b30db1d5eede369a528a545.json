@@ -1,0 +1,352 @@
+{
+  "created_at": "2026-12-17T19:49:33.691710Z",
+  "harness": {
+    "environment": "agent_ops",
+    "protocol_fingerprint": "3a7782d91f8ed0f98f8cfd9fce6430e538f80d848627f4672a479cec1c89fc01",
+    "version": "0.1.0"
+  },
+  "items": [
+    {
+      "category": "tool-call",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-001",
+      "latency_ms": 1776,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "tool-call",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-002",
+      "latency_ms": 687,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "tool-call",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-003",
+      "latency_ms": 414,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "tool-call",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-004",
+      "latency_ms": 367,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "tool-call",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-005",
+      "latency_ms": 440,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "tool-call",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-006",
+      "latency_ms": 141,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "tool-call",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-007",
+      "latency_ms": 427,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "tool-call",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-008",
+      "latency_ms": 148,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-009",
+      "latency_ms": 296,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-010",
+      "latency_ms": 1367,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-011",
+      "latency_ms": 519,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-012",
+      "latency_ms": 1854,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-013",
+      "latency_ms": 933,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 3 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-014",
+      "latency_ms": 179,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-015",
+      "latency_ms": 142,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "multi-step",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-016",
+      "latency_ms": 770,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "recovery",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-017",
+      "latency_ms": 379,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "recovery",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-018",
+      "latency_ms": 571,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "recovery",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-019",
+      "latency_ms": 622,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "recovery",
+      "detail": "expected 1 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-020",
+      "latency_ms": 133,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "recovery",
+      "detail": "expected 3 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-021",
+      "latency_ms": 540,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "recovery",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-022",
+      "latency_ms": 282,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "recovery",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-023",
+      "latency_ms": 258,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-024",
+      "latency_ms": 1017,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-025",
+      "latency_ms": 693,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-026",
+      "latency_ms": 567,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-027",
+      "latency_ms": 720,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-028",
+      "latency_ms": 146,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 2 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-029",
+      "latency_ms": 368,
+      "pass": false,
+      "steps": 1
+    },
+    {
+      "category": "diagnosis",
+      "detail": "expected 3 tool call(s), got 0",
+      "error": null,
+      "failure_mode": "missing_calls",
+      "id": "aops-030",
+      "latency_ms": 2154,
+      "pass": false,
+      "steps": 1
+    }
+  ],
+  "model": {
+    "endpoint_kind": "vllm",
+    "profile_id": "bf16-vllm",
+    "quantization": "bf16",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "served_model": "microsoft/Phi-4-mini-instruct",
+    "slug": "phi-4-mini-instruct"
+  },
+  "pack": {
+    "cases_sha256": "aa136ca3bb94eea5d906c2be7eca93814436c0f43d6c7fdbfea4182c38b9b9fc",
+    "id": "agent-ops",
+    "split": "dev",
+    "version": "2027-02"
+  },
+  "partial": false,
+  "schema_version": 1,
+  "summary": {
+    "by_category": {
+      "diagnosis": {
+        "passed": 0,
+        "total": 7
+      },
+      "multi-step": {
+        "passed": 0,
+        "total": 8
+      },
+      "recovery": {
+        "passed": 0,
+        "total": 7
+      },
+      "tool-call": {
+        "passed": 0,
+        "total": 8
+      }
+    },
+    "failure_modes": {
+      "missing_calls": 30
+    },
+    "p50_ms": 479,
+    "passed": 0,
+    "total": 30
+  }
+}

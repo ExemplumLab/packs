@@ -130,11 +130,12 @@ and are assigned by the API, not produced by the harness:
 | `run_sha256` | registry | Canonical hash used for idempotent publishing |
 | `verification` | registry/public payload | `{state, checks, last_check_at}` |
 
-A published CLI run is marked `verified` because the publisher is admin-only and the payload is
-deterministic; these are platform operational records. Platform runs have `checks: 0`. Community
-run reports from content-repository PRs are accepted as unverified `self_reported` content
-(`source = community_pr`) and are never promoted to `verified` by merging. Sealed runs are rejected
-by the public endpoint and are not stored in the registry currently.
+Platform operational runs created by an operator or worker remain platform-owned (`source =
+platform`) and may be `verified`. Run reports merged from content-repository pull requests are
+imported as unverified `self_reported` content (`source = community_pr`) with content commit/path
+provenance, and are never promoted to `verified` by merging. An allowlisted platform admin can
+verify a self-reported run later through the admin operations API. Sealed runs are rejected by
+validation and are not stored in the registry currently.
 
 ## Selection
 
@@ -159,20 +160,13 @@ Two runs are comparable only when:
 Changing the system prompt, tools, or seed changes the fingerprint. A model change without a new
 run is not a result.
 
-## Publishing
+## Publishing and verification
 
-```bash
-export COMMUNITY_LLM_ADMIN_COOKIE="community_session=$SESSION"
-export COMMUNITY_LLM_ADMIN_CSRF="$CSRF"
-
-python scripts/index_publish.py \
-  --run runs/agent-ops-granite.json \
-  --api-url https://api.example
-```
-
-The script reads credentials from `COMMUNITY_LLM_ADMIN_COOKIE` and
-`COMMUNITY_LLM_ADMIN_CSRF`; it does not accept cookie/CSRF CLI flags. Or `POST /v1/index/runs`
-with an admin session and `X-CSRF-Token`. See [index publishing](index-publish.md).
+Merge the validated run PR into the public content repository, then have a platform operator
+ingest that commit (`scripts/ingest_content_repo.py` in the platform repository). The legacy
+`POST /v1/index/runs` endpoint and admin HTTP publisher were removed. Merged PR runs stay
+`self_reported` until an allowlisted admin verifies them through the platform admin operations API.
+See the platform index-publish protocol and runbook for the ingestion flow.
 
 ## Related documents
 
