@@ -157,5 +157,5 @@ Fixtures live with the environment package, not inside the pack, so packs remain
 ## Related documents
 
 - [Run format](run-format.md)
-- [Pack splits](../architecture/pack-splits.md)
-- [Pack author guide](../guides/pack-author.md)
+- [Pack splits](pack-splits.md)
+- [Pack author guide](pack-author.md)
