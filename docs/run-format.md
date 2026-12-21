@@ -92,10 +92,13 @@ model, training, recipe, or withdrawal changes. The files are validated by
 3. `partial` is `false`, `pack.split == "dev"`, and `summary` matches `items` (counts, unique item
    ids, categories).
 4. The referenced dev pack version exists at `tuning/evals/<pack>/<version>` and
-   `pack.cases_sha256` matches that pack version.
+   `pack.cases_sha256` matches that pack version; every run item id exists in that dev pack.
 5. The referenced model exists at `models/<slug>.yaml` and is valid model metadata.
 6. Files are at most 2 MiB and must not contain a `sealed` marker in the path or content.
 7. Canonical `run_sha256` duplicates anywhere under `tuning/runs/` are rejected.
+8. When `scripts/validate_content.py` is run with an existing `--sealed-dir` private sealed corpus,
+   eval-pack and run content must not overlap sealed prompts/case ids and missing/empty sealed
+   directories fail closed; see the platform ingestion runbook for the full accepted scope.
 
 Run verification is separate from PR validation. A community run report merged from a pull
 request is unverified community content: ingestion records it as `verification.state =

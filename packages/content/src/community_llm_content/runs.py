@@ -9,11 +9,13 @@ import re
 from pathlib import Path
 
 import yaml
-from community_llm_ml.evaluation.packs import PackError, load_pack
+from community_llm_ml.evaluation.packs import LoadedPack, PackError, load_pack
+from community_llm_ml.optimization.contamination import normalize_prompt_text
 from community_llm_protocol.models import RunFile
 from pydantic import ValidationError
 
 from .models_content import ModelMetadata
+from .sealed import SealedCorpus, load_sealed_corpus, prompt_overlaps
 
 MAX_RUN_BYTES = 2 * 1024 * 1024
 RUN_RELATIVE_PATTERN = re.compile(
@@ -69,19 +71,21 @@ def _validate_model_reference(root: Path, root_resolved: Path, slug: str) -> lis
     return []
 
 
-def _validate_pack_reference(root: Path, root_resolved: Path, run: RunFile) -> list[str]:
+def _validate_pack_reference(
+    root: Path, root_resolved: Path, run: RunFile
+) -> tuple[list[str], LoadedPack | None]:
     pack_dir = root / "tuning" / "evals" / run.pack.id / run.pack.version
     resolved = _contained_path(root_resolved, pack_dir)
     if resolved is None:
-        return [f"{pack_dir}: path escapes repository root"]
+        return [f"{pack_dir}: path escapes repository root"], None
     if not resolved.is_dir():
-        return [f"unknown eval pack version {run.pack.id}@{run.pack.version}"]
+        return [f"unknown eval pack version {run.pack.id}@{run.pack.version}"], None
     try:
         pack = load_pack(resolved)
     except PackError as exc:
-        return [f"invalid eval pack version {run.pack.id}@{run.pack.version}: {exc}"]
+        return [f"invalid eval pack version {run.pack.id}@{run.pack.version}: {exc}"], None
     except Exception as exc:  # noqa: BLE001 - malformed content must not crash validation
-        return [f"invalid eval pack version {run.pack.id}@{run.pack.version}: {exc}"]
+        return [f"invalid eval pack version {run.pack.id}@{run.pack.version}: {exc}"], None
     errors: list[str] = []
     if pack.spec.id != run.pack.id or pack.spec.version != run.pack.version:
         errors.append(
@@ -95,10 +99,15 @@ def _validate_pack_reference(root: Path, root_resolved: Path, run: RunFile) -> l
             f"pack.cases_sha256 does not match referenced pack version "
             f"{run.pack.id}@{run.pack.version}"
         )
-    return errors
+    return errors, pack
 
 
-def _validate_run_file(root: Path, path: Path) -> tuple[list[str], str | None]:
+def _validate_run_file(
+    root: Path,
+    path: Path,
+    *,
+    sealed_corpus: SealedCorpus | None = None,
+) -> tuple[list[str], str | None]:
     root = Path(root)
     path = Path(path)
     root_resolved = root.resolve(strict=False)
@@ -191,9 +200,32 @@ def _validate_run_file(root: Path, path: Path) -> tuple[list[str], str | None]:
         f"{path}: {error}"
         for error in _validate_model_reference(root, root_resolved, run.model.slug)
     )
-    errors.extend(
-        f"{path}: {error}" for error in _validate_pack_reference(root, root_resolved, run)
-    )
+    pack_errors, dev_pack = _validate_pack_reference(root, root_resolved, run)
+    errors.extend(f"{path}: {error}" for error in pack_errors)
+    if dev_pack is not None:
+        dev_case_ids = {case.id for case in dev_pack.cases}
+        unknown_ids = sorted({item.id for item in run.items} - dev_case_ids)
+        if unknown_ids:
+            errors.append(
+                f"{path}: run item ids do not exist in referenced dev pack: "
+                + ", ".join(unknown_ids[:5])
+            )
+    if sealed_corpus is not None:
+        overlaps = False
+        for item in run.items:
+            if item.id in sealed_corpus.case_ids:
+                overlaps = True
+                break
+            for value in (item.error, item.failure_mode, item.detail):
+                if value and prompt_overlaps(
+                    normalize_prompt_text(value), sealed_corpus.prompt_keys
+                ):
+                    overlaps = True
+                    break
+            if overlaps:
+                break
+        if overlaps:
+            errors.append(f"{path}: run report overlaps the private sealed corpus")
     return errors, digest
 
 
@@ -203,10 +235,13 @@ def validate_run_file(root: Path, path: Path) -> list[str]:
     return errors
 
 
-def validate_runs(root: Path) -> list[str]:
+def validate_runs(root: Path, *, sealed_dir: Path | None = None) -> list[str]:
     """Validate every run report under ``tuning/runs`` and reject duplicates."""
     root = Path(root)
     root_resolved = root.resolve(strict=False)
+    sealed_corpus, sealed_errors = load_sealed_corpus(sealed_dir)
+    if sealed_errors:
+        return sealed_errors
     runs_root = root / "tuning" / "runs"
     if not runs_root.exists() and not runs_root.is_symlink():
         return []
@@ -232,7 +267,7 @@ def validate_runs(root: Path) -> list[str]:
     errors: list[str] = []
     seen: dict[str, Path] = {}
     for path in paths:
-        run_errors, digest = _validate_run_file(root, path)
+        run_errors, digest = _validate_run_file(root, path, sealed_corpus=sealed_corpus)
         errors.extend(run_errors)
         if digest is None:
             continue

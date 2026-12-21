@@ -194,6 +194,26 @@ def test_withdrawal_only_pr_is_allowed(repo_with_pack: Path) -> None:
     assert check_pr_scope(repo_with_pack, base) == []
 
 
+def test_modifying_existing_withdrawal_is_rejected(repo_with_pack: Path) -> None:
+    withdrawal = repo_with_pack / "tuning/withdrawals/demo.yaml"
+    _write(repo_with_pack, "tuning/withdrawals/demo.yaml", "schema_version: 1\n")
+    base = _commit(repo_with_pack, "base")
+    _write(repo_with_pack, "tuning/withdrawals/demo.yaml", "schema_version: 1\nnotes: edited\n")
+    _commit(repo_with_pack, "edit withdrawal")
+    errors = check_pr_scope(repo_with_pack, base)
+    assert any("immutable" in e.lower() and "withdrawal" in e.lower() for e in errors)
+    assert withdrawal.exists()
+
+
+def test_deleting_existing_withdrawal_is_rejected(repo_with_pack: Path) -> None:
+    _write(repo_with_pack, "tuning/withdrawals/demo.yaml", "schema_version: 1\n")
+    base = _commit(repo_with_pack, "base")
+    (repo_with_pack / "tuning/withdrawals/demo.yaml").unlink()
+    _commit(repo_with_pack, "delete withdrawal")
+    errors = check_pr_scope(repo_with_pack, base)
+    assert any("immutable" in e.lower() and "withdrawal" in e.lower() for e in errors)
+
+
 def test_withdrawal_with_other_lane_is_rejected(repo_with_pack: Path) -> None:
     base = _commit(repo_with_pack, "base")
     _write(repo_with_pack, "tuning/withdrawals/demo.yaml", "schema_version: 1\n")

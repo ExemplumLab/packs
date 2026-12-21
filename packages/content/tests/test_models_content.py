@@ -200,7 +200,7 @@ def test_duplicate_default_profiles_for_model_are_rejected(tmp_path: Path) -> No
 def test_variant_relationships_are_validated(tmp_path: Path) -> None:
     variant_fields = """variant_of_model_slug: missing-base
 variant_method: sft_lora
-variant_status: released
+variant_status: candidate
 """
     _write(
         tmp_path / "models" / "demo-variant.yaml",
@@ -209,7 +209,7 @@ variant_status: released
     assert any("unknown base model" in error for error in validate_models(tmp_path))
 
     variant_fields = """variant_method: sft_lora
-variant_status: released
+variant_status: candidate
 """
     _write(
         tmp_path / "models" / "demo-variant.yaml",
@@ -225,7 +225,7 @@ variant_status: released
             slug="demo-variant",
             extra="""variant_of_model_slug: demo-1b
 variant_method: sft_lora
-variant_status: released
+variant_status: candidate
 """,
         ),
     )
@@ -237,12 +237,30 @@ variant_status: released
             slug="demo-variant-2",
             extra="""variant_of_model_slug: demo-variant
 variant_method: sft_lora
-variant_status: released
+variant_status: candidate
 """,
         ),
     )
     errors = validate_models(tmp_path)
     assert any("base" in error.lower() and "variant" in error.lower() for error in errors)
+
+
+@pytest.mark.parametrize("status", ["released", "verified", "arbitrary"])
+def test_variant_status_only_allows_candidate(tmp_path: Path, status: str) -> None:
+    _write(tmp_path / "models" / "demo-1b.yaml", _valid_model_yaml())
+    _write(
+        tmp_path / "models" / "demo-variant.yaml",
+        _valid_model_yaml(
+            slug="demo-variant",
+            extra=f"""variant_of_model_slug: demo-1b
+variant_method: sft_lora
+variant_status: {status}
+""",
+        ),
+    )
+    errors = validate_models(tmp_path)
+    assert any("variant_status" in error for error in errors)
+    assert any("candidate" in error for error in errors)
 
 
 def test_variant_rejects_hosted_kind_and_base_model_mismatch(tmp_path: Path) -> None:

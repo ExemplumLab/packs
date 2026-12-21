@@ -127,8 +127,7 @@
     "variant_status": {
       "anyOf": [
         {
-          "maxLength": 20,
-          "minLength": 1,
+          "const": "candidate",
           "type": "string"
         },
         {

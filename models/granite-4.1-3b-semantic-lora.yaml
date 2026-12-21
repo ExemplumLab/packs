@@ -14,4 +14,3 @@ notes: 'Task-scoped semantic-routing LoRA on Granite 4.1 3B. Measured vLLM 0.10.
   for KV cache headroom.'
 variant_of_model_slug: granite-4.1-3b
 variant_method: sft_lora
-variant_status: released

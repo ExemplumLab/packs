@@ -59,9 +59,11 @@ Normative rules:
   GitHub reference MUST be a full project URL under `https://github.com/ExemplumLab/`. Non-project
   contact details are rejected.
 - Variants set `variant_of_model_slug` to an existing local model that is not itself a variant and
-  is not the model itself. `variant_method` (1–30 characters) and `variant_status` (1–20
-  characters) require `variant_of_model_slug`; hosted models cannot be variants. If both the
-  variant and its base declare `base_model`, they MUST match.
+  is not the model itself. `variant_method` (1–30 characters) and optional `variant_status`
+  require `variant_of_model_slug`; hosted models cannot be variants. Public metadata may only set
+  `variant_status: candidate` (or omit it); `released` and arbitrary values are rejected because
+  variant release is platform-owned operational state set through the admin Model Lab release gate,
+  never by a content PR. If both the variant and its base declare `base_model`, they MUST match.
 - Unknown fields are rejected; do not add verification, ranking, or private platform-state fields
   to public metadata.
 

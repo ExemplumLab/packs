@@ -13,6 +13,7 @@ from community_llm_ml.evaluation.packs import LoadedPack, PackError, load_pack, 
 from community_llm_ml.optimization.contamination import (
     check_contamination,
     eval_prompt_keys_for_tasks,
+    normalize_prompt_text,
     task_pack_ids,
 )
 from community_llm_ml.recipes import RecipeError
@@ -28,6 +29,7 @@ from .models_content import validate_models
 from .recipes_content import validate_recipes
 from .report import ValidationReport
 from .runs import validate_runs
+from .sealed import load_sealed_corpus, prompt_overlaps
 from .withdrawals import validate_withdrawals
 
 _KIND_ORDER: tuple[str, ...] = (
@@ -186,7 +188,7 @@ def _validate_pack_directory(
     return errors, not errors
 
 
-def _validate_eval_packs(root: Path) -> list[str]:
+def _validate_eval_packs(root: Path, sealed_dir: Path | None = None) -> list[str]:
     root = Path(root)
     root_resolved = root.resolve(strict=False)
     root_lexical = Path(os.path.abspath(root))
@@ -201,6 +203,8 @@ def _validate_eval_packs(root: Path) -> list[str]:
         return []
 
     errors: list[str] = []
+    sealed_corpus, sealed_errors = load_sealed_corpus(sealed_dir)
+    errors.extend(sealed_errors)
     loaded: dict[str, list[tuple[Path, LoadedPack]]] = {}
     pack_paths: list[Path] = []
     for base in (evals, pilots):
@@ -252,6 +256,12 @@ def _validate_eval_packs(root: Path) -> list[str]:
             )
         if policy == "mixed" and kinds - {"authored", "task-derived", "funded"}:
             errors.append(f"{path}: mixed policy has unknown provenance")
+        if sealed_corpus is not None:
+            for case in pack.cases:
+                if case.id in sealed_corpus.case_ids or prompt_overlaps(
+                    normalize_prompt_text(case.prompt), sealed_corpus.prompt_keys
+                ):
+                    errors.append(f"{path}: case {case.id!r} overlaps the private sealed corpus")
 
     for versions in loaded.values():
         path, pack = max(versions, key=lambda item: item[1].spec.version)
@@ -324,7 +334,7 @@ def _validate_training_packs(root: Path, sealed_dir: Path | None) -> list[str]:
         except Exception as exc:  # noqa: BLE001 - keep validating other packs
             errors.append(f"{pack_path}: {exc}")
             continue
-        sealed_dirs = [sealed_dir] if sealed_dir and sealed_dir.exists() else None
+        sealed_dirs = [sealed_dir] if sealed_dir is not None else None
         for label, uri in (
             ("train", pack.data.train_uri),
             ("validation", pack.data.validation_uri),
@@ -343,16 +353,16 @@ def _validate_training_packs(root: Path, sealed_dir: Path | None) -> list[str]:
     return errors
 
 
-def _validate_recipes(root: Path, _sealed_dir: Path | None) -> list[str]:
-    return validate_recipes(root)
+def _validate_recipes(root: Path, sealed_dir: Path | None) -> list[str]:
+    return validate_recipes(root, sealed_dir=sealed_dir)
 
 
 def _validate_models(root: Path, _sealed_dir: Path | None) -> list[str]:
     return validate_models(root)
 
 
-def _validate_runs(root: Path, _sealed_dir: Path | None) -> list[str]:
-    return validate_runs(root)
+def _validate_runs(root: Path, sealed_dir: Path | None) -> list[str]:
+    return validate_runs(root, sealed_dir=sealed_dir)
 
 
 def _validate_withdrawals(root: Path, _sealed_dir: Path | None) -> list[str]:
@@ -360,7 +370,7 @@ def _validate_withdrawals(root: Path, _sealed_dir: Path | None) -> list[str]:
 
 
 _VALIDATORS: dict[str, Callable[[Path, Path | None], list[str]]] = {
-    "eval_pack": lambda root, _sealed_dir: _validate_eval_packs(root),
+    "eval_pack": _validate_eval_packs,
     "training_pack": _validate_training_packs,
     "recipe": _validate_recipes,
     "model": _validate_models,
@@ -392,6 +402,11 @@ def validate_repository(
     if not root.is_dir():
         report.add_error(f"repository root does not exist or is not a directory: {root}")
         return report
+    if sealed_dir is not None:
+        _corpus, sealed_errors = load_sealed_corpus(Path(sealed_dir))
+        if sealed_errors:
+            report.errors.extend(sealed_errors)
+            return report
 
     for kind in _KIND_ORDER:
         if kind not in selected:

@@ -39,7 +39,9 @@ class ModelMetadata(BaseModel):
     notes: str | None = None
     variant_of_model_slug: str | None = Field(default=None, pattern=MODEL_SLUG)
     variant_method: str | None = Field(default=None, min_length=1, max_length=30)
-    variant_status: str | None = Field(default=None, min_length=1, max_length=20)
+    # Release state is platform-owned operational state; public model metadata may only
+    # declare a candidate variant, never a released one.
+    variant_status: Literal["candidate"] | None = Field(default=None)
 
     @field_validator("source_url")
     @classmethod

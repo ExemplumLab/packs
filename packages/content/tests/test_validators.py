@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 
@@ -7,11 +8,34 @@ import pytest
 import yaml
 from community_llm_content.report import ValidationReport
 from community_llm_content.validators import validate_repository
-from community_llm_ml.evaluation.packs import PackError, load_pack
+from community_llm_ml.evaluation.packs import PackError, load_pack, write_version_lock
 from community_llm_ml.recipes import RecipeError
 from community_llm_ml.training_packs import load_training_pack
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+def _make_sealed_dir(tmp_path: Path, *, prompt: str | None = None) -> Path:
+    sealed_root = tmp_path / "sealed"
+    pack_dir = sealed_root / "agent-ops-2027-01"
+    shutil.copytree(REPO_ROOT / "tuning" / "evals" / "agent-ops" / "2027-01", pack_dir)
+    pack_yaml = pack_dir / "pack.yaml"
+    raw = yaml.safe_load(pack_yaml.read_text())
+    raw["split"] = "sealed"
+    pack_yaml.write_text(yaml.safe_dump(raw, sort_keys=False))
+    cases_path = pack_dir / "cases.jsonl"
+    cases = [json.loads(line) for line in cases_path.read_text().splitlines() if line.strip()]
+    for index, case in enumerate(cases):
+        case["id"] = f"aops-s{index:02d}"
+        case["prompt"] = (
+            prompt
+            if index == 0 and prompt is not None
+            else f"Private holdout prompt {index} unique sealed needle text"
+        )
+    cases_path.write_text("\n".join(json.dumps(case, sort_keys=True) for case in cases) + "\n")
+    sealed_pack = load_pack(pack_dir)
+    write_version_lock(sealed_pack)
+    return sealed_root
 
 
 def _make_eval_root(tmp_path: Path) -> tuple[Path, Path]:
@@ -87,6 +111,41 @@ def test_validate_repository_collects_eval_and_training_errors(tmp_path: Path) -
 def test_validate_repository_rejects_unknown_kind(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="unknown validation kind"):
         validate_repository(tmp_path, kinds={"unknown"})
+
+
+def test_configured_sealed_dir_must_exist_and_contain_sealed_packs(tmp_path: Path) -> None:
+    root, _eval_pack = _make_eval_root(tmp_path)
+    missing = tmp_path / "missing-sealed"
+    report = validate_repository(root, sealed_dir=missing)
+    assert report.ok is False
+    assert any("sealed_dir" in error and "does not exist" in error for error in report.errors)
+
+    not_dir = tmp_path / "sealed-file"
+    not_dir.write_text("not a directory\n")
+    report = validate_repository(root, sealed_dir=not_dir, kinds={"eval_pack"})
+    assert report.ok is False
+    assert any("sealed_dir" in error for error in report.errors)
+
+    empty = tmp_path / "empty-sealed"
+    empty.mkdir()
+    report = validate_repository(root, sealed_dir=empty, kinds={"eval_pack"})
+    assert report.ok is False
+    assert any("no sealed packs" in error for error in report.errors)
+
+
+def test_eval_pack_dev_case_prompt_overlap_with_sealed_corpus_is_rejected(tmp_path: Path) -> None:
+    root, pack_dir = _make_eval_root(tmp_path)
+    first_case = json.loads((pack_dir / "cases.jsonl").read_text().splitlines()[0])
+    sealed = _make_sealed_dir(tmp_path, prompt=first_case["prompt"])
+    report = validate_repository(root, sealed_dir=sealed, kinds={"eval_pack"})
+    assert report.ok is False
+    assert any("overlaps the private sealed corpus" in error for error in report.errors)
+    assert all(first_case["prompt"] not in error for error in report.errors)
+
+    unique_sealed = _make_sealed_dir(
+        tmp_path / "unique", prompt="Private holdout needle prompt 12345"
+    )
+    assert validate_repository(root, sealed_dir=unique_sealed, kinds={"eval_pack"}).ok is True
 
 
 def test_copied_eval_and_training_fixtures_are_valid(tmp_path: Path) -> None:

@@ -22,6 +22,7 @@ _IMMUTABLE_ROOTS: tuple[str, ...] = (
     "tuning/pilots/",
     "tuning/training-packs/",
     "tuning/recipes/",
+    "tuning/withdrawals/",
 )
 _CATALOG_PREFIX = "tuning/catalog/"
 _PROTECTED_PREFIXES: tuple[str, ...] = (
@@ -244,10 +245,16 @@ def check_pr_scope(
 
         if _is_immutable_root(path):
             if change.status != "A":
-                errors.append(
-                    f"{path}: immutable content may not be modified, deleted, or renamed "
-                    f"(status {change.status}); add a new version instead"
-                )
+                if path.startswith("tuning/withdrawals/"):
+                    errors.append(
+                        f"{path}: withdrawal records are immutable and append-only; "
+                        f"may not be modified, deleted, or renamed (status {change.status})"
+                    )
+                else:
+                    errors.append(
+                        f"{path}: immutable content may not be modified, deleted, or renamed "
+                        f"(status {change.status}); add a new version instead"
+                    )
             else:
                 version_dir = _version_dir(path)
                 if version_dir is not None and version_dir in base_version_dirs:

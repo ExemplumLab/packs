@@ -36,6 +36,8 @@ models/
   (`https://github.com/ExemplumLab/...`), not personal GitHub links or contact details.
 - Merged eval, training-pack, and recipe versions are immutable. Fixes create a new version; do not
   edit, delete, or add files inside an existing version directory.
+- Withdrawal records under `tuning/withdrawals/` are append-only: add a new record and never edit,
+  rename, or delete an existing one.
 - Keep content lanes separate: an eval change, a training/recipe change, a model change, a run
   report, and a withdrawal must be in separate pull requests.
 
@@ -63,7 +65,11 @@ models/
 5. Address review from the path owners in `.github/CODEOWNERS`. Merging is restricted to
    maintainers; PR authors cannot self-merge. For eval pack and run PRs, maintainers also run the
    platform's private sealed/overlap check before merging because public fork CI cannot see the
-   private sealed corpus.
+   private sealed corpus. The same check runs again at platform ingestion with an operator-supplied
+   existing `--sealed-dir` (missing or empty directories fail closed): dev eval prompts/ids, run
+   report items/details, and training-pack or recipe datasets are checked against the private
+   sealed corpus without echoing sealed prompts or ids in errors. Public CI without `--sealed-dir`
+   cannot prove absence of sealed overlap; pattern checks only reject sealed markers/paths.
 
 ### Scope rules and protected files
 
@@ -73,8 +79,8 @@ models/
 - `tuning/catalog/**` changes may only accompany an eval or training PR (not a model, run, or
   withdrawal PR, and not a PR that mixes eval and training). Open catalog changes in the same lane
   as the content they describe.
-- Run PRs may contain only new `tuning/runs/**` files. Withdrawal PRs may contain only
-  `tuning/withdrawals/**` files.
+- Run PRs may contain only new `tuning/runs/**` files. Withdrawal PRs may contain only new
+  `tuning/withdrawals/**` files; modifying, renaming, or deleting an existing record is rejected.
 - Maintainer-owned maintenance paths — `.github/**`, `docs/**`, `ml/**`, `packages/**`,
   `scripts/**`, `tuning/schema/**`, `CONTRIBUTING.md`, `README.md`, `tuning/README.md`,
   `CODE_OF_CONDUCT.md`, `LICENSE`, `SECURITY.md`, `.gitignore`, `pyproject.toml`, and `uv.lock` —
@@ -158,7 +164,9 @@ notes: null                           # optional; never include personal data
 
 Open a withdrawal PR in the withdrawal lane only, or report a privacy, license, or safety concern
 to maintainers through a repository issue (or the private channel in `SECURITY.md` for security
-issues). Do not publish personal data in the record or issue.
+issues). Withdrawal PRs are append-only: add a new record; modifying, renaming, or deleting an
+existing record is rejected because platform ingestion retains withdrawn targets and treats removal
+as non-retraction. Do not publish personal data in the record or issue.
 
 ## Pull request checklist
 

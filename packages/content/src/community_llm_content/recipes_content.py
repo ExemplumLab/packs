@@ -9,6 +9,11 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 import yaml
+from community_llm_ml.evaluation.packs import load_pack
+from community_llm_ml.optimization.contamination import (
+    check_contamination,
+    normalize_prompt_text,
+)
 from community_llm_ml.public_urls import has_unsafe_path_segments, validate_public_url
 from community_llm_ml.recipes import (
     load_manifest,
@@ -206,6 +211,7 @@ def _validate_recipe_file(
     recipe_path: Path,
     task_ids: set[str] | None,
     model_references: set[str],
+    sealed_dir: Path | None = None,
 ) -> list[str]:
     errors: list[str] = []
     root_lexical = Path(os.path.abspath(root))
@@ -293,6 +299,35 @@ def _validate_recipe_file(
             errors.extend(_validate_asset_uri(root, root_resolved, recipe_path, label, uri))
     errors.extend(f"{recipe_path}: {error}" for error in validate_local_assets(recipe, root))
 
+    if sealed_dir is not None:
+        eval_keys: set[str] = set()
+        eval_pack_dir = root / "tuning" / "evals" / recipe.eval.id / recipe.eval.version
+        resolved_eval_pack = _contained_path(root_resolved, eval_pack_dir)
+        if resolved_eval_pack is not None and resolved_eval_pack.is_dir():
+            try:
+                pack = load_pack(resolved_eval_pack)
+            except Exception:  # noqa: BLE001 - eval-pack validator reports malformed packs
+                pack = None
+            if pack is not None:
+                eval_keys = {
+                    normalize_prompt_text(case.prompt)
+                    for case in pack.cases
+                    if normalize_prompt_text(case.prompt)
+                }
+        for label, uri in (
+            ("dataset.train_uri", recipe.dataset.train_uri),
+            ("dataset.validation_uri", recipe.dataset.validation_uri),
+        ):
+            if not uri or "://" in uri:
+                continue
+            data_path = _contained_path(root_resolved, root / uri)
+            if data_path is None or not data_path.is_file():
+                continue
+            try:
+                check_contamination(data_path, eval_keys, sealed_dirs=[sealed_dir])
+            except Exception as exc:  # noqa: BLE001 - contamination failures are validation errors
+                errors.append(f"{recipe_path} [{label}]: {exc}")
+
     if model is not None:
         model_path = root / "models" / f"{model}.yaml"
         resolved_model = _contained_path(root_resolved, model_path)
@@ -310,7 +345,7 @@ def _validate_recipe_file(
     return errors
 
 
-def validate_recipes(root: Path) -> list[str]:
+def validate_recipes(root: Path, *, sealed_dir: Path | None = None) -> list[str]:
     """Validate every public tuning recipe under ``tuning/recipes``."""
     root = Path(root)
     root_resolved = root.resolve(strict=False)
@@ -330,6 +365,7 @@ def validate_recipes(root: Path) -> list[str]:
                 recipe_path,
                 task_ids,
                 model_references,
+                sealed_dir=sealed_dir,
             )
         )
     return errors

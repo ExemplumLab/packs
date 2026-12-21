@@ -5,6 +5,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+import yaml
 from community_llm_content.runs import (
     MAX_RUN_BYTES,
     canonical_run_sha256,
@@ -12,7 +13,7 @@ from community_llm_content.runs import (
     validate_runs,
 )
 from community_llm_content.validators import validate_repository
-from community_llm_ml.evaluation.packs import load_pack
+from community_llm_ml.evaluation.packs import load_pack, write_version_lock
 from community_llm_protocol.models import RunFile
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -116,6 +117,26 @@ def _write_run(
     run_path.parent.mkdir(parents=True, exist_ok=True)
     run_path.write_text(json.dumps(data, indent=2) + "\n")
     return run_path
+
+
+def _make_sealed_dir(tmp_path: Path, prompt: str) -> Path:
+    sealed_root = tmp_path / "sealed"
+    pack_dir = sealed_root / f"{PACK_ID}-{PACK_VERSION}"
+    shutil.copytree(REPO_ROOT / "tuning" / "evals" / PACK_ID / PACK_VERSION, pack_dir)
+    pack_yaml = pack_dir / "pack.yaml"
+    raw = yaml.safe_load(pack_yaml.read_text())
+    raw["split"] = "sealed"
+    pack_yaml.write_text(yaml.safe_dump(raw, sort_keys=False))
+    cases_path = pack_dir / "cases.jsonl"
+    cases = [json.loads(line) for line in cases_path.read_text().splitlines() if line.strip()]
+    for index, case in enumerate(cases):
+        case["id"] = f"aops-s{index:02d}"
+        case["prompt"] = (
+            prompt if index == 0 else f"Private holdout prompt {index} unique sealed needle text"
+        )
+    cases_path.write_text("\n".join(json.dumps(case, sort_keys=True) for case in cases) + "\n")
+    write_version_lock(load_pack(pack_dir))
+    return sealed_root
 
 
 def make_valid_run_fixture(tmp_path: Path) -> tuple[Path, Path]:
@@ -280,3 +301,29 @@ def test_runs_are_validated_through_validate_repository(tmp_path: Path) -> None:
     report = validate_repository(root, kinds={"run"})
     assert report.ok is False
     assert any(str(run_path) in error for error in report.errors)
+
+
+def test_run_items_must_exist_in_referenced_dev_pack(tmp_path: Path) -> None:
+    root, run_path = make_valid_run_fixture(tmp_path)
+    data = json.loads(run_path.read_text())
+    data["items"][0]["id"] = "aops-s99"
+    _replace_run(root, run_path, data)
+    errors = validate_runs(root)
+    assert any("do not exist in referenced dev pack" in error for error in errors)
+
+
+def test_run_overlap_with_private_sealed_corpus_is_rejected(tmp_path: Path) -> None:
+    root, run_path = make_valid_run_fixture(tmp_path)
+    sealed_prompt = "Private holdout needle prompt 12345"
+    sealed = _make_sealed_dir(tmp_path, sealed_prompt)
+    assert validate_runs(root, sealed_dir=sealed) == []
+
+    data = json.loads(run_path.read_text())
+    data["items"][0]["detail"] = sealed_prompt
+    _replace_run(root, run_path, data)
+    errors = validate_runs(root, sealed_dir=sealed)
+    assert any("overlaps the private sealed corpus" in error for error in errors)
+    assert all(sealed_prompt not in error for error in errors)
+    report = validate_repository(root, kinds={"run"}, sealed_dir=sealed)
+    assert report.ok is False
+    assert any("overlaps the private sealed corpus" in error for error in report.errors)

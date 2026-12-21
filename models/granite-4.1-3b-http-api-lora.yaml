@@ -14,4 +14,3 @@ notes: 'Task-scoped http-api LoRA on Granite 4.1 3B. Measured vLLM 0.10.2 bf16 a
   KV cache headroom.'
 variant_of_model_slug: granite-4.1-3b
 variant_method: sft_lora
-variant_status: released
