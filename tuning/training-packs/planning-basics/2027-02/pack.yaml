@@ -1,0 +1,40 @@
+schema_version: 1
+id: planning-basics
+version: 2027-02
+title: Planning basics
+description: Eval-scaffold-aligned synthetic planning corpus with held-out prompt
+  templates covering ordering, assignment, infeasibility, and replanning.
+task_ids:
+- task-planning
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_planning_training_data_v2.py
+data:
+  train_uri: tuning/training-packs/planning-basics/2027-02/train.jsonl
+  train_sha256: b3026e694c1a38f1d78965d7c5cfd535c374913c4742266122b29c84f7fd1af8
+  validation_uri: tuning/training-packs/planning-basics/2027-02/validation.jsonl
+  validation_sha256: abdeb73ef61ddc8e2e35be555b68475bdee46e899931df96bd79f32133dff1d7
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.05
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 8
+    max_p50_ms: 2000
+    target_task_rate: 0.7

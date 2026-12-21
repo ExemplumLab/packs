@@ -1,0 +1,41 @@
+schema_version: 1
+id: log-parsing-basics
+version: 2027-02
+title: Log parsing basics
+description: Eval-scaffold-aligned synthetic structured and unstructured logs for
+  parsing, classification, correlation, and timezone normalization, with held-out
+  prompt templates.
+task_ids:
+- log-analysis
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_log_parsing_training_data_v2.py
+data:
+  train_uri: tuning/training-packs/log-parsing-basics/2027-02/train.jsonl
+  train_sha256: 1cc38370803bbfd9cd998128488f7d450f5ad9319db462d4706f8ab52bb69718
+  validation_uri: tuning/training-packs/log-parsing-basics/2027-02/validation.jsonl
+  validation_sha256: 202a50198c535f2acb8d77181b3b6e0d6378c1d0e3351d35bbb832551ba21831
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.05
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 8
+    max_p50_ms: 2000
+    target_task_rate: 0.7

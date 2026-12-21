@@ -1,0 +1,6 @@
+schema_version: 1
+id: semantic-routing-basics
+version: 2027-01
+pack_sha256: 45225d81f617b2aca6d45dcde1bdfad8489ef8e5d15150420da7359ebd3e4055
+train_sha256: 87cb4dd9c979b79de652b0a6c423cea075c6362bc183471a00ecf83dead328ac
+validation_sha256: 82bfdfe34d295805f0fdd41cf13dc8048414ef7f92fa08131449f13e3801e755

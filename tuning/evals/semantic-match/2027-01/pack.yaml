@@ -1,0 +1,29 @@
+schema_version: 1
+id: semantic-match
+version: 2027-01
+title: Semantic Match
+description: Route requests to fixed intents, extract slots, choose the matching document,
+  and label entailment.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You classify and match meaning against fixed vocabularies. Use only
+    the labels and fields in the schema, and use the exact intent label from the provided
+    list. When a request cannot be classified, use clarify. Submit with submit_answer
+    exactly once.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 52
+categories:
+- intent
+- slots
+- match
+- entailment
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

@@ -1,0 +1,6 @@
+id: structured-extraction
+version: 2027-01
+cases_sha256: 5c6b43a62d480e30998904ff17765dd1779c7b226e4f5de9e666c0851dd7dcba
+rubric_sha256: 329a168633cc95c672d441b95f2108db7c333321df3c4bce55740ec5b762bb23
+sealed_cases_sha256: 3d333a811766a1c7852e280ebe48ed29d53be2b37f98e52483601a74daf80dbd
+sealed_count: 5

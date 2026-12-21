@@ -1,0 +1,6 @@
+schema_version: 1
+id: log-parsing-basics
+version: 2027-01
+pack_sha256: 6ffc99824c735b8f658dfc88d85de5a2bdf275fd2e1a5c1566de6cff68029588
+train_sha256: 76b2f25d4dd55ab979afe2907c2ae44cf0e1e1933b4b93ead60ef8bdc8545c0a
+validation_sha256: 4ab41d622e2185921381ac474935d7f5d721a4d078c6bc91aa40f7dfc20f7f82

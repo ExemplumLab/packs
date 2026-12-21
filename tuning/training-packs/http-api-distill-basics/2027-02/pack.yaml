@@ -1,0 +1,41 @@
+schema_version: 1
+id: http-api-distill-basics
+version: 2027-02
+title: HTTP API distillation basics
+description: Teacher-labeled HTTP API distillation corpus generated from fresh synthetic
+  prompts by the released granite-4.1-3b-http-api-lora specialist, filtered with the
+  deterministic verifier.
+task_ids:
+- api-integration
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_http_api_distill_prompts.py
+data:
+  train_uri: tuning/training-packs/http-api-distill-basics/2027-02/train.jsonl
+  train_sha256: 75efcb7d2cea531e4449d2695d0f13cb50da1057f6e99d55d2d8001fb8a212cf
+  validation_uri: tuning/training-packs/http-api-distill-basics/2027-02/validation.jsonl
+  validation_sha256: fe06d69b769524bcf3243686ec04f0ae2438dad83062afb4ae4ccfc45fcc43da
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.05
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 4
+    max_p50_ms: 2000
+    target_task_rate: 0.7

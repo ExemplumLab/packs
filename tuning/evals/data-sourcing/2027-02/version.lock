@@ -1,0 +1,6 @@
+id: data-sourcing
+version: 2027-02
+cases_sha256: 8d832cfe66cb8855b6c440a139ef13343fc7d06f38842b1db77b82bd603f7054
+rubric_sha256: 212cc0210d468cce46ba65a939cf248aff8b5f3e600875c464b053a1ebd0ba5f
+sealed_cases_sha256: c2483502d03090e590618bb774aaa8ddffd92286e38c14d79f50d4803d44f4b5
+sealed_count: 5

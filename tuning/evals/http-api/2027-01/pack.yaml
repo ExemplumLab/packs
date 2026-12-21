@@ -1,0 +1,28 @@
+schema_version: 1
+id: http-api
+version: 2027-01
+title: HTTP API
+description: Turn an OpenAPI snippet and a goal into the exact request, or choose
+  the right recovery action.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You integrate with HTTP APIs. Use only the endpoints and fields in
+    the provided spec, and use the exact field names in the schema. Produce exactly
+    the requested request or recovery action and submit it once with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 56
+categories:
+- request
+- auth
+- pagination
+- errors
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

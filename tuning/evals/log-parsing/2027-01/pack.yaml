@@ -1,0 +1,28 @@
+schema_version: 1
+id: log-parsing
+version: 2027-01
+title: Log Parsing
+description: Parse access logs, JSON logs, and tracebacks; classify errors, correlate
+  requests, and normalize time zones.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You are a log analyst. Read the lines literally, extract exactly
+    the requested fields, and submit one JSON object with submit_answer. Do not invent
+    values.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 54
+categories:
+- parse
+- classify
+- correlate
+- timezone
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

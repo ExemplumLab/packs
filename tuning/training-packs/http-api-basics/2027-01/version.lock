@@ -1,0 +1,6 @@
+schema_version: 1
+id: http-api-basics
+version: 2027-01
+pack_sha256: e6b9fcbedeacf48f4e190ee574a7a0d80dfd422d0873603face0abe3e6af3211
+train_sha256: 7f1c35e1f87f5d4d3e626c1a02eae56537613504f97ea006232f62c9707636c2
+validation_sha256: b498670e6f492dd83d58d4478447eb44ac8d365ea354bd35e8caa0242f39745e

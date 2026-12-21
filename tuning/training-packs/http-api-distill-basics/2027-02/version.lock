@@ -1,0 +1,6 @@
+schema_version: 1
+id: http-api-distill-basics
+version: 2027-02
+pack_sha256: e115d599f9d982b5fea5c094fe08fc8d81b02faa907594500ad5b63680702b58
+train_sha256: 75efcb7d2cea531e4449d2695d0f13cb50da1057f6e99d55d2d8001fb8a212cf
+validation_sha256: fe06d69b769524bcf3243686ec04f0ae2438dad83062afb4ae4ccfc45fcc43da

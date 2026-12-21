@@ -1,0 +1,6 @@
+id: unix-networking
+version: 2027-02
+cases_sha256: cba90f4597245fdaae5303989ee894b6ff37acb8a1916b60f84ae37c21f52cdf
+rubric_sha256: 4c613ad8c99b8df46e361ba8d3f22f929b36ebb8417f36388fee204fd37da9e2
+sealed_cases_sha256: c426760471e116ebf5809cf5cad2089547ed2d68087856344038dc2d0122b04a
+sealed_count: 5

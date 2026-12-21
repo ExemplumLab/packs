@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "unix-networking",
+  "version": "2027-02",
+  "title": "Unix Networking",
+  "description": "Diagnose DNS, connectivity, routing, firewall, and TLS failures on Unix hosts from static evidence.",
+  "environment": {
+    "name": "workbench",
+    "config": {}
+  },
+  "protocol": {
+    "system_prompt": "You are a careful Unix network troubleshooter. Read the command output and identify the diagnosis and next step. Submit once with submit_answer.",
+    "tools": [
+      "submit_answer"
+    ],
+    "max_steps": 2,
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "seed": 61
+  },
+  "categories": [
+    "dns",
+    "connectivity",
+    "tls"
+  ],
+  "scoring": {
+    "verifier": "deterministic"
+  },
+  "provenance_policy": "authored",
+  "split": "dev"
+}

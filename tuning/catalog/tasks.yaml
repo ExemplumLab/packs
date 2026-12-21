@@ -1,0 +1,87 @@
+schema_version: 1
+tasks:
+  - id: structured-output
+    title: Structured output
+    family: data-and-language
+    description: Extract fields from messy text into a fixed schema without inventing values.
+    packs:
+      - structured-extraction
+  - id: semantic-routing
+    title: Semantic routing
+    family: data-and-language
+    description: Classify intent, fill slots, and decide whether text supports a claim.
+    packs:
+      - semantic-match
+  - id: log-analysis
+    title: Log analysis
+    family: ops-and-security
+    description: Parse logs and errors, correlate requests, and normalize timestamps.
+    packs:
+      - log-parsing
+  - id: api-integration
+    title: API integration
+    family: integrations
+    description: Build HTTP requests, choose auth, paginate, and recover from API errors.
+    packs:
+      - http-api
+  - id: task-planning
+    title: Task planning
+    family: work
+    description: Order work, assign owners, detect infeasible plans, and replan after changes.
+    packs:
+      - planning
+  - id: agent-tool-use
+    title: Agent tool use
+    family: ops-and-security
+    description: Operate a service through tools with safe sequencing, recovery, and diagnosis.
+    packs:
+      - agent-ops
+  - id: data-governance
+    title: Data governance
+    family: data-and-language
+    description: Find datasets, verify licences, and match format and freshness constraints.
+    packs:
+      - data-sourcing
+  - id: unix-debugging
+    title: Unix debugging
+    family: ops-and-security
+    description: Diagnose failing processes, disks, and service logs from static Unix command output.
+    packs:
+      - unix-debugging
+  - id: unix-admin
+    title: Unix administration
+    family: ops-and-security
+    description: Resolve Unix permissions, systemd, package, filesystem, and cron administration issues.
+    packs:
+      - unix-admin
+  - id: unix-networking
+    title: Unix networking
+    family: ops-and-security
+    description: Diagnose DNS, connectivity, routing, firewall, and TLS failures on Unix hosts.
+    packs:
+      - unix-networking
+bundles:
+  - id: unix-ops
+    title: Unix ops
+    description: One model for Unix debugging, administration, and networking tasks.
+    tasks:
+      - unix-debugging
+      - unix-admin
+      - unix-networking
+  - id: ops-json
+    title: Ops JSON
+    description: One model for structured output, semantic routing, log analysis, API integration, and task planning.
+    tasks:
+      - structured-output
+      - semantic-routing
+      - log-analysis
+      - api-integration
+      - task-planning
+  - id: devops-core
+    title: DevOps core
+    description: One model for agent tool use, log analysis, API integration, and task planning.
+    tasks:
+      - agent-tool-use
+      - log-analysis
+      - api-integration
+      - task-planning

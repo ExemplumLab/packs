@@ -1,0 +1,40 @@
+schema_version: 1
+id: structured-extraction-basics
+version: 2027-03
+title: Structured extraction basics
+description: Harder synthetic corpus targeting nested schemas, combined fields, arrays,
+  phone/rate normalization, and missing-field paths.
+task_ids:
+- structured-output
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_structured_extraction_v3.py
+data:
+  train_uri: tuning/training-packs/structured-extraction-basics/2027-03/train.jsonl
+  train_sha256: c9fc5428cd0548f2d13f640e3763d801fe2f9a1c5c54d10782fa22725df1356a
+  validation_uri: tuning/training-packs/structured-extraction-basics/2027-03/validation.jsonl
+  validation_sha256: bccb64279fa1df1c2a1d128913203459134cc7897077d7f2db357c99ee8daaa2
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 80
+    learning_rate: 1.0e-05
+    batch_size: 1
+    gradient_accumulation_steps: 4
+    seed: 42
+    validation_fraction: 0.05
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 8
+    max_p50_ms: 2000
+    target_task_rate: 0.7

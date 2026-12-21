@@ -1,0 +1,6 @@
+id: log-parsing
+version: 2027-01
+cases_sha256: 647ff518cbc03aea424345471b56b98b744915be7b03b858287cd93fe250d0f8
+rubric_sha256: 29da3b3c301116c10e85fc39cd7a2bce4d2db636afae6e61dfea36ee12fb0789
+sealed_cases_sha256: d0e49244e73c725f62a113cd0e059bfa8cd268f9fde1483d5c8a92a032e9c36b
+sealed_count: 5

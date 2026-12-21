@@ -1,0 +1,567 @@
+{
+  "$defs": {
+    "BaseModelSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "title": "BaseModelSpec",
+      "type": "object"
+    },
+    "CompressionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Sha256"
+        },
+        "calibration_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Uri"
+        },
+        "iterative": {
+          "default": false,
+          "title": "Iterative",
+          "type": "boolean"
+        },
+        "pruning": {
+          "default": "none",
+          "enum": [
+            "none",
+            "structured_heads",
+            "structured_layers",
+            "movement"
+          ],
+          "title": "Pruning",
+          "type": "string"
+        },
+        "quantization": {
+          "default": "none",
+          "enum": [
+            "none",
+            "awq_int4",
+            "gptq_int4",
+            "gguf_q4_k_m",
+            "gguf_q8_0"
+          ],
+          "title": "Quantization",
+          "type": "string"
+        }
+      },
+      "title": "CompressionSpec",
+      "type": "object"
+    },
+    "LoraSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "exclusiveMinimum": 0,
+          "title": "Alpha",
+          "type": "integer"
+        },
+        "dropout": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Dropout",
+          "type": "number"
+        },
+        "r": {
+          "exclusiveMinimum": 0,
+          "title": "R",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "r",
+        "alpha",
+        "dropout"
+      ],
+      "title": "LoraSpec",
+      "type": "object"
+    },
+    "OptimizationConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "max_p50_ms": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max P50 Ms"
+        },
+        "max_vram_gb": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Vram Gb"
+        },
+        "target_task_rate": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Task Rate"
+        }
+      },
+      "title": "OptimizationConstraints",
+      "type": "object"
+    },
+    "OptimizationDatasetSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "license": {
+          "minLength": 1,
+          "title": "License",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "synthetic",
+            "authored",
+            "licensed",
+            "mixed"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "train_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Train Sha256",
+          "type": "string"
+        },
+        "train_uri": {
+          "minLength": 1,
+          "title": "Train Uri",
+          "type": "string"
+        },
+        "validation_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validation Sha256"
+        },
+        "validation_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validation Uri"
+        }
+      },
+      "required": [
+        "train_uri",
+        "train_sha256",
+        "license",
+        "provenance"
+      ],
+      "title": "OptimizationDatasetSpec",
+      "type": "object"
+    },
+    "OptimizationEvaluationSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "sealed_gate": {
+          "default": true,
+          "title": "Sealed Gate",
+          "type": "boolean"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        }
+      },
+      "title": "OptimizationEvaluationSpec",
+      "type": "object"
+    },
+    "OptimizationTrainingSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_size": {
+          "exclusiveMinimum": 0,
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "gradient_accumulation_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Gradient Accumulation Steps",
+          "type": "integer"
+        },
+        "learning_rate": {
+          "exclusiveMinimum": 0,
+          "title": "Learning Rate",
+          "type": "number"
+        },
+        "max_seq_length": {
+          "exclusiveMinimum": 0,
+          "title": "Max Seq Length",
+          "type": "integer"
+        },
+        "max_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Max Steps",
+          "type": "integer"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "validation_fraction": {
+          "default": 0.05,
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Validation Fraction",
+          "type": "number"
+        }
+      },
+      "required": [
+        "max_seq_length",
+        "max_steps",
+        "learning_rate",
+        "batch_size",
+        "gradient_accumulation_steps",
+        "seed"
+      ],
+      "title": "OptimizationTrainingSpec",
+      "type": "object"
+    },
+    "OutputSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_name": {
+          "minLength": 1,
+          "title": "Adapter Name",
+          "type": "string"
+        },
+        "save_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Save Steps",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "adapter_name",
+        "save_steps"
+      ],
+      "title": "OutputSpec",
+      "type": "object"
+    },
+    "TaskDatasetSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "license": {
+          "minLength": 1,
+          "title": "License",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "synthetic",
+            "authored",
+            "licensed",
+            "mixed"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "train_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Train Sha256",
+          "type": "string"
+        },
+        "train_uri": {
+          "minLength": 1,
+          "title": "Train Uri",
+          "type": "string"
+        },
+        "validation_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validation Sha256"
+        },
+        "validation_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validation Uri"
+        },
+        "weight": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "task_id",
+        "train_uri",
+        "train_sha256",
+        "license",
+        "provenance"
+      ],
+      "title": "TaskDatasetSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "base_model": {
+      "$ref": "#/$defs/BaseModelSpec"
+    },
+    "bundle_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bundle Id"
+    },
+    "compression": {
+      "$ref": "#/$defs/CompressionSpec"
+    },
+    "constraints": {
+      "$ref": "#/$defs/OptimizationConstraints"
+    },
+    "dataset": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OptimizationDatasetSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "evaluation": {
+      "$ref": "#/$defs/OptimizationEvaluationSpec"
+    },
+    "id": {
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "license": {
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "lora": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LoraSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "method": {
+      "enum": [
+        "sft_lora",
+        "distill",
+        "quantize",
+        "prune",
+        "pipeline"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "mixtures": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/TaskDatasetSpec"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mixtures"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "output": {
+      "$ref": "#/$defs/OutputSpec"
+    },
+    "schema_version": {
+      "const": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "student": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BaseModelSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Id"
+    },
+    "task_ids": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Ids"
+    },
+    "teacher": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BaseModelSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "training": {
+      "$ref": "#/$defs/OptimizationTrainingSpec"
+    },
+    "visibility": {
+      "default": "public",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "title": "Visibility",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "base_model",
+    "method",
+    "training",
+    "output",
+    "evaluation",
+    "license"
+  ],
+  "title": "OptimizationRecipe",
+  "type": "object"
+}

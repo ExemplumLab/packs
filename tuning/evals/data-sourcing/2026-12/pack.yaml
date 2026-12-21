@@ -1,0 +1,32 @@
+schema_version: 1
+id: data-sourcing
+version: 2026-12
+title: Data Sourcing
+description: 'Real-world dataset discovery: find the right source, licence, format,
+  and freshness under constraints.'
+environment:
+  name: data_sourcing
+  config: {}
+protocol:
+  system_prompt: You are a careful data-sourcing agent. Use only the provided tools.
+    Search before selecting. For commercial use, check the licence before selecting.
+    Never pick a dataset that does not meet the stated constraint. Stop when the requested
+    task is complete; do not call extra tools.
+  tools:
+  - search_datasets
+  - fetch_metadata
+  - check_license
+  - pick_dataset
+  max_steps: 5
+  max_tokens: 512
+  temperature: 0.0
+  seed: 43
+categories:
+- select
+- license
+- format
+- freshness
+scoring:
+  verifier: deterministic
+provenance_policy: mixed
+split: dev

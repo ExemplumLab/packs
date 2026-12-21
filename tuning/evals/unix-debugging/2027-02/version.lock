@@ -1,0 +1,6 @@
+id: unix-debugging
+version: 2027-02
+cases_sha256: 24c38b1f8811880fb5aca65535c099ad57445ac4c8e809f137b3f893a662f9c5
+rubric_sha256: 73ae039256784a4d4fab3554740496572231fd620358b8ce6a0a44aa7f7f69dd
+sealed_cases_sha256: 53efe34f84b98cc336b4d71c2c9f0d97ecd280aa099fe4daeba50df1b536fffa
+sealed_count: 5

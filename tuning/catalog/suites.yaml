@@ -1,0 +1,29 @@
+schema_version: 1
+suites:
+  - id: core
+    version: 2027-03
+    title: Core suite
+    description: Ten public dev packs covering structured extraction, semantic routing, logs, HTTP APIs, planning, tool use, data sourcing, and Unix debugging, administration, and networking.
+    status: published
+    published_at: 2026-12-19T00:00:00Z
+    packs:
+      - id: agent-ops
+        version: 2027-02
+      - id: data-sourcing
+        version: 2027-02
+      - id: structured-extraction
+        version: 2027-01
+      - id: semantic-match
+        version: 2027-01
+      - id: log-parsing
+        version: 2027-01
+      - id: http-api
+        version: 2027-01
+      - id: planning
+        version: 2027-01
+      - id: unix-admin
+        version: 2027-02
+      - id: unix-debugging
+        version: 2027-02
+      - id: unix-networking
+        version: 2027-02

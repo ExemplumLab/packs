@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "unix-admin",
+  "version": "2027-02",
+  "title": "Unix Administration",
+  "description": "Handle Unix permissions, systemd, packages, filesystems, and cron administration scenarios.",
+  "environment": {
+    "name": "workbench",
+    "config": {}
+  },
+  "protocol": {
+    "system_prompt": "You are a careful Unix administrator. Read the evidence and choose the correct diagnosis and next action. Submit once with submit_answer.",
+    "tools": [
+      "submit_answer"
+    ],
+    "max_steps": 2,
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "seed": 61
+  },
+  "categories": [
+    "permissions",
+    "systemd",
+    "packaging",
+    "filesystem"
+  ],
+  "scoring": {
+    "verifier": "deterministic"
+  },
+  "provenance_policy": "authored",
+  "split": "dev"
+}

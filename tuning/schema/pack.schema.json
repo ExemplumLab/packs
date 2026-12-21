@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modelcommons.dev/schema/pack.schema.json",
+  "title": "Model Index Pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "title",
+    "description",
+    "environment",
+    "protocol",
+    "categories",
+    "scoring",
+    "provenance_policy",
+    "split"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,40}$" },
+    "version": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" },
+    "title": { "type": "string", "minLength": 3, "maxLength": 80 },
+    "description": { "type": "string", "minLength": 10, "maxLength": 600 },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "config": { "type": "object" }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system_prompt", "tools", "max_steps", "max_tokens", "temperature", "seed"],
+      "properties": {
+        "system_prompt": { "type": "string", "minLength": 10 },
+        "tools": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "max_steps": { "type": "integer", "minimum": 1, "maximum": 24 },
+        "max_tokens": { "type": "integer", "minimum": 64, "maximum": 8192 },
+        "temperature": { "type": "number", "minimum": 0, "maximum": 1 },
+        "seed": { "type": "integer" }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+    },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verifier"],
+      "properties": {
+        "verifier": { "const": "deterministic" }
+      }
+    },
+    "provenance_policy": {
+      "type": "string",
+      "enum": ["task-derived", "authored", "mixed", "funded"]
+    },
+    "split": { "type": "string", "enum": ["dev", "sealed"] }
+  }
+}

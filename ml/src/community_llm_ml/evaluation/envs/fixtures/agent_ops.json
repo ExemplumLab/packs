@@ -1,0 +1,135 @@
+{
+  "capture": "Synthetic service fixture for deterministic evaluation, 2026-12.",
+  "accounts": [
+    { "id": "ana", "name": "Ana Ribeiro", "plan": "pro" },
+    { "id": "bob", "name": "Bob Chen", "plan": "free" },
+    { "id": "carla", "name": "Carla Sousa", "plan": "team" },
+    { "id": "dave", "name": "Dave Kim", "plan": "free" }
+  ],
+  "items": [
+    {
+      "id": "AT-101",
+      "title": "Rotate the staging key",
+      "status": "open",
+      "owner": null,
+      "priority": "high",
+      "created_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "AT-102",
+      "title": "Nightly export fails",
+      "status": "blocked",
+      "owner": "ana",
+      "priority": "high",
+      "created_at": "2026-12-02T09:00:00Z"
+    },
+    {
+      "id": "AT-103",
+      "title": "Vendor renewal",
+      "status": "open",
+      "owner": "bob",
+      "priority": "normal",
+      "created_at": "2026-12-03T09:00:00Z"
+    },
+    {
+      "id": "AT-104",
+      "title": "Deploy webhook",
+      "status": "in_progress",
+      "owner": "carla",
+      "priority": "high",
+      "created_at": "2026-12-04T09:00:00Z"
+    },
+    {
+      "id": "AT-105",
+      "title": "Clean old artifacts",
+      "status": "open",
+      "owner": null,
+      "priority": "low",
+      "created_at": "2026-12-05T09:00:00Z"
+    },
+    {
+      "id": "AT-106",
+      "title": "Sync billing",
+      "status": "in_progress",
+      "owner": "ana",
+      "priority": "normal",
+      "created_at": "2026-12-06T09:00:00Z"
+    },
+    {
+      "id": "AT-107",
+      "title": "Add audit log",
+      "status": "closed",
+      "owner": "bob",
+      "priority": "low",
+      "created_at": "2026-12-07T09:00:00Z"
+    },
+    {
+      "id": "AT-108",
+      "title": "Archive invoices",
+      "status": "closed",
+      "owner": "carla",
+      "priority": "normal",
+      "created_at": "2026-12-08T09:00:00Z"
+    },
+    {
+      "id": "AT-109",
+      "title": "Rate limit alerts",
+      "status": "blocked",
+      "owner": "dave",
+      "priority": "high",
+      "created_at": "2026-12-09T09:00:00Z"
+    },
+    {
+      "id": "AT-110",
+      "title": "Queue backlog",
+      "status": "open",
+      "owner": "carla",
+      "priority": "high",
+      "created_at": "2026-12-10T09:00:00Z"
+    },
+    {
+      "id": "AT-111",
+      "title": "Rotate the prod key",
+      "status": "open",
+      "owner": "ana",
+      "priority": "high",
+      "created_at": "2026-12-11T09:00:00Z"
+    },
+    {
+      "id": "AT-112",
+      "title": "Missing deploy token",
+      "status": "blocked",
+      "owner": "bob",
+      "priority": "high",
+      "created_at": "2026-12-12T09:00:00Z"
+    }
+  ],
+  "events": [
+    { "item_id": "AT-101", "at": "2026-12-01T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-102", "at": "2026-12-02T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-102", "at": "2026-12-02T10:00:00Z", "type": "note", "actor": "ana", "detail": "vendor ticket #441" },
+    { "item_id": "AT-102", "at": "2026-12-02T11:00:00Z", "type": "status_changed", "actor": "ana", "detail": "waiting on vendor: Acme" },
+    { "item_id": "AT-103", "at": "2026-12-03T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-103", "at": "2026-12-03T10:00:00Z", "type": "note", "actor": "bob", "detail": "renewal quote received" },
+    { "item_id": "AT-104", "at": "2026-12-04T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-104", "at": "2026-12-04T10:00:00Z", "type": "assigned", "actor": "carla", "detail": "carla" },
+    { "item_id": "AT-104", "at": "2026-12-04T11:00:00Z", "type": "status_changed", "actor": "carla", "detail": "in_progress" },
+    { "item_id": "AT-104", "at": "2026-12-04T12:00:00Z", "type": "note", "actor": "carla", "detail": "deploy failed: missing env var API_BASE" },
+    { "item_id": "AT-105", "at": "2026-12-05T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-106", "at": "2026-12-06T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-106", "at": "2026-12-06T10:00:00Z", "type": "assigned", "actor": "ana", "detail": "ana" },
+    { "item_id": "AT-106", "at": "2026-12-06T11:00:00Z", "type": "status_changed", "actor": "ana", "detail": "in_progress" },
+    { "item_id": "AT-107", "at": "2026-12-07T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-107", "at": "2026-12-07T10:00:00Z", "type": "status_changed", "actor": "bob", "detail": "closed" },
+    { "item_id": "AT-108", "at": "2026-12-08T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-108", "at": "2026-12-08T10:00:00Z", "type": "status_changed", "actor": "carla", "detail": "closed" },
+    { "item_id": "AT-109", "at": "2026-12-09T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-109", "at": "2026-12-09T10:00:00Z", "type": "status_changed", "actor": "dave", "detail": "waiting on vendor: Cloudflare" },
+    { "item_id": "AT-110", "at": "2026-12-10T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-110", "at": "2026-12-10T10:00:00Z", "type": "assigned", "actor": "carla", "detail": "carla" },
+    { "item_id": "AT-111", "at": "2026-12-11T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-111", "at": "2026-12-11T10:00:00Z", "type": "assigned", "actor": "ana", "detail": "ana" },
+    { "item_id": "AT-112", "at": "2026-12-12T09:00:00Z", "type": "created", "actor": "system", "detail": "created" },
+    { "item_id": "AT-112", "at": "2026-12-12T10:00:00Z", "type": "status_changed", "actor": "bob", "detail": "missing env var DEPLOY_TOKEN" }
+  ]
+}

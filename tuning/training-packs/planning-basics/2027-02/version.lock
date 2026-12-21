@@ -1,0 +1,6 @@
+schema_version: 1
+id: planning-basics
+version: 2027-02
+pack_sha256: 3d9fb7a0590314d732cf945229016d10aadd5f2b4e8f4f70ee380127c9edb09c
+train_sha256: b3026e694c1a38f1d78965d7c5cfd535c374913c4742266122b29c84f7fd1af8
+validation_sha256: abdeb73ef61ddc8e2e35be555b68475bdee46e899931df96bd79f32133dff1d7

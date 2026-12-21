@@ -1,0 +1,28 @@
+schema_version: 1
+id: planning
+version: 2027-01
+title: Planning
+description: Order dependent tasks, assign them under capacity and skill constraints,
+  and replan when conditions change.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You are a task planner. Follow the stated dependencies, skills, capacities,
+    and tie-break rules exactly. When the constraints cannot be satisfied, report
+    infeasible with the reason. Submit once with submit_answer.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 55
+categories:
+- order
+- assign
+- infeasible
+- replan
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

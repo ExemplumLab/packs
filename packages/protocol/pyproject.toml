@@ -1,0 +1,13 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "community-llm-protocol"
+version = "0.2.0"
+description = "ExemplumLab shared protocol models"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/community_llm_protocol"]

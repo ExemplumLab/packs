@@ -1,0 +1,70 @@
+name: Pack proposal (eval or training)
+description: Propose a new evaluation pack or training pack before opening a PR
+title: "pack proposal: "
+labels: ["pack", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a new eval pack or training pack idea. Do **not** include sealed cases,
+        sealed outputs, credentials, personal data, private conversations, or unlicensed content.
+        See CONTRIBUTING.md and docs/pack-format.md.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Pack kind
+      options:
+        - Evaluation pack (dev cases + rubric + lock)
+        - Training pack (train/validation data + provenance + lock)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Working pack id and version
+      placeholder: "e.g. ci-ops 2027-02"
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Task and user need
+      description: What job does this measure or teach? Link the task id from tuning/catalog/tasks.yaml if it exists.
+    validations:
+      required: true
+  - type: textarea
+    id: cases
+    attributes:
+      label: Proposed cases or dataset
+      description: Categories, approximate count, environment/format, and how answers are checkable. Do not paste private or sealed cases.
+    validations:
+      required: true
+  - type: dropdown
+    id: provenance
+    attributes:
+      label: Provenance
+      options:
+        - Authored (written for the pack)
+        - Task-derived (based on a real task with permission)
+        - Funded / commissioned (document rights)
+        - Mixed (explain)
+    validations:
+      required: true
+  - type: textarea
+    id: rights
+    attributes:
+      label: License and data rights
+      description: Source, license, preprocessing, and confirmation you may contribute the content. No PII or private data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety checklist
+      options:
+        - label: This proposal contains no sealed eval cases, sealed outputs, secrets, personal data, or unlicensed content.
+          required: true
+        - label: I understand pack versions are immutable once accepted, and I will not edit an existing accepted version.
+          required: true
+        - label: I understand eval pack sealed holdouts are maintainer-controlled.
+          required: true

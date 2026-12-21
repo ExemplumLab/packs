@@ -1,0 +1,29 @@
+schema_version: 1
+id: structured-extraction
+version: 2027-01
+title: Structured Extraction
+description: Turn messy invoices, emails, tickets, and product blurbs into a strict
+  JSON schema.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You are a precise extraction agent. Read the document and return
+    only the fields in the schema. Use null for a field that is not present and list
+    it under missing when the schema asks. Submit the result with submit_answer exactly
+    once.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 51
+categories:
+- schema
+- fields
+- normalize
+- missing
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

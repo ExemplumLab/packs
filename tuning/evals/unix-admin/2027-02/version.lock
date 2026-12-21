@@ -1,0 +1,6 @@
+id: unix-admin
+version: 2027-02
+cases_sha256: 3b27604f1f254e15f4e6434321a14d9e8097c05e1547128986d8db575506efdb
+rubric_sha256: e3a42784a2deccf0273b70dadaa788ccb9fe320ba1b08c29dde51977db657b2f
+sealed_cases_sha256: f4c583df79764a6e6a9cca6aa4dd65dd8c6eec00847e3ca388e009ec7a7e43c9
+sealed_count: 5

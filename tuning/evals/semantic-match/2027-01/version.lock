@@ -1,0 +1,6 @@
+id: semantic-match
+version: 2027-01
+cases_sha256: 4c21c6bf1e044bcdecf4110827cc0dca3d86cc3ef0044bd88de3b17d229d499a
+rubric_sha256: 632e28500c9488aa35b26408c760f02533a8682ff73d99f33f4f5b16550b3c34
+sealed_cases_sha256: fee7162a0d4ebc0c02516d04c4732f79a067273c8fd1df8a3b7b698c48bcac21
+sealed_count: 5

@@ -1,0 +1,36 @@
+schema_version: 1
+id: agent-ops
+version: 2027-01
+title: Agent Ops
+description: 'Operating a service through tools: selecting the right call, chaining
+  dependent steps, recovering from errors, and diagnosing from event history.'
+environment:
+  name: agent_ops
+  config: {}
+protocol:
+  system_prompt: You are a careful service-operations agent. Use only the provided
+    tools. Inspect before you change anything. Never invent item ids, accounts, statuses,
+    or notes. If a call fails, read the error and retry only when the fix is clear;
+    otherwise stop. When the requested work is done, stop calling tools.
+  tools:
+  - list_items
+  - get_item
+  - list_events
+  - search_events
+  - create_item
+  - update_item
+  - add_note
+  - list_accounts
+  max_steps: 6
+  max_tokens: 512
+  temperature: 0.0
+  seed: 44
+categories:
+- tool-call
+- multi-step
+- recovery
+- diagnosis
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

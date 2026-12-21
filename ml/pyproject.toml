@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "community-llm-ml"
+version = "0.2.0"
+description = "ExemplumLab training, evaluation, and dataset tooling"
+requires-python = ">=3.12"
+dependencies = [
+  "community-llm-protocol",
+  "jsonschema>=4.23",
+  "pydantic>=2.9",
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+community-llm-train = "community_llm_ml.training.train_lora:main"
+community-llm-eval = "community_llm_ml.evaluation.run_eval:main"
+community-llm-prepare-data = "community_llm_ml.data.prepare_dataset:main"
+community-llm-optimize = "community_llm_ml.optimization.cli:main"
+
+[tool.uv.sources]
+community-llm-protocol = { workspace = true }
+
+[project.optional-dependencies]
+eval = [
+  "openai>=1.50",
+]
+train = [
+  "accelerate>=1.0",
+  "bitsandbytes>=0.44",
+  "datasets>=3.0",
+  "peft>=0.13",
+  "torch>=2.4",
+  "transformers>=4.45",
+  "trl>=0.12",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/community_llm_ml"]

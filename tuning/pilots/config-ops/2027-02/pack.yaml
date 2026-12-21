@@ -1,0 +1,28 @@
+schema_version: 1
+id: config-ops
+version: 2027-02
+title: Config Ops
+description: 'Read compose, nginx, and environment configuration: find errors, produce
+  patches, and resolve precedence.'
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You are a careful configuration reviewer. Read the given files literally.
+    Produce the smallest correct JSON or JSON Patch and submit it with submit_answer
+    exactly once.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 53
+categories:
+- detect
+- patch
+- precedence
+- compose
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

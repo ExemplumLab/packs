@@ -1,0 +1,43 @@
+name: Validate packs
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate packs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --all-packages
+
+      - name: Validate evaluation packs
+        run: uv run python scripts/validate_packs.py
+
+      - name: Validate training packs
+        run: uv run python scripts/validate_training_packs.py
+
+      - name: Check no sealed pack content is committed
+        run: |
+          if grep -R -n -E '^[[:space:]]*split:[[:space:]]*sealed|"split":[[:space:]]*"sealed"' tuning/evals tuning/pilots; then
+            echo "sealed pack content must not be committed"
+            exit 1
+          fi
+
+      - name: Test pack loaders and fake-client runs
+        run: uv run pytest

@@ -1,0 +1,6 @@
+schema_version: 1
+id: structured-extraction-basics
+version: 2027-01
+pack_sha256: fc2a483ca3f8ac9591d67bff0e5eebcd198b05622012c300f63ce5f9cfd9e7b7
+train_sha256: f56707d109926d67bd937e46db101bff1a8f4989da351d19b7bb4cb1dd844bf2
+validation_sha256: 5225d7cdcd00209711c1661bbb0a84be3f0e2cb02cfce8ed8128f10b5c9d5a08

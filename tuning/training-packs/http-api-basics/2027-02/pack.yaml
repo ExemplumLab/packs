@@ -1,0 +1,40 @@
+schema_version: 1
+id: http-api-basics
+version: 2027-02
+title: HTTP API basics
+description: Eval-scaffold-aligned synthetic HTTP request construction, auth choice,
+  pagination, and error-recovery corpus with held-out prompt templates.
+task_ids:
+- api-integration
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_http_api_training_data_v2.py
+data:
+  train_uri: tuning/training-packs/http-api-basics/2027-02/train.jsonl
+  train_sha256: 2a1149548457df27c5a52675d736531660c7fa02c562a4511fed17c3474e21a6
+  validation_uri: tuning/training-packs/http-api-basics/2027-02/validation.jsonl
+  validation_sha256: b7ee8c26a2c057f1a86f3e0c323c05e2077887da4c392b6c8ebcbf36c6573876
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.05
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 8
+    max_p50_ms: 2000
+    target_task_rate: 0.7

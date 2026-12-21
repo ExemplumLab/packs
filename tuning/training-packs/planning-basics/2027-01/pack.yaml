@@ -1,0 +1,39 @@
+schema_version: 1
+id: planning-basics
+version: 2027-01
+title: Planning basics
+description: Synthetic task-graph ordering, assignment, infeasibility, and replanning examples for task planning.
+task_ids:
+  - task-planning
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_planning_training_data.py
+data:
+  train_uri: tuning/training-packs/planning-basics/2027-01/train.jsonl
+  train_sha256: b257a641047259a35621486d5d2c7fd888a0ce76db3096bf97fda8cd33d32354
+  validation_uri: tuning/training-packs/planning-basics/2027-01/validation.jsonl
+  validation_sha256: f6230f7e3142dd3b5c1f4ea6e17966f207e4aaccf0108139819c1cc4fb24b40d
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 50
+    learning_rate: 0.00001
+    batch_size: 1
+    gradient_accumulation_steps: 4
+    seed: 42
+    validation_fraction: 0.05
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 8
+    max_p50_ms: 2000
+    target_task_rate: 0.7

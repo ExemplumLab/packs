@@ -1,0 +1,6 @@
+id: agent-ops
+version: 2027-01
+cases_sha256: d69d33194083c4bfa5726749301f8da33b0c1a027faa8c1fc6d4753ce2a17e2b
+rubric_sha256: b451aa1802ba8a6bc26be76bbd7c8143d9175e952079c43a677c7e922a6030b2
+sealed_cases_sha256: 9fcd6fcdc2d64f5849e9cab7dae268ee69fa5a6c84c7ee5efe983a36c11dbba8
+sealed_count: 5
