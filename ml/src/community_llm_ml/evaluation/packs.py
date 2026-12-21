@@ -112,8 +112,47 @@ class NoToolExpected(BaseModel):
     type: Literal["no_tool"]
 
 
+class ConstraintsExpected(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["constraints"]
+    value: dict[str, Any] = Field(default_factory=dict)
+    text_field: str = "reply"
+    required_substrings: list[str] = Field(default_factory=list)
+    forbidden_substrings: list[str] = Field(default_factory=list)
+    min_chars: int | None = Field(default=None, ge=0)
+    max_chars: int | None = Field(default=None, gt=0)
+
+
+class QueryExecExpected(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["query_exec"]
+    fixture: str = Field(min_length=1)
+    rows: list[list[Any]] = Field(default_factory=list)
+    ordered: bool = False
+    reference_sql: str | None = None
+
+
+class RankingExpected(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["ranking"]
+    candidates: list[str] = Field(min_length=1)
+    relevance: dict[str, float] = Field(default_factory=dict)
+    k: int = Field(default=3, ge=1)
+    min_score: float = Field(default=0.75, ge=0, le=1)
+    metric: Literal["ndcg", "recall"] = "ndcg"
+
+
 Expected = Annotated[
-    ToolCallExpected | JsonExpected | ExactExpected | NoToolExpected,
+    ToolCallExpected
+    | JsonExpected
+    | ExactExpected
+    | NoToolExpected
+    | ConstraintsExpected
+    | QueryExecExpected
+    | RankingExpected,
     Field(discriminator="type"),
 ]
 EXPECTED_ADAPTER: TypeAdapter[Expected] = TypeAdapter(Expected)
