@@ -1,0 +1,41 @@
+schema_version: 1
+id: documents-redaction-distill-basics
+version: 2027-04
+title: Documents and redaction distillation basics
+description: Teacher-labeled two-task distillation corpus covering document extraction
+  and PII detection/redaction.
+task_ids:
+- document-extraction
+- pii-redaction
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/build_distill_bundle_prompts.py
+data:
+  train_uri: tuning/training-packs/documents-redaction-distill-basics/2027-04/train.jsonl
+  train_sha256: b1e3b6727a0c43e7a9bc43ac568ee22d4de8a9989a3972ab10ad23d15238e1f5
+  validation_uri: tuning/training-packs/documents-redaction-distill-basics/2027-04/validation.jsonl
+  validation_sha256: a3009809a1a0cac7d1db4717728be602045970e141f97f091f1a316c081444e2
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 120
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.05
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 6.0
+    max_p50_ms: 2000
+    target_task_rate: 0.7

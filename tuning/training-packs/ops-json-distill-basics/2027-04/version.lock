@@ -1,0 +1,6 @@
+schema_version: 1
+id: ops-json-distill-basics
+version: 2027-04
+pack_sha256: 7f5a82649ff24a149864c5dfd3d81bb4512282bf7a0055df4f88599ba017c3ef
+train_sha256: 659028b6d03ec593d3d6e16cd53df7cbbcd69fbf417dec7b2ef4d730803ec268
+validation_sha256: 9b8f22f6dcb5aa0e2bcbd7f43de6d4401c2bddbe02788819b5fc874771e807c5

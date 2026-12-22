@@ -1,0 +1,6 @@
+schema_version: 1
+id: documents-redaction-distill-basics
+version: 2027-04
+pack_sha256: b4e368cc135e1b27f73da74dc444f9de38ac04530d88c44e5f3578c4cb2862b1
+train_sha256: b1e3b6727a0c43e7a9bc43ac568ee22d4de8a9989a3972ab10ad23d15238e1f5
+validation_sha256: a3009809a1a0cac7d1db4717728be602045970e141f97f091f1a316c081444e2
