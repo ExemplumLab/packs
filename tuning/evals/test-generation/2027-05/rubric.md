@@ -1,0 +1,1 @@
+Each case passes only when framework is 'pytest' and the test file contains required tokens and no forbidden tokens. No LLM judge is used; cases are synthetic contracts and must not be trained on.

@@ -1,0 +1,27 @@
+schema_version: 1
+id: pii-redaction
+version: 2027-06
+title: PII Detection and Redaction
+description: Find synthetic contact and identifier PII in short label-free texts and
+  produce exact placeholder-redacted output.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You detect and redact synthetic PII using the stated placeholder
+    tokens. Replace only the PII values, preserve all other words, and submit with
+    submit_answer exactly once.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 96
+categories:
+- contact
+- identifiers
+- mixed
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev

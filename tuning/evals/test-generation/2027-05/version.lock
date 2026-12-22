@@ -1,0 +1,6 @@
+id: test-generation
+version: 2027-05
+cases_sha256: 57b4438ece94688686f2212a8a4f2cbaa9560ea415a8e49feef8e28ead5393d2
+rubric_sha256: 2041288a969de3fdb3926d032f346e2525a3d0daf642a6a7d929b5865f2ae143
+sealed_cases_sha256: c8b81e02919d5d0be0b8ca91b82f385f183d9f9b98e3209e48b38b4b362ff1cf
+sealed_count: 10

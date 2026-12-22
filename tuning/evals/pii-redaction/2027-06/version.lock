@@ -1,0 +1,6 @@
+id: pii-redaction
+version: 2027-06
+cases_sha256: ff28c7a7c1e15e354cfd6e4f76ebe0d557eba3fc0060cbf92c30ff98116b3c55
+rubric_sha256: b23c023b22df6d5a581ddeadde310ad0145a3443d968d15e74d3fa2bad86fb45
+sealed_cases_sha256: 0510c1ec630670850ca6ff59d5d6fd1f545261810ad81c7bdd360c1914a32260
+sealed_count: 10
