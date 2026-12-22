@@ -1,0 +1,6 @@
+id: content-classification
+version: 2027-05
+cases_sha256: cf5f79bf5ea1332054f623fb3a8eab6adb82c106a13d04aaf4a0a84542312ea0
+rubric_sha256: 2a28619d1422d2aad2a9e3886d86b1245e5af000e9d232f7ebb4b4708dfb7bd3
+sealed_cases_sha256: 417000816f4929685a530b2b6dd5ee324eaaf5f8c66e7853ba7bc820b0b11b77
+sealed_count: 10
