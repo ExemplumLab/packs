@@ -8,9 +8,12 @@ kind: local
 license: apache-2.0
 source_url: https://huggingface.co/ibm-granite/granite-4.1-3b
 download_url: https://huggingface.co/ExemplumLab/granite-4.1-3b-structured-lora-v1
-notes: 'Task-scoped structured-extraction LoRA on Granite 4.1 3B. Measured vLLM 0.10.2
-  bf16 at 4096 context on RTX 4500 Ada: adapter footprint 8.17 GiB non-KV (weights
-  6.44 + peak activation 0.93 + non-torch 0.02 + CUDA graph 0.78). 10 GB recommended
-  for KV cache headroom.'
+notes: 'Structured extraction LoRA on Granite 4.1 3B. Use it to turn invoices, contracts,
+  and forms into fixed-schema JSON with the requested normalization and missing-field handling.
+  Evaluated on the structured-extraction dev pack (19/30 base -> 27/30 adapter). Task-scoped,
+  not a general chat model; include the target schema and answer format in the prompt. Measured
+  vLLM 0.10.2 bf16 at 4096 context on RTX 4500 Ada: adapter footprint 8.17 GiB non-KV (weights
+  6.44 + peak activation 0.93 + non-torch 0.02 + CUDA graph 0.78). 10 GB recommended for KV
+  cache headroom.'
 variant_of_model_slug: granite-4.1-3b
 variant_method: sft_lora
