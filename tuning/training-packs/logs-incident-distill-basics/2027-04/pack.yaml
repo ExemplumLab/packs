@@ -1,0 +1,41 @@
+schema_version: 1
+id: logs-incident-distill-basics
+version: 2027-04
+title: Logs and incident response distillation basics
+description: Teacher-labeled two-task distillation corpus covering log anomaly explanation
+  and incident root-cause/runbook selection.
+task_ids:
+- log-anomaly-explanation
+- incident-root-cause
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/build_distill_bundle_prompts.py
+data:
+  train_uri: tuning/training-packs/logs-incident-distill-basics/2027-04/train.jsonl
+  train_sha256: 69dbcd50e506e489aec603981a419cf0e936a8430c11866d18c762b93b188f3a
+  validation_uri: tuning/training-packs/logs-incident-distill-basics/2027-04/validation.jsonl
+  validation_sha256: c2d7b1efdfcc5802406c1c75a13885ac7c6c575c5468863ff1b825f987a1b267
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 120
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.05
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 6.0
+    max_p50_ms: 2000
+    target_task_rate: 0.7

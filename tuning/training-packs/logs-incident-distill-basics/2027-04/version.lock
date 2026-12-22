@@ -1,0 +1,6 @@
+schema_version: 1
+id: logs-incident-distill-basics
+version: 2027-04
+pack_sha256: 36d381a80a4240cbc8fd8b875647c403df43cdf200de0beb9a96b2e4aab4beeb
+train_sha256: 69dbcd50e506e489aec603981a419cf0e936a8430c11866d18c762b93b188f3a
+validation_sha256: c2d7b1efdfcc5802406c1c75a13885ac7c6c575c5468863ff1b825f987a1b267
