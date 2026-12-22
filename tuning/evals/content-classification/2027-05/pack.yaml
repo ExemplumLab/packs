@@ -1,0 +1,27 @@
+schema_version: 1
+id: content-classification
+version: 2027-05
+title: Content Classification
+description: Classify intent and document/content types from fixed label sets and
+  abstain on unclear or empty text.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You classify messages into fixed label sets. Use only the labels
+    and fields in the schema and abstain when the text is empty, unreadable, or genuinely
+    ambiguous. Submit with submit_answer exactly once.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 72
+categories:
+- intent
+- content
+- abstain
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev
