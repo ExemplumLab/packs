@@ -1,0 +1,22 @@
+schema_version: 1
+model_slug: qwen2.5-1.5b-ops-json-distill
+profile_id: bf16-vllm-0.35
+runtime: vllm
+runtime_version: 0.35.0
+quantization: bf16
+context_len: 4096
+tool_parser: hermes
+config:
+  runtime: vllm
+  runtime_version: 0.35.0
+  quantization: bf16
+  context_len: 4096
+  tool_parser: hermes
+vram_gb: 4.77
+vram_recommended_gb: 6.0
+vram_source: measured
+is_default: true
+notes: 'Task-scoped ops-json distill adapter on Qwen2.5 1.5B. Measured vLLM 0.35.0 bf16 at
+  4096 context on L4 24GB: adapter footprint 4.77 GiB non-KV (weights+non-torch 3.25 + peak
+  activation 0.52 + CUDA graph 1.0) with max_loras=2. 6 GB recommended for KV cache headroom.
+  Dev p50 1289-2371 ms across five packs.'

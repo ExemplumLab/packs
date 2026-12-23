@@ -1,0 +1,22 @@
+schema_version: 1
+model_slug: granite-4.1-3b-code-quality-lora
+profile_id: bf16-vllm
+runtime: vllm
+runtime_version: 0.10.2
+quantization: bf16
+context_len: 4096
+tool_parser: hermes
+config:
+  runtime: vllm
+  runtime_version: 0.10.2
+  quantization: bf16
+  context_len: 4096
+  tool_parser: hermes
+vram_gb: 8.39
+vram_recommended_gb: 10.0
+vram_source: measured
+is_default: true
+notes: 'Task-scoped code-quality bundle LoRA on Granite 4.1 3B. Measured vLLM 0.10.2 bf16
+  at 4096 context on RTX 3090: adapter footprint 8.39 GiB non-KV (weights 6.65 + peak activation
+  0.93 + non-torch 0.02 + CUDA graph 0.79) with max_loras=4. 10 GB recommended for KV cache
+  headroom. Dev p50 792-867 ms across two packs.'

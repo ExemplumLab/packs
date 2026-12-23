@@ -1,0 +1,16 @@
+schema_version: 1
+slug: granite-4.1-3b-specialist-translation
+name: Granite 4.1 3B Specialist Translation LoRA
+base_model: ibm-granite/granite-4.1-3b
+params_b: 3.0
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/ibm-granite/granite-4.1-3b
+download_url: https://huggingface.co/ExemplumLab/granite-4.1-3b-specialist-translation-v1
+notes: Translates specialist medical, legal, and technical text with glossary, placeholder,
+  and locale constraints. Use it for terminology-sensitive translation; include the glossary,
+  locale formats, and output structure in your prompt.
+variant_of_model_slug: granite-4.1-3b
+variant_method: sft_lora
+variant_status: candidate
