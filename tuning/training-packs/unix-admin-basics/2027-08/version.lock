@@ -1,0 +1,6 @@
+schema_version: 1
+id: unix-admin-basics
+version: 2027-08
+pack_sha256: 433886d6d8cb78c661553ac05519d1dcd0f74ca5201cc69d5377f107a27f5ee6
+train_sha256: d37cf7510f151a455804a701bf47ee56f39fe5036b1d3f0be0df16327f664a35
+validation_sha256: 45e3b9c972c3f646b8b5f13262aad84548fb66471edc238db4b3ae885abc76a6

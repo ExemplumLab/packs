@@ -1,0 +1,6 @@
+schema_version: 1
+id: unix-networking-basics
+version: 2027-08
+pack_sha256: 998dcdd1ca161a8d6adf9b2e4acbf1f6e9257f4ad48894ab361be59ea76f9055
+train_sha256: 4b056ddcc35d4541b77526c44562efab130d44818e0f551728b98314b207e11d
+validation_sha256: 99f49c981c7a64fea93fb2d0220721b8580ee34a10cf3901d287758490f916ab

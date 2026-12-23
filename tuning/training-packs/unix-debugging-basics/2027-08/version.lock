@@ -1,0 +1,6 @@
+schema_version: 1
+id: unix-debugging-basics
+version: 2027-08
+pack_sha256: 06489c341de7281037753cf6327f244767ef3c1a54cb30d9593bb95b435288b1
+train_sha256: ca73931dc5beb0757ec92454574df4c7eeb531fab33bfeab76a4cbd161653679
+validation_sha256: cc34619c976578350debbb8617a60825ca900c23266e38cdf43f7df12db5b776

@@ -1,0 +1,40 @@
+schema_version: 1
+id: unix-admin-basics
+version: 2027-08
+title: Unix administration basics
+description: Independent synthetic permissions, systemd, packaging, and filesystem
+  drills.
+task_ids:
+- unix-admin
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_missing_training_packs.py
+data:
+  train_uri: tuning/training-packs/unix-admin-basics/2027-08/train.jsonl
+  train_sha256: d37cf7510f151a455804a701bf47ee56f39fe5036b1d3f0be0df16327f664a35
+  validation_uri: tuning/training-packs/unix-admin-basics/2027-08/validation.jsonl
+  validation_sha256: 45e3b9c972c3f646b8b5f13262aad84548fb66471edc238db4b3ae885abc76a6
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

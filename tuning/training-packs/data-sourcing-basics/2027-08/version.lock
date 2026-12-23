@@ -1,0 +1,6 @@
+schema_version: 1
+id: data-sourcing-basics
+version: 2027-08
+pack_sha256: 05f0c664a1badfb6bbe311646de3732461edf609bcc40344cae9e06364767fe3
+train_sha256: 31b16439c01854ebad3fb73f669bf759f65caaf6ee4f67cda6c8a70155a1b32e
+validation_sha256: ab857f351d1abf3b6895214bcdc6b81068ca890da2dba34ed3a9281d733abbd0

@@ -1,0 +1,39 @@
+schema_version: 1
+id: unix-networking-basics
+version: 2027-08
+title: Unix networking basics
+description: Independent synthetic DNS, connectivity, and TLS diagnostics drills.
+task_ids:
+- unix-networking
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_missing_training_packs.py
+data:
+  train_uri: tuning/training-packs/unix-networking-basics/2027-08/train.jsonl
+  train_sha256: 4b056ddcc35d4541b77526c44562efab130d44818e0f551728b98314b207e11d
+  validation_uri: tuning/training-packs/unix-networking-basics/2027-08/validation.jsonl
+  validation_sha256: 99f49c981c7a64fea93fb2d0220721b8580ee34a10cf3901d287758490f916ab
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

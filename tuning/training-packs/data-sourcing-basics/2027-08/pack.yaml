@@ -1,0 +1,40 @@
+schema_version: 1
+id: data-sourcing-basics
+version: 2027-08
+title: Data sourcing basics
+description: Independent synthetic catalogue search, licence, format, and freshness
+  selection traces.
+task_ids:
+- data-governance
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_missing_training_packs.py
+data:
+  train_uri: tuning/training-packs/data-sourcing-basics/2027-08/train.jsonl
+  train_sha256: 31b16439c01854ebad3fb73f669bf759f65caaf6ee4f67cda6c8a70155a1b32e
+  validation_uri: tuning/training-packs/data-sourcing-basics/2027-08/validation.jsonl
+  validation_sha256: ab857f351d1abf3b6895214bcdc6b81068ca890da2dba34ed3a9281d733abbd0
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7

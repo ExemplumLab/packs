@@ -1,0 +1,39 @@
+schema_version: 1
+id: unix-debugging-basics
+version: 2027-08
+title: Unix debugging basics
+description: Independent synthetic process, disk, and log triage drills for Unix debugging.
+task_ids:
+- unix-debugging
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/generate_missing_training_packs.py
+data:
+  train_uri: tuning/training-packs/unix-debugging-basics/2027-08/train.jsonl
+  train_sha256: ca73931dc5beb0757ec92454574df4c7eeb531fab33bfeab76a4cbd161653679
+  validation_uri: tuning/training-packs/unix-debugging-basics/2027-08/validation.jsonl
+  validation_sha256: cc34619c976578350debbb8617a60825ca900c23266e38cdf43f7df12db5b776
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.25
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 10
+    max_p50_ms: 2000
+    target_task_rate: 0.7
