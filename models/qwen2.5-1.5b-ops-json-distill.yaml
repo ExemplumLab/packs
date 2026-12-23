@@ -1,0 +1,17 @@
+schema_version: 1
+slug: qwen2.5-1.5b-ops-json-distill
+name: Qwen2.5 1.5B Ops JSON Distill
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+params_b: 1.5
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
+download_url: https://huggingface.co/ExemplumLab/qwen2.5-1.5b-ops-json-distill-v1
+notes: 'One distilled Qwen2.5 1.5B adapter for five structured workflows: structured extraction,
+  semantic routing, log parsing, HTTP API recovery, and task planning. Use it for compact
+  local deployments that need all five JSON and tool workflows in one adapter; include the
+  target schema and answer format in your prompt.'
+variant_of_model_slug: qwen2.5-1.5b-instruct
+variant_method: distill
+variant_status: candidate

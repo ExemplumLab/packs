@@ -1,0 +1,16 @@
+schema_version: 1
+slug: granite-4.1-3b-retrieval-rerank-lora
+name: Granite 4.1 3B Retrieval Rerank LoRA
+base_model: ibm-granite/granite-4.1-3b
+params_b: 3.0
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/ibm-granite/granite-4.1-3b
+download_url: https://huggingface.co/ExemplumLab/granite-4.1-3b-retrieval-rerank-lora-v1
+notes: Ranks candidate passages for internal-jargon, intent, and temporal queries against
+  deterministic relevance labels. Use it as a task-scoped reranking adapter; include the query,
+  candidate list, and ranking policy in your prompt.
+variant_of_model_slug: granite-4.1-3b
+variant_method: sft_lora
+variant_status: candidate

@@ -1,0 +1,16 @@
+schema_version: 1
+slug: qwen2.5-1.5b-http-api-distill
+name: Qwen2.5 1.5B HTTP API Distill
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+params_b: 1.5
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
+download_url: https://huggingface.co/ExemplumLab/qwen2.5-1.5b-http-api-distill-v1
+notes: Builds HTTP requests, chooses auth, handles pagination and redirects, and selects recovery
+  actions for 4xx/5xx responses on Qwen2.5 1.5B. Use it for compact API-integration deployments;
+  include the endpoint, schema, and recovery rules in your prompt.
+variant_of_model_slug: qwen2.5-1.5b-instruct
+variant_method: distill
+variant_status: candidate

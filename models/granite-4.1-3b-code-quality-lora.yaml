@@ -1,0 +1,16 @@
+schema_version: 1
+slug: granite-4.1-3b-code-quality-lora
+name: Granite 4.1 3B Code Quality LoRA
+base_model: ibm-granite/granite-4.1-3b
+params_b: 3.0
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/ibm-granite/granite-4.1-3b
+download_url: https://huggingface.co/ExemplumLab/granite-4.1-3b-code-quality-lora-v1
+notes: Finds structured code-review issues and writes pytest unit, integration, and fixture
+  content. Use it for code review and test generation; include the language, review rules,
+  and test constraints in your prompt.
+variant_of_model_slug: granite-4.1-3b
+variant_method: sft_lora
+variant_status: candidate
