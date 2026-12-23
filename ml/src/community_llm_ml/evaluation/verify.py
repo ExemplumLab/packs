@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -10,12 +11,16 @@ from jsonschema.exceptions import ValidationError
 
 from community_llm_ml.evaluation.environment import CaseTrace
 from community_llm_ml.evaluation.packs import (
+    ConstraintsExpected,
     ExactExpected,
     JsonExpected,
     NoToolExpected,
     PackCase,
+    QueryExecExpected,
+    RankingExpected,
     ToolCallExpected,
 )
+from community_llm_ml.evaluation.sql_fixtures import SqlFixtureError, rows_match, run_readonly_query
 
 # Environments' search tools normalize free-text queries; treat the expected query
 # case-insensitively so a correct search is not failed for casing.
@@ -118,6 +123,101 @@ def _exact_match(expected: ExactExpected, trace: CaseTrace) -> tuple[bool, str, 
     return False, f"expected {wanted!r}, got {got!r}", "wrong_value"
 
 
+def _submitted_data(trace: CaseTrace) -> dict[str, Any] | None:
+    for call in reversed(trace.tool_calls):
+        if call.get("name") != "submit_answer":
+            continue
+        arguments = call.get("arguments")
+        if isinstance(arguments, dict) and isinstance(arguments.get("data"), dict):
+            return arguments["data"]
+    if trace.final_text.strip():
+        try:
+            value = json.loads(trace.final_text)
+        except json.JSONDecodeError:
+            return None
+        if isinstance(value, dict):
+            data = value.get("data", value)
+            return data if isinstance(data, dict) else None
+    return None
+
+
+def _constraints_match(expected: ConstraintsExpected, trace: CaseTrace) -> tuple[bool, str, str]:
+    data = _submitted_data(trace)
+    if data is None:
+        return False, "no submitted answer object", "missing_answer"
+    if expected.value and not _arguments_match(expected.value, data):
+        return (
+            False,
+            f"submitted fields mismatch: expected {expected.value}, got {data}",
+            "wrong_value",
+        )
+    text = data.get(expected.text_field)
+    if not isinstance(text, str):
+        return False, f"submitted field {expected.text_field!r} is not a string", "missing_field"
+    folded = text.casefold()
+    for phrase in expected.required_substrings:
+        if phrase.casefold() not in folded:
+            return False, f"required phrase missing: {phrase!r}", "constraint_missing"
+    for phrase in expected.forbidden_substrings:
+        if phrase.casefold() in folded:
+            return False, f"forbidden phrase present: {phrase!r}", "constraint_violation"
+    if expected.min_chars is not None and len(text) < expected.min_chars:
+        return False, f"text too short: {len(text)} < {expected.min_chars}", "too_short"
+    if expected.max_chars is not None and len(text) > expected.max_chars:
+        return False, f"text too long: {len(text)} > {expected.max_chars}", "too_long"
+    return True, "constraints matched", "passed"
+
+
+def _query_exec_match(expected: QueryExecExpected, trace: CaseTrace) -> tuple[bool, str, str]:
+    data = _submitted_data(trace)
+    if data is None:
+        return False, "no submitted answer object", "missing_answer"
+    sql = data.get("sql")
+    if not isinstance(sql, str) or not sql.strip():
+        return False, "submitted field 'sql' is missing or empty", "missing_field"
+    try:
+        rows = run_readonly_query(expected.fixture, sql)
+    except SqlFixtureError as exc:
+        return False, str(exc), "invalid_sql"
+    if not rows_match(expected.rows, rows, ordered=expected.ordered):
+        return False, f"query rows mismatch: expected {expected.rows}, got {rows}", "wrong_rows"
+    return True, "query rows matched", "passed"
+
+
+def _ranking_match(expected: RankingExpected, trace: CaseTrace) -> tuple[bool, str, str]:
+    data = _submitted_data(trace)
+    if data is None:
+        return False, "no submitted answer object", "missing_answer"
+    ranking = data.get("ranking")
+    if not isinstance(ranking, list) or not ranking or not all(isinstance(x, str) for x in ranking):
+        return False, "submitted field 'ranking' must be a non-empty list of IDs", "missing_field"
+    if any(item not in expected.candidates for item in ranking):
+        return False, "ranking contains an unknown candidate id", "invalid_ranking"
+    top = ranking[: expected.k]
+    if expected.metric == "ndcg":
+
+        def dcg(values: list[float]) -> float:
+            return sum(value / (math.log2(index + 2)) for index, value in enumerate(values))
+
+        gains = [expected.relevance.get(item, 0.0) for item in top]
+        ideal = sorted(
+            (expected.relevance.get(item, 0.0) for item in expected.candidates), reverse=True
+        )[: expected.k]
+        denominator = dcg(ideal)
+        score = 1.0 if denominator == 0 else dcg(gains) / denominator
+    else:
+        relevant = [item for item in expected.candidates if expected.relevance.get(item, 0.0) > 0]
+        hits = sum(1 for item in top if expected.relevance.get(item, 0.0) > 0)
+        score = 1.0 if not relevant else hits / min(len(relevant), expected.k)
+    if score + 1e-9 < expected.min_score:
+        return (
+            False,
+            f"{expected.metric} {score:.3f} below threshold {expected.min_score:.3f}",
+            "ranking_below_threshold",
+        )
+    return True, f"{expected.metric} {score:.3f} met threshold", "passed"
+
+
 def verify_case(case: PackCase, trace: CaseTrace) -> VerifyResult:
     if trace.error:
         return VerifyResult(False, f"harness error: {trace.error}", "harness_error")
@@ -135,6 +235,12 @@ def verify_case(case: PackCase, trace: CaseTrace) -> VerifyResult:
         passed, detail, failure_mode = _json_match(expected, trace)
     elif isinstance(expected, ExactExpected):
         passed, detail, failure_mode = _exact_match(expected, trace)
+    elif isinstance(expected, ConstraintsExpected):
+        passed, detail, failure_mode = _constraints_match(expected, trace)
+    elif isinstance(expected, QueryExecExpected):
+        passed, detail, failure_mode = _query_exec_match(expected, trace)
+    elif isinstance(expected, RankingExpected):
+        passed, detail, failure_mode = _ranking_match(expected, trace)
     else:  # pragma: no cover - pydantic union is exhaustive
         passed, detail, failure_mode = (
             False,
