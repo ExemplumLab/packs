@@ -1,0 +1,1 @@
+Each case passes only when topic and escalate match the first matching policy rule and the reply satisfies the rule's required, forbidden, and length constraints. No LLM judge is used; ticket facts are synthetic and must not be trained on.
