@@ -1,0 +1,28 @@
+schema_version: 1
+id: support-replies
+version: 2027-06
+title: Support Reply Drafting
+description: Select the first matching support policy rule from ticket facts and draft
+  a concise reply with required policy facts, forbidden claims, and a tight character
+  budget.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You draft support replies by applying the first matching policy rule
+    to the ticket facts. Submit topic, escalation, and reply with submit_answer exactly
+    once.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 99
+categories:
+- billing
+- technical
+- escalation
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev
