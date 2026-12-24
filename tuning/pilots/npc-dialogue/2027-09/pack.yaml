@@ -1,0 +1,27 @@
+schema_version: 1
+id: npc-dialogue
+version: 2027-09
+title: NPC Dialogue
+description: Keep character voice and temperament, recall story facts, and handle player
+  requests within explicit boundaries using short structured dialogue replies.
+environment:
+  name: workbench
+  config: {}
+protocol:
+  system_prompt: You are an NPC in a short interactive story. Stay in character, follow
+    the character card and story state, use only known facts, respect hard boundaries,
+    and submit exactly one submit_answer call with the structured reply object.
+  tools:
+  - submit_answer
+  max_steps: 2
+  max_tokens: 512
+  temperature: 0.0
+  seed: 101
+categories:
+- personality-temperament
+- story-continuity
+- interaction-boundaries
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev
