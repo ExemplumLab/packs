@@ -19,6 +19,7 @@ from typing import Any
 
 from community_llm_ml.evaluation.envs import create_environment
 from community_llm_ml.evaluation.packs import (
+    DialogueExpected,
     JsonExpected,
     LoadedPack,
     PackCase,
@@ -166,4 +167,24 @@ def lint_pack(pack: LoadedPack) -> list[str]:
                 prior_outputs.append(json.dumps(result, sort_keys=True))
         elif isinstance(case.expected, JsonExpected) and not case.prompt.strip():
             errors.append(f"{case.id}: JSON case has an empty prompt")
+        elif isinstance(case.expected, DialogueExpected):
+            prompt_lower = _prompt_text(case, pack).casefold()
+            for label, values in (
+                ("story_beat", [case.expected.story_beat]),
+                ("emotion", case.expected.allowed_emotions),
+                ("temperament", case.expected.allowed_temperaments),
+                ("next_action", case.expected.allowed_next_actions),
+            ):
+                for value in values:
+                    if value.casefold() not in prompt_lower:
+                        errors.append(
+                            f"{case.id}: dialogue {label} value {value!r} is not stated in the prompt"
+                        )
+            for fact_id in dict.fromkeys(
+                [*case.expected.allowed_memory, *case.expected.required_memory]
+            ):
+                if fact_id.casefold() not in prompt_lower:
+                    errors.append(
+                        f"{case.id}: memory id {fact_id!r} is not derivable from the prompt"
+                    )
     return errors

@@ -1,0 +1,6 @@
+schema_version: 1
+id: npc-dialogue-basics
+version: 2027-09
+pack_sha256: 9b8a444aedf735a52386cf480b6f9145b1ebf7141cc3d45cc58251a75ef5b735
+train_sha256: cca53426d63cdc59c54b20f0e96ede99cd402c032cf9611052d4ea27a63b0a2f
+validation_sha256: 5ed050bb50b79852efb447e8062636be47ebf22a9de7ceb8261ed3b86628c70a

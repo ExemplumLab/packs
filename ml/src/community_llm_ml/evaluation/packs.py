@@ -124,6 +124,46 @@ class ConstraintsExpected(BaseModel):
     max_chars: int | None = Field(default=None, gt=0)
 
 
+class DialogueExpected(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["dialogue"]
+    story_beat: str = Field(min_length=1)
+    trust_delta: Literal[-1, 0, 1]
+    allowed_emotions: list[str] = Field(min_length=1)
+    allowed_temperaments: list[str] = Field(min_length=1)
+    allowed_next_actions: list[str] = Field(min_length=1)
+    allowed_memory: list[str] = Field(default_factory=list)
+    required_memory: list[str] = Field(default_factory=list)
+    forbidden_memory: list[str] = Field(default_factory=list)
+    required_substrings: list[str] = Field(default_factory=list)
+    forbidden_substrings: list[str] = Field(default_factory=list)
+    min_chars: int = Field(default=1, ge=1)
+    max_chars: int = Field(gt=0)
+
+    @model_validator(mode="after")
+    def _consistent_sets(self) -> DialogueExpected:
+        for name in (
+            "allowed_emotions",
+            "allowed_temperaments",
+            "allowed_next_actions",
+            "allowed_memory",
+            "required_memory",
+            "forbidden_memory",
+        ):
+            values = getattr(self, name)
+            if len(set(values)) != len(values):
+                raise ValueError(f"{name} must not contain duplicates")
+        allowed = set(self.allowed_memory)
+        required = set(self.required_memory)
+        forbidden = set(self.forbidden_memory)
+        if not required <= allowed:
+            raise ValueError("required_memory must be a subset of allowed_memory")
+        if required & forbidden:
+            raise ValueError("required_memory must not overlap forbidden_memory")
+        return self
+
+
 class QueryExecExpected(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -151,6 +191,7 @@ Expected = Annotated[
     | ExactExpected
     | NoToolExpected
     | ConstraintsExpected
+    | DialogueExpected
     | QueryExecExpected
     | RankingExpected,
     Field(discriminator="type"),

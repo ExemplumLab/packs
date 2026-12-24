@@ -1,0 +1,6 @@
+id: npc-dialogue
+version: 2027-09
+cases_sha256: 51370bb8e93219dfbcc3bba131e5c7371a2b34c1cb3b109b4004ed255d4ca6bd
+rubric_sha256: 1381619617a9b84b5b8d7130c01917106596dda13d807c1ba13db314d786e599
+sealed_cases_sha256: be5cd6db62f12619209d2db3e66f44ca517c6b046a718d2cae35e0070e0efaff
+sealed_count: 10

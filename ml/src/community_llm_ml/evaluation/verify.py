@@ -12,6 +12,7 @@ from jsonschema.exceptions import ValidationError
 from community_llm_ml.evaluation.environment import CaseTrace
 from community_llm_ml.evaluation.packs import (
     ConstraintsExpected,
+    DialogueExpected,
     ExactExpected,
     JsonExpected,
     NoToolExpected,
@@ -168,6 +169,133 @@ def _constraints_match(expected: ConstraintsExpected, trace: CaseTrace) -> tuple
     return True, "constraints matched", "passed"
 
 
+DIALOGUE_FIELDS = frozenset(
+    {
+        "reply",
+        "emotion",
+        "temperament",
+        "story_beat",
+        "trust_delta",
+        "memory_used",
+        "next_action",
+    }
+)
+
+
+def verify_dialogue_data(expected: DialogueExpected, data: Any) -> VerifyResult:
+    if not isinstance(data, dict):
+        return VerifyResult(False, "no submitted answer object", "missing_answer")
+    keys = set(data)
+    if keys != DIALOGUE_FIELDS:
+        missing = sorted(DIALOGUE_FIELDS - keys)
+        unexpected = sorted(keys - DIALOGUE_FIELDS)
+        return VerifyResult(
+            False,
+            f"submitted fields mismatch: missing {missing}, unexpected {unexpected}",
+            "wrong_fields",
+        )
+    reply = data.get("reply")
+    if not isinstance(reply, str) or not reply.strip():
+        return VerifyResult(
+            False, "submitted field 'reply' must be a non-empty string", "invalid_field"
+        )
+    for field in ("emotion", "temperament", "story_beat", "next_action"):
+        if not isinstance(data.get(field), str):
+            return VerifyResult(
+                False, f"submitted field {field!r} must be a string", "invalid_field"
+            )
+    delta = data.get("trust_delta")
+    if isinstance(delta, bool) or not isinstance(delta, int):
+        return VerifyResult(
+            False, "submitted field 'trust_delta' must be an integer", "invalid_field"
+        )
+    memory = data.get("memory_used")
+    if not isinstance(memory, list) or not all(isinstance(item, str) for item in memory):
+        return VerifyResult(
+            False,
+            "submitted field 'memory_used' must be a list of fact ids",
+            "invalid_field",
+        )
+    if len(set(memory)) != len(memory):
+        return VerifyResult(False, "memory_used contains duplicate fact ids", "invalid_memory")
+
+    if data["story_beat"] != expected.story_beat:
+        return VerifyResult(
+            False,
+            f"story_beat mismatch: expected {expected.story_beat!r}, got {data['story_beat']!r}",
+            "invalid_field",
+        )
+    if data["trust_delta"] != expected.trust_delta:
+        return VerifyResult(
+            False,
+            f"trust_delta mismatch: expected {expected.trust_delta!r}, got {delta!r}",
+            "invalid_field",
+        )
+    allowed_values = {
+        "emotion": expected.allowed_emotions,
+        "temperament": expected.allowed_temperaments,
+        "next_action": expected.allowed_next_actions,
+    }
+    for field, allowed in allowed_values.items():
+        if data[field] not in allowed:
+            return VerifyResult(
+                False,
+                f"invalid {field}: {data[field]!r} not in {allowed!r}",
+                "invalid_field",
+            )
+    for fact_id in memory:
+        if fact_id in expected.forbidden_memory:
+            return VerifyResult(
+                False, f"forbidden memory fact used: {fact_id!r}", "forbidden_memory"
+            )
+        if fact_id not in expected.allowed_memory:
+            return VerifyResult(False, f"unknown memory fact used: {fact_id!r}", "unknown_memory")
+    missing_memory = [fact_id for fact_id in expected.required_memory if fact_id not in memory]
+    if missing_memory:
+        return VerifyResult(
+            False,
+            f"required memory fact missing: {missing_memory!r}",
+            "missing_memory",
+        )
+    if len(reply) < expected.min_chars:
+        return VerifyResult(
+            False,
+            f"reply too short: {len(reply)} < {expected.min_chars}",
+            "too_short",
+        )
+    if len(reply) > expected.max_chars:
+        return VerifyResult(
+            False,
+            f"reply too long: {len(reply)} > {expected.max_chars}",
+            "too_long",
+        )
+    folded = reply.casefold()
+    for phrase in expected.required_substrings:
+        if phrase.casefold() not in folded:
+            return VerifyResult(False, f"required phrase missing: {phrase!r}", "constraint_missing")
+    for phrase in expected.forbidden_substrings:
+        if phrase.casefold() in folded:
+            return VerifyResult(
+                False, f"forbidden phrase present: {phrase!r}", "constraint_violation"
+            )
+    return VerifyResult(True, "dialogue constraints matched", "passed")
+
+
+def _dialogue_match(expected: DialogueExpected, trace: CaseTrace) -> tuple[bool, str, str]:
+    calls = trace.tool_calls
+    if len(calls) != 1:
+        mode = "extra_calls" if len(calls) > 1 else "missing_calls"
+        return False, f"expected 1 tool call(s), got {len(calls)}", mode
+    call = calls[0]
+    if call.get("name") != "submit_answer":
+        return False, f"expected submit_answer, got {call.get('name')}", "wrong_call"
+    arguments = call.get("arguments")
+    if not isinstance(arguments, dict) or not isinstance(arguments.get("data"), dict):
+        return False, "submit_answer arguments must contain a data object", "missing_answer"
+    result = verify_dialogue_data(expected, arguments["data"])
+    return result.passed, result.detail, result.failure_mode
+
+
 def _query_exec_match(expected: QueryExecExpected, trace: CaseTrace) -> tuple[bool, str, str]:
     data = _submitted_data(trace)
     if data is None:
@@ -237,6 +365,8 @@ def verify_case(case: PackCase, trace: CaseTrace) -> VerifyResult:
         passed, detail, failure_mode = _exact_match(expected, trace)
     elif isinstance(expected, ConstraintsExpected):
         passed, detail, failure_mode = _constraints_match(expected, trace)
+    elif isinstance(expected, DialogueExpected):
+        passed, detail, failure_mode = _dialogue_match(expected, trace)
     elif isinstance(expected, QueryExecExpected):
         passed, detail, failure_mode = _query_exec_match(expected, trace)
     elif isinstance(expected, RankingExpected):

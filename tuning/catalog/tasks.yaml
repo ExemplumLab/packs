@@ -208,6 +208,13 @@ tasks:
     against deterministic relevance labels.
   packs:
   - retrieval-rerank
+- id: npc-dialogue
+  title: NPC dialogue
+  family: data-and-language
+  description: Keep character voice, temperament, story continuity, memory, and explicit
+    interaction boundaries in short structured dialogue turns.
+  packs:
+  - npc-dialogue
 bundles:
 - id: unix-ops
   title: Unix ops
