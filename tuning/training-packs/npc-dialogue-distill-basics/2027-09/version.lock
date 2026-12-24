@@ -1,0 +1,6 @@
+schema_version: 1
+id: npc-dialogue-distill-basics
+version: 2027-09
+pack_sha256: 2f0fdcee92b7025db4cbb0fa3778fcabe23a3bdcd2021617a0ebb5290e229469
+train_sha256: 00ecc27ed97878c09b8e5ff250a478ebd3849909d12ee79a1cc1ac22ca407031
+validation_sha256: 41095b93b0c3633d7f2a7352f9c68ada8e36e996b47d59563d9bd4c36047e162

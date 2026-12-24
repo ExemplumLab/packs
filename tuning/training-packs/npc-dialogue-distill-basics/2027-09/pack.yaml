@@ -1,0 +1,40 @@
+schema_version: 1
+id: npc-dialogue-distill-basics
+version: 2027-09
+title: NPC dialogue distillation basics
+description: Teacher-labeled single-task NPC dialogue distillation corpus with character
+  cards, story state, fact recall, and interaction boundaries.
+task_ids:
+- npc-dialogue
+publisher: community
+tier: community
+license: apache-2.0
+provenance: synthetic
+source_url: scripts/build_npc_dialogue_distill_prompts.py
+data:
+  train_uri: tuning/training-packs/npc-dialogue-distill-basics/2027-09/train.jsonl
+  train_sha256: 00ecc27ed97878c09b8e5ff250a478ebd3849909d12ee79a1cc1ac22ca407031
+  validation_uri: tuning/training-packs/npc-dialogue-distill-basics/2027-09/validation.jsonl
+  validation_sha256: 41095b93b0c3633d7f2a7352f9c68ada8e36e996b47d59563d9bd4c36047e162
+defaults:
+  method: sft_lora
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+  training:
+    max_seq_length: 4096
+    max_steps: 60
+    learning_rate: 0.0001
+    batch_size: 1
+    gradient_accumulation_steps: 16
+    seed: 42
+    validation_fraction: 0.05
+  compression:
+    quantization: none
+    pruning: none
+    iterative: false
+  constraints:
+    max_vram_gb: 6.0
+    max_p50_ms: 2000
+    target_task_rate: 0.7
