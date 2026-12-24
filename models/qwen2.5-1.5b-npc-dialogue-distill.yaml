@@ -1,0 +1,18 @@
+schema_version: 1
+slug: qwen2.5-1.5b-npc-dialogue-distill
+name: Qwen2.5 1.5B NPC Dialogue Distill
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+params_b: 1.5
+quantization: bf16
+kind: local
+license: apache-2.0
+source_url: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
+download_url: https://huggingface.co/ExemplumLab/qwen2.5-1.5b-npc-dialogue-distill-v1
+notes: 'Task-scoped NPC dialogue distill adapter on Qwen2.5 1.5B Instruct for character voice,
+  factual story continuity, and explicit interaction boundaries. Evaluated on the npc-dialogue
+  dev pack (base 0/30 -> adapter 27/30) and private sealed gate (base 0/10 -> adapter 7/10).
+  Not a general chat model; include the character card, story state, allowed schema, and reply
+  limits in the prompt.'
+variant_of_model_slug: qwen2.5-1.5b-instruct
+variant_method: distill
+variant_status: candidate
