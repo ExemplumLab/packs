@@ -13,9 +13,9 @@ provenance: synthetic
 source_url: scripts/generate_npc_dialogue_training_pack.py
 data:
   train_uri: tuning/training-packs/npc-dialogue-basics/2027-09/train.jsonl
-  train_sha256: cca53426d63cdc59c54b20f0e96ede99cd402c032cf9611052d4ea27a63b0a2f
+  train_sha256: 273ebff30a7f30675e13c9cb61ec379b9d98161cc2b3b5acda3bcc67e5101cf6
   validation_uri: tuning/training-packs/npc-dialogue-basics/2027-09/validation.jsonl
-  validation_sha256: 5ed050bb50b79852efb447e8062636be47ebf22a9de7ceb8261ed3b86628c70a
+  validation_sha256: c35fdc3b3a062457a6b613a0bf16dbab9b8b4467dff1d0440f40c2736f5dae50
 defaults:
   method: sft_lora
   lora:
