@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 import math
 import re
@@ -10,12 +11,19 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 
 from community_llm_ml.evaluation.environment import CaseTrace
+from community_llm_ml.evaluation.office_pptx import (
+    ARTIFACT_NAME,
+    OfficeArtifactError,
+    normalize_text,
+    read_deck,
+)
 from community_llm_ml.evaluation.packs import (
     ConstraintsExpected,
     DialogueExpected,
     ExactExpected,
     JsonExpected,
     NoToolExpected,
+    OfficeArtifactExpected,
     PackCase,
     QueryExecExpected,
     RankingExpected,
@@ -346,6 +354,47 @@ def _ranking_match(expected: RankingExpected, trace: CaseTrace) -> tuple[bool, s
     return True, f"{expected.metric} {score:.3f} met threshold", "passed"
 
 
+def _office_artifact_match(
+    expected: OfficeArtifactExpected, trace: CaseTrace
+) -> tuple[bool, str, str]:
+    encoded = trace.artifacts.get(ARTIFACT_NAME)
+    if not encoded:
+        return False, f"missing artifact {ARTIFACT_NAME}", "missing_artifact"
+    try:
+        data = base64.b64decode(encoded, validate=True)
+    except Exception:
+        return False, "artifact is not valid base64", "invalid_artifact"
+    try:
+        actual = read_deck(data)
+    except OfficeArtifactError as exc:
+        return False, str(exc), "invalid_artifact"
+    wanted = [
+        {
+            "title": normalize_text(slide.title),
+            "body": [normalize_text(line) for line in slide.body if normalize_text(line)],
+            "notes": normalize_text(slide.notes),
+        }
+        for slide in expected.slides
+    ]
+    if len(actual) != len(wanted):
+        return (
+            False,
+            f"expected {len(wanted)} slides, got {len(actual)}",
+            "wrong_slide_count",
+        )
+    for index, (got, want) in enumerate(zip(actual, wanted, strict=True), start=1):
+        if got == want:
+            continue
+        for field in ("title", "body", "notes"):
+            if got[field] != want[field]:
+                return (
+                    False,
+                    f"slide {index} {field}: expected {want[field]!r}, got {got[field]!r}",
+                    "slide_mismatch",
+                )
+    return True, "office artifact matched", "passed"
+
+
 def verify_case(case: PackCase, trace: CaseTrace) -> VerifyResult:
     if trace.error:
         return VerifyResult(False, f"harness error: {trace.error}", "harness_error")
@@ -371,6 +420,8 @@ def verify_case(case: PackCase, trace: CaseTrace) -> VerifyResult:
         passed, detail, failure_mode = _query_exec_match(expected, trace)
     elif isinstance(expected, RankingExpected):
         passed, detail, failure_mode = _ranking_match(expected, trace)
+    elif isinstance(expected, OfficeArtifactExpected):
+        passed, detail, failure_mode = _office_artifact_match(expected, trace)
     else:  # pragma: no cover - pydantic union is exhaustive
         passed, detail, failure_mode = (
             False,

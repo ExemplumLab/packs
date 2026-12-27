@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 import time
 from dataclasses import dataclass, field
@@ -137,4 +138,12 @@ def run_case(
         trace.error = f"harness_error: {exc}"
     trace.final_text = final_text
     trace.latency_ms = int((time.perf_counter() - started) * 1000)
+    try:
+        exported = environment.export_artifacts()
+    except Exception as exc:  # defensive: artifact export must not crash a run
+        trace.error = trace.error or f"artifact_export_error: {exc}"
+    else:
+        trace.artifacts = {
+            name: base64.b64encode(data).decode("ascii") for name, data in sorted(exported.items())
+        }
     return trace

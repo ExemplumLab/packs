@@ -19,8 +19,12 @@ def create_environment(name: str, context: dict[str, Any] | None = None) -> Envi
 
 from community_llm_ml.evaluation.envs.agent_ops import AgentOpsEnvironment  # noqa: E402
 from community_llm_ml.evaluation.envs.data_sourcing import DataSourcingEnvironment  # noqa: E402
+from community_llm_ml.evaluation.envs.office_artifacts import (  # noqa: E402
+    OfficeArtifactsEnvironment,
+)
 from community_llm_ml.evaluation.envs.workbench import WorkbenchEnvironment  # noqa: E402
 
 register("agent_ops", AgentOpsEnvironment)
 register("data_sourcing", DataSourcingEnvironment)
+register("office_artifacts", OfficeArtifactsEnvironment)
 register("workbench", WorkbenchEnvironment)
