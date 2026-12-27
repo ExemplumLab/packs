@@ -174,6 +174,21 @@ class QueryExecExpected(BaseModel):
     reference_sql: str | None = None
 
 
+class OfficeSlideExpected(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str
+    body: list[str] = Field(default_factory=list)
+    notes: str = ""
+
+
+class OfficeArtifactExpected(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["office_artifact"]
+    slides: list[OfficeSlideExpected] = Field(min_length=1)
+
+
 class RankingExpected(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -193,7 +208,8 @@ Expected = Annotated[
     | ConstraintsExpected
     | DialogueExpected
     | QueryExecExpected
-    | RankingExpected,
+    | RankingExpected
+    | OfficeArtifactExpected,
     Field(discriminator="type"),
 ]
 EXPECTED_ADAPTER: TypeAdapter[Expected] = TypeAdapter(Expected)

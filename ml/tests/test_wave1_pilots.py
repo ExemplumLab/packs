@@ -7,6 +7,7 @@ import pytest
 from community_llm_ml.evaluation.harness import ModelResponse
 from community_llm_ml.evaluation.packs import (
     DialogueExpected,
+    OfficeArtifactExpected,
     ToolCallExpected,
     load_pack,
     verify_version_lock,
@@ -15,7 +16,55 @@ from community_llm_ml.evaluation.run_pack import run_pack
 
 ROOT = Path(__file__).resolve().parents[2]
 PILOTS = ROOT / "tuning" / "pilots"
-EXPECTED_PILOT_COUNTS = {"config-ops": 30, "npc-dialogue": 10}
+EXPECTED_PILOT_COUNTS = {"config-ops": 30, "npc-dialogue": 10, "office-artifacts": 10}
+
+
+def _office_calls(case) -> list[dict]:  # noqa: ANN001
+    initial = case.context["deck"]["slides"]
+    expected = [slide.model_dump() for slide in case.expected.slides]
+    unmatched = list(range(len(initial)))
+    mapping: list[int] = []
+    for slide in expected:
+        match = next((i for i in unmatched if initial[i]["title"] == slide["title"]), None)
+        if match is None:
+            match = next((i for i in unmatched if initial[i] == slide), None)
+        if match is None:
+            match = unmatched[0]
+        unmatched.remove(match)
+        mapping.append(match)
+    calls: list[dict] = []
+    for slide, initial_index in zip(expected, mapping, strict=True):
+        baseline = initial[initial_index]
+        args: dict = {"index": initial_index + 1}
+        changed = False
+        if slide["title"] != baseline["title"]:
+            args["title"] = slide["title"]
+            changed = True
+        if slide["body"] != baseline["body"]:
+            args["body"] = slide["body"]
+            changed = True
+        if changed:
+            calls.append({"name": "set_slide_text", "arguments": args})
+        if slide["notes"] != baseline["notes"]:
+            calls.append(
+                {
+                    "name": "set_notes",
+                    "arguments": {"index": initial_index + 1, "notes": slide["notes"]},
+                }
+            )
+    current = list(range(len(initial)))
+    for target, initial_index in enumerate(mapping):
+        position = current.index(initial_index)
+        if position != target:
+            calls.append(
+                {
+                    "name": "move_slide",
+                    "arguments": {"from_index": position + 1, "to_index": target + 1},
+                }
+            )
+            current.pop(position)
+            current.insert(target, initial_index)
+    return calls
 
 
 def _dialogue_payload(expected: DialogueExpected) -> dict:
@@ -75,6 +124,22 @@ class ExpectedSequenceClient:
                     }
                 ]
             )
+        if isinstance(expected, OfficeArtifactExpected):
+            calls = _office_calls(case)
+            if index < len(calls):
+                office_call = calls[index]
+                self.cursor[prompt] = index + 1
+                return ModelResponse(
+                    tool_calls=[
+                        {
+                            "id": f"{case.id}-{index}",
+                            "function": {
+                                "name": office_call["name"],
+                                "arguments": json.dumps(office_call["arguments"]),
+                            },
+                        }
+                    ]
+                )
         return ModelResponse(content="done")
 
 

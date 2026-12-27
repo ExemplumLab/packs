@@ -59,6 +59,10 @@ class Environment(ABC):
         )
         return result
 
+    def export_artifacts(self) -> dict[str, bytes]:
+        """Return final file artifacts for artifact-backed environments."""
+        return {}
+
 
 @dataclass
 class CaseTrace:
@@ -68,6 +72,7 @@ class CaseTrace:
     steps: list[dict[str, Any]] = field(default_factory=list)
     latency_ms: int = 0
     error: str | None = None
+    artifacts: dict[str, str] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -77,4 +82,5 @@ class CaseTrace:
             "steps": self.steps,
             "latency_ms": self.latency_ms,
             "error": self.error,
+            "artifacts": self.artifacts,
         }

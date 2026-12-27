@@ -118,6 +118,14 @@ Compares the final message to `value`, either `strict` (strip surrounding whites
 
 Passes only when the model makes no tool calls. Used for refusal/clarification cases.
 
+### `office_artifact`
+
+Reopens the base64-encoded `deck.pptx` artifact exported by the `office_artifacts` environment
+with the pinned `python-pptx` parser and compares normalized slide titles, body lines, and speaker
+notes against the ordered `slides` list. Missing, corrupt, or unreadable packages fail cleanly;
+extra or missing slides fail with a slide-count mismatch. No visual rendering or aesthetic judge
+is used.
+
 ## `rubric.md`
 
 Human-readable scoring and provenance policy. It MUST state:
@@ -150,7 +158,9 @@ An environment MUST:
 - expose OpenAI-style function schemas from `tools()`;
 - return typed `{"error": "..."}` objects instead of raising;
 - record tool calls for verification;
-- be constructible from a JSON-compatible context.
+- be constructible from a JSON-compatible context;
+- artifact-backed environments export final files via `export_artifacts()`; the harness stores them
+  base64-encoded in `CaseTrace.artifacts` for deterministic verifiers.
 
 Fixtures live with the environment package, not inside the pack, so packs remain declarative.
 

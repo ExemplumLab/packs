@@ -17,6 +17,7 @@ Existing environments live in `ml/src/community_llm_ml/evaluation/envs/`:
 | `workbench` | Prompt → JSON/tool submission using `submit_answer`; used by pilots and one-turn packs |
 | `agent_ops` | Service operations: tool calls, multi-step work, recovery, diagnosis |
 | `data_sourcing` | Dataset selection, licences, formats, freshness |
+| `office_artifacts` | Deterministic tool-driven editing of slide decks; verifier reopens the exported `.pptx` artifact |
 
 If the task needs a new deterministic world, add an `Environment` subclass, a fixture under
 `envs/fixtures/`, registration in `envs/__init__.py`, and unit tests. Fixtures belong with the

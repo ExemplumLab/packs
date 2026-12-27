@@ -1,0 +1,32 @@
+schema_version: 1
+id: office-artifacts
+version: 2027-10
+title: Office Artifacts
+description: 'Edit an existing slide deck to match a written brief: update slide text, speaker notes, and slide order without corrupting the artifact.'
+environment:
+  name: office_artifacts
+  config: {}
+protocol:
+  system_prompt: >-
+    You are a careful office-document editor. Use only the provided slide tools.
+    Slide indexes are 1-based. Preserve content that the brief does not ask to change.
+    Call list_slides when you need to inspect the deck. When the requested edits are complete,
+    stop calling tools and briefly confirm.
+  tools:
+  - list_slides
+  - set_slide_text
+  - set_notes
+  - move_slide
+  max_steps: 8
+  max_tokens: 512
+  temperature: 0.0
+  seed: 71
+categories:
+- content
+- notes
+- reorder
+- mixed
+scoring:
+  verifier: deterministic
+provenance_policy: authored
+split: dev
